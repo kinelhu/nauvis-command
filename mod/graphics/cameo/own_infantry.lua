@@ -1,0 +1,2 @@
+-- Written by scripts/make_cameos.py: the infantry's cameos from their own figures.
+return {units = {["ert-claim-jumper"] = true, ["ert-engineer"] = true, ["ert-flame-trooper"] = true, ["ert-grenadier"] = true, ["ert-rocket-trooper"] = true, ["ert-rpg-trooper"] = true, ["ert-sapper"] = true, ["ert-shotgun-hand"] = true, ["ert-trooper"] = true}, colours = {"blue", "red", "yellow", "green", "orange", "purple", "teal", "pink"}}

@@ -1,0 +1,14 @@
+{
+  "name": "nauvis-command",
+  "version": "0.1.0",
+  "title": "Nauvis Command",
+  "author": "kinelhu",
+  "factorio_version": "2.1",
+  "description": "Command & Conquer style real-time strategy in Factorio 2.1: build from a sidebar, capture derricks and fight as the Engineer or Grubstake under fog of war. A total conversion: enable it only to play its scenarios.",
+  "dependencies": [
+    "base >= 2.1",
+    "space-age",
+    "landing-party-graphics",
+    "Communal_Comforts >= 2.1.0"
+  ]
+}

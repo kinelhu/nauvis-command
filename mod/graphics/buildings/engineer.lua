@@ -1,0 +1,25 @@
+-- Written by tools/blender/eng_sheets_lua.py from each sheet.json: frame size, count and shift in tiles (scale 0.5).
+-- Keys are folders under __nauvis-command__/graphics/buildings/engineer/ (body.png, glow.png, shadow.png).
+return {
+  ["barracks"] = {width = 655, height = 589, frames = 1, line_length = 1, shift = {1.53125, -1.03125}, layers = {"body", "glow", "team", "shadow"}},
+  ["barracks-destroyed"] = {width = 551, height = 506, frames = 1, line_length = 1, shift = {0.203125, -0.5859375}, layers = {"body", "glow", "shadow"}},
+  ["command-post"] = {width = 775, height = 1019, frames = 1, line_length = 1, shift = {0.953125, -3.1953125}, layers = {"body", "glow", "team", "shadow"}},
+  ["command-post-destroyed"] = {width = 716, height = 672, frames = 1, line_length = 1, shift = {0.6171875, 0.234375}, layers = {"body", "glow", "shadow"}},
+  ["forward-post"] = {width = 377, height = 516, frames = 1, line_length = 1, shift = {0.84375, -1.5703125}, layers = {"body", "glow", "team", "shadow"}},
+  ["generator"] = {width = 525, height = 529, frames = 1, line_length = 1, shift = {1.0078125, -1.53125}, layers = {"body", "glow", "team", "shadow"}},
+  ["generator-destroyed"] = {width = 467, height = 466, frames = 1, line_length = 1, shift = {0.2734375, 0.1796875}, layers = {"body", "glow", "shadow"}},
+  ["missile-silo"] = {width = 1040, height = 973, frames = 1, line_length = 1, shift = {3.15625, -2.7421875}, layers = {"body", "glow", "team", "shadow"}},
+  ["missile-silo-destroyed"] = {width = 692, height = 693, frames = 1, line_length = 1, shift = {0.0625, -0.0390625}, layers = {"body", "glow", "shadow"}},
+  ["missile-silo-open"] = {width = 1094, height = 973, frames = 1, line_length = 1, shift = {2.734375, -2.7421875}, layers = {"body", "glow", "team", "shadow"}},
+  ["ore-smelter"] = {width = 962, height = 857, frames = 1, line_length = 1, shift = {3.625, -2.890625}, layers = {"body", "glow", "team", "shadow"}},
+  ["ore-smelter-destroyed"] = {width = 597, height = 598, frames = 1, line_length = 1, shift = {0.4296875, 0.1171875}, layers = {"body", "glow", "shadow"}},
+  ["radar"] = {width = 505, height = 519, frames = 32, line_length = 8, shift = {1.8515625, -1.3125}, layers = {"body", "glow", "team", "shadow"}},
+  ["radar-destroyed"] = {width = 386, height = 339, frames = 1, line_length = 1, shift = {-0.234375, -0.21875}, layers = {"body", "glow", "shadow"}},
+  ["roboport"] = {width = 593, height = 593, frames = 1, line_length = 1, shift = {1.1328125, -0.8828125}, layers = {"body", "glow", "team", "shadow"}},
+  ["roboport-destroyed"] = {width = 499, height = 495, frames = 1, line_length = 1, shift = {0.2265625, -0.1171875}, layers = {"body", "glow", "shadow"}},
+  ["tesla-coil"] = {width = 362, height = 353, frames = 1, line_length = 1, shift = {1.65625, -1.2734375}, layers = {"body", "glow", "team", "shadow"}},
+  ["vehicle-bay"] = {width = 1104, height = 1038, frames = 1, line_length = 1, shift = {4.1171875, -2.96875}, layers = {"body", "glow", "team", "shadow"}},
+  ["vehicle-bay-destroyed"] = {width = 674, height = 751, frames = 1, line_length = 1, shift = {0.1015625, -0.0859375}, layers = {"body", "glow", "shadow"}},
+  ["workshop"] = {width = 778, height = 811, frames = 1, line_length = 1, shift = {2.2734375, -1.1640625}, layers = {"body", "glow", "team", "shadow"}},
+  ["workshop-destroyed"] = {width = 555, height = 546, frames = 1, line_length = 1, shift = {0.421875, 0.09375}, layers = {"body", "glow", "shadow"}},
+}

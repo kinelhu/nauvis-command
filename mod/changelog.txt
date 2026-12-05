@@ -1,0 +1,7 @@
+---------------------------------------------------------------------------------------------------
+Version: 0.1.0
+Date: 2026-12-05
+  Major Features:
+    - First public build: skirmish as the Engineer or Grubstake against the AI, on six kinds of generated map, with a setup screen.
+    - Each side starts with its headquarters vehicle and a few men: select the vehicle and right-click it, or press U, to deploy it. The setup screen offers a full base instead, the starting credits and the number of starting units.
+    - Favours, veterancy, garrisons, sandbags, fog of war, a score page at the end of each game.

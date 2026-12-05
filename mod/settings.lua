@@ -1,0 +1,3 @@
+-- The mod's settings: none. (The per-player team colour, ert-team-colour, is gone: the author, 2026-12-04, colours are
+-- chosen on the skirmish's setup screen alone, scripts/setup.lua. A value stored for it is dropped by the engine on
+-- load. The startup setting ert-test-infantry went the same day: the infantry's own figures are the infantry.)
