@@ -1,11 +1,11 @@
--- The city (the generated map's kind "city"; the author, 2026-12-04): mapgen's plan laid on the surface. A built block
--- is a ring of pavement (Communal Comforts' paving slabs) round its lots, alleys between them: a lot holds a building
--- fronting its streets (the war-torn city set's in the core, mixed with the oil and mining sets' at the edge, each a
--- garrison as a town's are) or is filled as an empty lot is in a city (a car park, rubble, a works yard, weeds). Parks
--- each their own layout (a fountain's cross of paths, a pond, a grove, a pavilion); plazas (the old town's square, a
--- derrick's pad); the boulevard's median (grass, trees, lamps); a field's open lot. Its streets road kit cells
--- (terrain.lua routes the roads to them, roads.lay draws them), the pavement's tile under them. Point symmetric: a
--- block of the west half laid and its image turned round. Seeded by hash, never math.random.
+-- The city (the generated map's kind "city"): mapgen's plan laid on the surface. A built block is a ring of pavement
+-- (Communal Comforts' paving slabs) round its lots, alleys between them: a lot holds a building fronting its streets
+-- (the war-torn city set's in the core, mixed with the oil and mining sets' at the edge, each a garrison as a town's
+-- are) or is filled as an empty lot is in a city (a car park, rubble, a works yard, weeds). Parks each their own layout
+-- (a fountain's cross of paths, a pond, a grove, a pavilion); plazas (the old town's square, a derrick's pad); the
+-- boulevard's median (grass, trees, lamps); a field's open lot. Its streets road kit cells (terrain.lua routes the
+-- roads to them, roads.lay draws them), the pavement's tile under them. Point symmetric: a block of the west half laid
+-- and its image turned round. Seeded by hash, never math.random.
 --   storage.city = {buildings, placed, cells, trees, lots = {[fill] = n}}; its buildings in storage.town_buildings,
 --   their boxes in storage.sites.boxes; storage.city_art its drawings (car parks, rubble)
 local shared = require("shared")

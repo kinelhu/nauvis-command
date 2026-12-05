@@ -1,9 +1,8 @@
--- Favours (the author, 2026-12-03: the promotions replaced by a branching tree for every faction; Generals' generals'
--- points). A side's kills, priced as veterancy prices them, raise its rank at each of shared.FAVOURS.ranks credits
--- killed (rank 1 at the start); each rank gives a point, and a point buys one favour of its faction's tree, a tier open
--- from its rank (shared.FAVOURS.tier_rank). An active favour bought stands on the favours bar on its own clock, ready
--- at once; a passive one (seasoned hands) works from then on. What each does: shared.FAVOURS' comments, and DESIGN.md's
--- "Favours".
+-- Favours (the promotions replaced by a branching tree for every faction; Generals' generals' points). A side's kills,
+-- priced as veterancy prices them, raise its rank at each of shared.FAVOURS.ranks credits killed (rank 1 at the start);
+-- each rank gives a point, and a point buys one favour of its faction's tree, a tier open from its rank
+-- (shared.FAVOURS.tier_rank). An active favour bought stands on the favours bar on its own clock, ready at once; a
+-- passive one (seasoned hands) works from then on. What each does: shared.FAVOURS' comments, and DESIGN.md's "Favours".
 --   storage.favours[force] = {killed (credits), rank, points (unspent), owned = {[key] = true}, used = {[key] = tick},
 --     mends = {{x, y, until_}}}
 --   storage.favour_fx = {planes, stickers, moon, toxins, caveins, emps, offs, dusts, runs = {...}}
@@ -104,8 +103,7 @@ function favours.buy(force, key)
   -- (Ready at once: a favour that waits its first clock reads as nothing.)
   if F.active[key] then
     p.used[key] = game.tick - F[key].every * 60
-    -- (Marked ready now, so the clock's pass says nothing: EVA's line is for a clock run out, not a purchase. Found
-    -- 2026-12-05 when a test bought the gun run and kept it: the line came a second after.)
+    -- (Marked ready now, so the clock's pass says nothing: EVA's line is for a clock run out, not a purchase.)
     p.ready_at = p.ready_at or {}
     p.ready_at[key] = game.tick
   end
@@ -254,8 +252,7 @@ local function shut(rec, last)
   table.insert(fx().offs, {id = rec.id, until_ = until_})
 end
 
--- Its icon over each unit an instant favour touched, a moment, for its side (the author, 2026-12-03: who got it, not
--- where it reached).
+-- Its icon over each unit an instant favour touched, a moment, for its side (who got it, not where it reached).
 local function mark(recs, key, force)
   for _, rec in ipairs(recs) do
     if rec.e.valid then
@@ -474,16 +471,15 @@ function favours.use(force, key, pos, pos2)
     dx, dy = dx / d, dy / d
     local delay = G.delay or 1
     local run = {kind = key, force = force, x = pos.x, y = pos.y, dx = dx, dy = dy, at = game.tick + delay * 60, hits = 0}
-    -- (Its strip, to the other sides alone: red, "Enemy airstrike" on it, their warning. Its own side has its smoke:
-    -- the author, 2026-12-04. The engine's colours are premultiplied: a strip at {1, 0.75, 0.2, 0.22} drew opaque
-    -- yellow.)
+    -- (Its strip, to the other sides alone: red, "Enemy airstrike" on it, their warning. Its own side has its smoke.
+    -- The engine's colours are premultiplied: a strip at {1, 0.75, 0.2, 0.22} drew opaque yellow.)
     local px, py = -dy * G.width / 2, dx * G.width / 2
     local ex, ey = pos.x + dx * G.length, pos.y + dy * G.length
     local strip = {{x = pos.x + px, y = pos.y + py}, {x = pos.x - px, y = pos.y - py}, {x = ex + px, y = ey + py}, {x = ex - px, y = ey - py}}
     local others = {}
     for _, f in pairs(game.forces) do if f.name ~= force then others[#others + 1] = f end end
     local life = delay * 60 + math.ceil((G.lead + G.length) / G.speed * 60)
-    -- (No strip and no words on the ground for anyone: its smoke is the only sign, the author, 2026-12-04)
+    -- (No strip and no words on the ground for anyone: its smoke is the only sign)
     run.objs = {}
     table.insert(fx().runs, run)
     -- (Its smoke at the strip's middle, not its start.)
@@ -614,8 +610,7 @@ local function caveins_tick(tick)
       end
       live[#live + 1] = c
     else
-      -- (The fall: a massive burst, big ones round it, a crater as wide as its reach, and dust billowing out; the
-      -- author, 2026-12-04.)
+      -- (The fall: a massive burst, big ones round it, a crater as wide as its reach, and dust billowing out.)
       s.create_entity{name = "massive-explosion", position = {c.x, c.y}}
       for i = 0, 6 do
         local a, r = i * 0.898, i == 0 and 0 or C.radius * 0.6
@@ -732,8 +727,7 @@ end
 local function dusts_tick(tick)
   local live = {}
   -- (Arrived over the point, a drone dives on the nearest enemy its side sees within reach; with none left there it
-  -- crashes where it is: some had stopped short and hovered once their first targets were dead, the author,
-  -- 2026-12-04.)
+  -- crashes where it is: some had stopped short and hovered once their first targets were dead.)
   local R = F.drones.radius + 4
   for _, d in ipairs(fx().drones) do
     local e = registry.get(d.id)
@@ -913,7 +907,7 @@ local function chutes_tick(tick)
 end
 
 -- Each 4 ticks: a signal smoke's plume, a puff a pass, each placed higher than the last up to its top and leaning
--- downwind, so the puffs read as a column rising (the author, 2026-12-04); for its LAST seconds.
+-- downwind, so the puffs read as a column rising; for its LAST seconds.
 local function plumes_tick(tick)
   local P = F.signal
   local s = game.surfaces.nauvis

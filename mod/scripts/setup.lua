@@ -1,9 +1,9 @@
--- The skirmish's setup screen and its loading card (the menu pass, 2026-12-04; docs/release/menu-proposal.md 3.2 and
--- 3.3; the author's decisions that day). A full-screen lobby in C&C's manner: the sides (each a faction and a colour,
--- the enemy's difficulty and opening), the settings (credits, supply cap, superweapons, favours, crates, speed) and the
--- map (its kind by a still, this seed's replica, the seed and New map). Every control writes storage.setup at once;
--- Start draws the loading card (the replica, the sides, the rule) and begins the game the tick after, so the card is
--- what the window shows while the map is laid; when it is laid the card offers Begin, the game paused until then.
+-- The skirmish's setup screen and its loading card (the menu pass; docs/release/menu-proposal.md 3.2 and 3.3). A
+-- full-screen lobby in C&C's manner: the sides (each a faction and a colour, the enemy's difficulty and opening), the
+-- settings (credits, supply cap, superweapons, favours, crates, speed) and the map (its kind by a still, this seed's
+-- replica, the seed and New map). Every control writes storage.setup at once; Start draws the loading card (the
+-- replica, the sides, the rule) and begins the game the tick after, so the card is what the window shows while the map
+-- is laid; when it is laid the card offers Begin, the game paused until then.
 --   storage.setup = {kind, seed, difficulty, plan, factions = {player, foe}, colours = {player, foe}, credits, cap,
 --     superweapons, favours, crates, speed, start, units}   (kept across games: the screen opens on the last setup)
 --   storage.pending = {at = tick, setup} | nil   (a begin asked for)
@@ -43,7 +43,6 @@ function setup.get()
     st.colours = {player = T.default[st.factions.player], foe = T.default[st.factions.foe]}
     storage.setup = st
   end
-  -- (A setup kept from before the start's two settings, 2026-12-05: theirs the defaults.)
   local st = storage.setup
   if st.start == nil then st.start = K.start_default end
   if st.units == nil then st.units = K.units_default end
@@ -135,7 +134,6 @@ local function settings(parent, st)
   local credits = {}
   for _, c in ipairs(K.credits) do credits[#credits + 1] = thousands(c) end
   choice(t, "credits", {"ert.setup-credits"}, credits, index_of(K.credits, st.credits), {"ert.setup-credits-tip"})
-  -- (The start, RA2's lobby's: its headquarters vehicle or the base, and its starting units, 2026-12-05.)
   local starts = {}
   for _, b in ipairs(K.starts) do starts[#starts + 1] = {"ert.base-" .. b} end
   choice(t, "base", {"ert.setup-base"}, starts, index_of(K.starts, st.start), {"ert.setup-base-tip"})
@@ -361,13 +359,11 @@ function setup.card(p, st, ready)
   if st.speed ~= 1 then text.add{type = "label", caption = {"ert.loading-speed", tostring(st.speed)}} end
   local rule = text.add{type = "label", caption = {"ert.loading-win"}, style = "caption_label"}
   rule.style.top_margin = 10
-  -- (With its headquarters vehicle alone, how to deploy it first: ALT + D, 2026-12-05.)
   if (st.start or K.start_default) == "mcv" then
     local dep = text.add{type = "label", name = "ert_loading_deploy", caption = {"ert.brief-skirmish-deploy-" .. st.factions.player}}
     dep.style.single_line = false
     dep.style.maximal_width = 380
   end
-  -- (The player's faction's way to capture: a Grubstake player trains claim jumpers, 2026-12-04.)
   local how = text.add{type = "label", name = "ert_loading_capture", caption = {"ert.brief-skirmish-capture-" .. st.factions.player}}
   how.style.single_line = false
   how.style.maximal_width = 380

@@ -1,6 +1,7 @@
--- The running game's rules, a skirmish's as its setup screen chose them (the menu pass, 2026-12-04; scripts/setup.lua):
--- the supply cap, whether superweapons, favours and crates are in the game, and its speed. A mission sets its own (its
--- rules, campaign.begin: Squatter's Rights has no favours) or none, and reads the defaults: shared.CAP, everything on, speed 1.
+-- The running game's rules, a skirmish's as its setup screen chose them (the menu pass; scripts/setup.lua): the supply
+-- cap, whether superweapons, favours and crates are in the game, and its speed. A mission sets its own (its rules,
+-- campaign.begin: Squatter's Rights has no favours) or none, and reads the defaults: shared.CAP, everything on, speed
+-- 1.
 --   storage.rules = {cap, superweapons, favours, crates, speed, credits} | nil   (a game's: dropped by a reset)
 local shared = require("shared")
 

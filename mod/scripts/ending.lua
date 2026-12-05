@@ -1,10 +1,10 @@
--- The end of a game (the menu pass, 2026-12-04; docs/release/menu-proposal.md 3.5 and 3.6; the author's decisions that
--- day, C&C's words, a banner in the faction's style, EVA's line). At the result the battlefield runs slow for a moment
--- with the camera on the last building to fall, EVA says it, then the game pauses under a dark plate and the banner:
--- MISSION ACCOMPLISHED or MISSION FAILED. Continue goes to the score page, drawn from the after-action record
--- (scripts/aar.lua) for both sides: Summary (bars a side, the most valuable unit, orders a minute), Graph (army worth
--- and income over time, the buildings lost on a strip; lines on the hidden surface seen through a camera,
--- scripts/preview.lua) and Trades (each kind built, lost, its kills and the worth they destroyed).
+-- The end of a game (the menu pass; docs/release/menu-proposal.md 3.5 and 3.6, C&C's words, a banner in the faction's
+-- style, EVA's line). At the result the battlefield runs slow for a moment with the camera on the last building to
+-- fall, EVA says it, then the game pauses under a dark plate and the banner: MISSION ACCOMPLISHED or MISSION FAILED.
+-- Continue goes to the score page, drawn from the after-action record (scripts/aar.lua) for both sides: Summary (bars a
+-- side, the most valuable unit, orders a minute), Graph (army worth and income over time, the buildings lost on a
+-- strip; lines on the hidden surface seen through a camera, scripts/preview.lua) and Trades (each kind built, lost, its
+-- kills and the worth they destroyed).
 --   storage.ending = {result, phase = "slow" | "banner" | "done", till = tick, focus = {x, y}}   (a game's)
 local shared = require("shared")
 local aar = require("scripts.aar")

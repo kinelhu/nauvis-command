@@ -1,5 +1,5 @@
 -- Powers on a clock (Phase C; the mechanics consult's item 5): the top weapon (the orbital strike, the silo's missile,
--- the storm), charged by its building. (The radar's scan, its first power, is cut: the author, 2026-12-03)
+-- the storm), charged by its building. (The radar's scan, its first power, is cut)
 --   storage.powers[force] = {strike_charge = seconds charged, strike_said = bool}
 local shared = require("shared")
 local base = require("scripts.base")
@@ -92,8 +92,7 @@ local function strike_tick(tick)
         local forces = {}
         for _, f in pairs(game.forces) do if sight.visible(f.name, st.x, st.y) or f.name == st.force then forces[#forces + 1] = f end end
         local left = (st.fall_at - tick) / (P.ring * 60)
-        -- (Its reach: the shells' scatter or one blast's radius, the larger. On the scatter alone the nuke, one shell
-        -- with no scatter, drew a ring of radius 0, 2026-12-04.)
+        -- (Its reach: the shells' scatter or one blast's radius, the larger.)
         local R = math.max(P.spread, P.radius)
         rendering.draw_circle{color = {1, 0.25, 0.15, 0.9}, radius = R * (0.4 + 0.6 * left), width = 4, filled = false,
           target = {x = st.x, y = st.y}, surface = s, forces = forces, time_to_live = 31, draw_on_ground = true}

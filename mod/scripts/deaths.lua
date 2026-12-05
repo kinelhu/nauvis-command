@@ -1,11 +1,10 @@
--- Death effects (the author, 2026-11-30: infantry killed by fire burn and stagger, by lightning too): where an infantry
--- unit the player can see dies to fire, to a splash's high explosive SPLASH_SHARE of the time, or to lightning, its
--- double (<name>-burning, prototypes/deaths.lua) is set down, neutral and out of every fight. Burning, it staggers
--- STEPS legs of STEP tiles each a seeded way under flames for BURN_MIN to BURN_MAX ticks; shocked, it stands under arcs
--- for SHOCK ticks. Then it dies: its own corpse and dying explosion. For the eye alone: the man is already dead,
--- counted and paid for. Gibbed (the author, 2026-11-30): an infantryman's killing blow from a heavy weapon (a cannon
--- with a blast, a lobbed shell), from a strike (a shell no unit fired), or of GIB_SHARE times his health or more: a
--- huge blood burst and no body.
+-- Death effects (infantry killed by fire burn and stagger, by lightning too): where an infantry unit the player can see
+-- dies to fire, to a splash's high explosive SPLASH_SHARE of the time, or to lightning, its double (<name>-burning,
+-- prototypes/deaths.lua) is set down, neutral and out of every fight. Burning, it staggers STEPS legs of STEP tiles
+-- each a seeded way under flames for BURN_MIN to BURN_MAX ticks; shocked, it stands under arcs for SHOCK ticks. Then it
+-- dies: its own corpse and dying explosion. For the eye alone: the man is already dead, counted and paid for. Gibbed:
+-- an infantryman's killing blow from a heavy weapon (a cannon with a blast, a lobbed shell), from a strike (a shell no
+-- unit fired), or of GIB_SHARE times his health or more: a huge blood burst and no body.
 --   storage.burning = {{e, kind ("burn" | "shock"), at, ends}}; storage.gib = {[unit number] = tick};
 --   storage.gib_clean = {{pos, names, at}}
 local shared = require("shared")
@@ -78,11 +77,11 @@ function deaths.on_damaged(ev)
   end
 end
 
--- Kills that are not infantry (the author, 2026-12-01): a vehicle's wreck burns WRECK_FIRE if fire killed it, throws
--- sparks SPARKS ticks if lightning did, its turret thrown TOSS tiles if a heavy blow did (a battle tank's); an armed
--- vehicle's ammunition cooks off once or twice COOK ticks after; a building goes in two or three blasts over BLASTS
--- ticks across its footprint, a large one (LARGE tiles or more) burning after; a drone falls FALL tiles on in smoke to
--- its crash. For the eye alone, as the men's.
+-- Kills that are not infantry: a vehicle's wreck burns WRECK_FIRE if fire killed it, throws sparks SPARKS ticks if
+-- lightning did, its turret thrown TOSS tiles if a heavy blow did (a battle tank's); an armed vehicle's ammunition
+-- cooks off once or twice COOK ticks after; a building goes in two or three blasts over BLASTS ticks across its
+-- footprint, a large one (LARGE tiles or more) burning after; a drone falls FALL tiles on in smoke to its crash. For
+-- the eye alone, as the men's.
 --   storage.fx = {{at, kind, pos, ...}}
 local COOK, SPARKS, TOSS, BLASTS, LARGE, FALL, FLY_H = {30, 75}, 90, {3, 5}, 90, 25, 6, 2.2
 local TURRET = {["ert-battle-tank"] = true}
@@ -246,7 +245,7 @@ function deaths.tick(tick)
       table.remove(l, i)
     else
       -- (Shocked: an arc each ARC_EVERY ticks from a point round him, his body jerking where he stands and lit blue; at
-      -- the end a flash and a scorch. At 45 ticks and an arc each 8 he stood and seemed to do nothing, the author.)
+      -- the end a flash and a scorch. At 45 ticks and an arc each 8 he stood and seemed to do nothing.)
       if x.kind == "shock" and tick - (x.arc or 0) >= ARC_EVERY then
         x.arc = tick
         local p = x.e.position
@@ -260,8 +259,7 @@ function deaths.tick(tick)
         rendering.draw_light{sprite = "utility/light_medium", target = x.e, surface = x.e.surface, color = {0.45, 0.75, 1},
           scale = 1.6, intensity = 0.6 + rng.float("deaths") * 0.4, time_to_live = ARC_EVERY + 1}
       end
-      -- (Burning, he sets alight the trees he passes and drops an ember on the ground as he goes, scripts/treefire.lua;
-      -- the author, 2026-12-04)
+      -- (Burning, he sets alight the trees he passes and drops an ember on the ground as he goes, scripts/treefire.lua)
       if x.kind == "burn" and tick % 6 == 0 then
         local p, E = x.e.position, shared.TREEFIRE.ember
         for _, t in pairs(x.e.surface.find_entities_filtered{position = p, radius = shared.TREEFIRE.touch, type = "tree"}) do treefire.light(t, 0) end

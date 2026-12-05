@@ -1,8 +1,8 @@
--- Ore fields (the author, 2026-11-30): each map's fields, each a square of ore tiles of its kind's size and amount
--- (shared.ORE). A symmetric map gives the AI's half and its image is laid for the player: a home field by each base,
--- small, that runs out; a far field out by a lane; a rich pair in the lanes, contested. A refinery stands by any field
--- (base.can_place), so a side expands by building one there; a harvester mines the ore nearest it and unloads at the
--- refinery nearest it (trucks.lua), so it moves on by itself.
+-- Ore fields: each map's fields, each a square of ore tiles of its kind's size and amount (shared.ORE). A symmetric map
+-- gives the AI's half and its image is laid for the player: a home field by each base, small, that runs out; a far
+-- field out by a lane; a rich pair in the lanes, contested. A refinery stands by any field (base.can_place), so a side
+-- expands by building one there; a harvester mines the ore nearest it and unloads at the refinery nearest it
+-- (trucks.lua), so it moves on by itself.
 --   storage.ore_fields = {{n, kind, x, y (its middle), x0, y0 (its corner), size, placed}}
 -- Where the fields are is the map's, known to every side as the derricks are; how much is left is read only by the
 -- harvesters and by a side of the field by its own refinery (ore.left).
@@ -17,10 +17,10 @@ local function full(f)
   return {kind = f.kind, x = f.x, y = f.y, size = f.size or k.size, amount = f.amount or k.amount, pair = f.pair, flip = f.flip}
 end
 
--- Its shape (the author, 2026-12-02): a field of size s holds s x s tiles' ore as before, laid as a blob in a box of B
--- = s + 2 round(s / 4) (its middle the square's), its rim wobbled by lobes and a noise, its ore richest at its core (a
--- resource's picture fills with its amount: the core dense, the rim sparse). The field's box (x0, y0, size) is the
--- blob's, for the harvesters, the refineries and ore.left.
+-- Its shape: a field of size s holds s x s tiles' ore as before, laid as a blob in a box of B = s + 2 round(s / 4) (its
+-- middle the square's), its rim wobbled by lobes and a noise, its ore richest at its core (a resource's picture fills
+-- with its amount: the core dense, the rim sparse). The field's box (x0, y0, size) is the blob's, for the harvesters,
+-- the refineries and ore.left.
 local M32 = 4294967296
 local function hash(a, b, seed)
   local h = (a * 73856093 + b * 19349663 + seed * 83492791) % M32
@@ -181,7 +181,7 @@ end
 -- Where a refinery stands by a field: the spot round its square nearest `toward` that `can(pos)` takes, on rings from
 -- the field's edge out to shared.ORE.reach (its footprint's half and 2 tiles clear for the harvesters to turn).
 -- (Whether a footprint at q lies on any field's square: a ring's spot on a big field's diagonal fell inside its corner,
--- a refinery on the ore, scenario fields seed 777, 2026-12-05.)
+-- a refinery on the ore, scenario fields seed 777.)
 local function on_field(fp, q)
   for _, g in ipairs(ore.fields()) do
     if q.x + fp[1] / 2 > g.x0 and q.x - fp[1] / 2 < g.x0 + g.size and q.y + fp[2] / 2 > g.y0 and q.y - fp[2] / 2 < g.y0 + g.size then return true end

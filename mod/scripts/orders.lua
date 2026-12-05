@@ -117,11 +117,11 @@ function orders.on_completed(e)
   u.commandable.set_command(orders.build(spec, id))
 end
 
--- A unit stood still on a walk (the author, watching 8080, an ore truck stalled in front of a derrick, a prospector
--- wagon 33 tiles short of its spot for six minutes): one that has not moved a tile in UNSTICK_AFTER s while its order's
--- point is more than its radius and 3 off, and is not fighting, steps UNSTICK_STEP tiles aside (its sides in turn); the
--- step's end gives its order again (on_completed). Each second. (Large units stood still on a live walk with no failure
--- heard: four Engineer harvesters by an empty field from minute 10 to the end, valley 33.)
+-- A unit stood still on a walk (an ore truck stalled in front of a derrick, a prospector wagon 33 tiles short of its
+-- spot for six minutes): one that has not moved a tile in UNSTICK_AFTER s while its order's point is more than its
+-- radius and 3 off, and is not fighting, steps UNSTICK_STEP tiles aside (its sides in turn); the step's end gives its
+-- order again (on_completed). Each second. (Large units stood still on a live walk with no failure heard: four Engineer
+-- harvesters by an empty field from minute 10 to the end, valley 33.)
 local UNSTICK_AFTER, UNSTICK_STEP = 6, 5
 local WALKS = {move = true, attackmove = true, harvest = true, capture = true, garrison = true}
 function orders.unstick(t, recs)

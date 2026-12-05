@@ -1,6 +1,6 @@
--- A mission's beats (DESIGN.md, The campaign, redesigned after C&C's; docs/reviews/2026-12-01-campaign-study.md): the
--- primitives C&C's missions were made of, each a call a mission's trigger makes, each with its scenario (beats).
--- - timer: a countdown on the objectives panel, red in its last minute (shown and framed, never hidden: Overseer's
+-- A mission's beats (DESIGN.md, The campaign, redesigned after C&C's; docs/reviews/-campaign-study.md): the primitives
+-- C&C's missions were made of, each a call a mission's trigger makes, each with its scenario (beats). - timer: a
+-- countdown on the objectives panel, red in its last minute (shown and framed, never hidden: Overseer's
 --   hidden timer and Red Alert's 10A to 10B carry are what players held against them).
 -- - announce: an objective new or changed, visibly: EVA's line, a ring and a label on the map where it is, and "new"
 --   beside it on the panel for NEW_FOR (Liability Elimination's unstated fail condition, Havoc's unstated target).
@@ -157,7 +157,7 @@ end
 beats.give_back = nil   -- set by control.lua: function(player, cam) puts the player back in the remote view at cam
 function beats.pan(p, pos, opts)
   opts = opts or {}
-  -- (Its zoom kept and given back too: the view came back at the default zoom, the author, 2026-12-01.)
+  -- (Its zoom kept and given back too: the view came back at the default zoom.)
   local cam = {x = p.position.x, y = p.position.y, zoom = p.zoom}
   B().panning[p.index] = cam
   local ok = pcall(function()

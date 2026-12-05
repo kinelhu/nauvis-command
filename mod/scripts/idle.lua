@@ -1,7 +1,7 @@
--- The idle units (the UI pass, 2026-11-29; Generals' "." key): I selects the player's next idle unit and centres the view
--- on it, in turn round them all. Idle: a unit (not a building) with no order, or at its order's goal, not fighting; a
--- harvester when its round has nothing to do (trucks.lua's idle_since). (A garrisoned or carried unit has no entity:
--- it is not in the registry's list.)
+-- The idle units (the UI pass; Generals' "." key): I selects the player's next idle unit and centres the view on it, in
+-- turn round them all. Idle: a unit (not a building) with no order, or at its order's goal, not fighting; a harvester
+-- when its round has nothing to do (trucks.lua's idle_since). (A garrisoned or carried unit has no entity: it is not in
+-- the registry's list.)
 --   storage.idle_at = {[player] = the last id selected}
 local shared = require("shared")
 local registry = require("scripts.registry")

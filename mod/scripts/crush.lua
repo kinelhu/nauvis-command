@@ -1,8 +1,7 @@
--- C&C's crush (shared.CRUSH; the author, 2026-11-28). A vehicle is a body to infantry (shared.BODY's hull layer), so it
--- stops at a man's front instead of passing through him; a crusher under an order kills enemy infantry there. Each one
--- crushed: the blood burst with its crunch (ert-crush-blood), a stain left (ert-blood-stain, fading), the unit's own
--- death by the crusher (so its loss is counted, the killer known), no body; his side's men near the crusher scatter
--- (scripts/scatter.lua).
+-- C&C's crush (shared.CRUSH). A vehicle is a body to infantry (shared.BODY's hull layer), so it stops at a man's front
+-- instead of passing through him; a crusher under an order kills enemy infantry there. Each one crushed: the blood
+-- burst with its crunch (ert-crush-blood), a stain left (ert-blood-stain, fading), the unit's own death by the crusher
+-- (so its loss is counted, the killer known), no body; his side's men near the crusher scatter (scripts/scatter.lua).
 --   storage.crush = {n = {[force] = crushed by its crushers}, clean = {{pos, names, at}}: bodies to take up}
 local shared = require("shared")
 local registry = require("scripts.registry")
@@ -38,7 +37,7 @@ function crush.under(victim, by)
   local id = registry.id(by)
   if id then storage.crush.trail[id] = {till = game.tick + C.trail, next = game.tick + C.trail_every} end
   -- (Its body by its own corpses' names: a man in his own figure lies as <name>-fall, which the names below missed, and
-  -- the trailer showed a crushed man's body on the stain, the author, 2026-12-04)
+  -- the trailer showed a crushed man's body on the stain)
   local names = {}
   for n in pairs(victim.prototype.corpses or {}) do names[#names + 1] = n end
   local force, at = victim.force, {x = p.x, y = p.y}

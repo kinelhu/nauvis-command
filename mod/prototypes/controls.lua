@@ -6,7 +6,7 @@ data:extend({
     select = {border_color = {0.4, 1, 0.4}, cursor_box_type = "copy", mode = {"same-force", "any-entity"}},
     alt_select = {border_color = {1, 0.8, 0.3}, cursor_box_type = "copy", mode = {"same-force", "any-entity"}},
     -- (Right-drag does nothing: the orders' input takes the right button. Without these the engine's own right-drag
-    -- ran, "Resources cannot be deconstructed" over ore, the author heard it.)
+    -- ran, "Resources cannot be deconstructed" over ore.)
     reverse_select = {border_color = {0.4, 0.7, 1}, cursor_box_type = "not-allowed", mode = {"nothing"}},
     alt_reverse_select = {border_color = {1, 0.4, 0.3}, cursor_box_type = "not-allowed", mode = {"nothing"}}},
   -- Cursor feedback (the consult's item 12): while Q or G is armed the cursor holds a tool of the mode's own, its border
@@ -55,14 +55,12 @@ data:extend({
   {type = "custom-input", name = "ert-order-attack-move", key_sequence = "SHIFT + mouse-button-2", consuming = "game-only"},
   -- Force-fire, C&C's: the selection attacks what is under the cursor, whoever's it is (a wall, a rock, its own side).
   {type = "custom-input", name = "ert-force-fire", key_sequence = "CONTROL + mouse-button-2", consuming = "game-only"},
-  -- (No key of the vanilla shortcuts' (ALT + A, B, C, D, E, F, G, L, R, T, U, Y): "game-only" does not block them, the
-  -- engine's actions run while paused, and ALT + D, deploy's key till 2026-12-05, put a deconstruction planner in the
-  -- cursor, the author saw. Deploy U, repair ALT + Z, the stances ALT + Q and W.)
+  -- (Deploy U, repair ALT + Z, the stances ALT + Q and W.)
   {type = "custom-input", name = "ert-stop", key_sequence = "ALT + S", consuming = "game-only"},
   -- The selected building sold (half its price) or its repair turned on and off (scripts/upkeep.lua).
   {type = "custom-input", name = "ert-sell", key_sequence = "ALT + X", consuming = "game-only"},
   {type = "custom-input", name = "ert-repair", key_sequence = "ALT + Z", consuming = "game-only"},
-  -- C&C's keys (docs/reviews/2026-11-28-prototype-consult.md, item 6): none on W, A, S or D, which pan remote view.
+  -- C&C's keys (docs/reviews/-prototype-consult.md, item 6): none on W, A, S or D, which pan remote view.
   {type = "custom-input", name = "ert-attack-mode", key_sequence = "Q", consuming = "game-only"},
   {type = "custom-input", name = "ert-stop-key", key_sequence = "F", consuming = "game-only"},
   {type = "custom-input", name = "ert-guard-mode", key_sequence = "G", consuming = "game-only"},

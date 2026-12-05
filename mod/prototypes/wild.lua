@@ -1,5 +1,5 @@
--- Mission 3's wild (docs/reviews/2026-11-28-prototype-consult.md, Pact): the biter, a nest (the spawner's picture on a
--- building) and Grubstake's pacifier antenna (the base game's radar, still). Numbers in shared.STATS.
+-- Mission 3's wild (docs/reviews/-prototype-consult.md, Pact): the biter, a nest (the spawner's picture on a building)
+-- and Grubstake's pacifier antenna (the base game's radar, still). Numbers in shared.STATS.
 local shared = require("shared")
 local u = require("prototypes.util")
 local S = shared.STATS

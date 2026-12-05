@@ -1,12 +1,12 @@
 -- nauvis-command (working name): the control stage. Step 3 of the order of work (DESIGN.md): sight and the fog, the
 -- commander's view, the command tool and the selection's cards.
 
--- The mod's own games alone (docs/release/checklist.md, 2026-12-04): on_init and the player's events took over any game
--- the mod was loaded in, a freeplay save lost its character to the commander's view. A game is the mod's when its
--- scenario is one of the mod's (mod/scenarios/*), or the test harness or the film plugin loaded it (each stages its
--- scene on a freeplay map). Any other game is marked storage.inert in on_init (a new game, or a save the mod is added
--- to), and every handler below returns at once in it: `script` here is the engine's, its on_event wrapped. A save from
--- before the mark carries none, and plays on as before. Checked by scripts/takeover.sh.
+-- The mod's own games alone (docs/release/checklist.md): on_init and the player's events took over any game the mod was
+-- loaded in, a freeplay save lost its character to the commander's view. A game is the mod's when its scenario is one
+-- of the mod's (mod/scenarios/*), or the test harness or the film plugin loaded it (each stages its scene on a freeplay
+-- map). Any other game is marked storage.inert in on_init (a new game, or a save the mod is added to), and every
+-- handler below returns at once in it: `script` here is the engine's, its on_event wrapped. A save from before the mark
+-- carries none, and plays on as before. Checked by scripts/takeover.sh.
 local engine_script = script
 local function own_game()
   return script.level.mod_name == script.mod_name or script.active_mods["ert-sim"] ~= nil
@@ -69,10 +69,9 @@ local transport = require("scripts.transport")
 local crates = require("scripts.crates")
 local garrison = require("scripts.garrison")
 -- A town building emptied: whoever was attacking it stands down (an attack holds while its target stands, and
--- Grubstake's clearers fired on for good at an empty, neutral building; the author, 2026-12-01).
+-- Grubstake's clearers fired on for good at an empty, neutral building).
 -- (And whoever shoots it as a distraction: the AI's clearers go on an attack-move, which takes the building as a
--- distraction, and that kept firing at it empty and neutral; the author, spectating forest 4242, 2026-12-01. Its own
--- order given again drops the distraction.)
+-- distraction, and that kept firing at it empty and neutral. Its own order given again drops the distraction.)
 garrison.on_emptied = function(b)
   for _, rec in ipairs(registry.each()) do
     local sp = rec.spec
@@ -111,7 +110,7 @@ local rules = require("scripts.rules")
 local screens = require("scripts.screens")
 local setup = require("scripts.setup")
 local ending = require("scripts.ending")
--- The menus (the menu pass, 2026-12-04): the skirmish's setup and loading card, the end's banner and score page.
+-- The menus (the menu pass): the skirmish's setup and loading card, the end's banner and score page.
 setup.campaign = campaign
 campaign.setup = setup
 campaign.ending = ending
@@ -148,8 +147,8 @@ campaign.missions.pact = pact
 -- (missions/skirmish.lua, scripts/setup.lua). Its setup's kind is the map's; "skirmish" alone is the valley.
 local skirmish = require("scripts.missions.skirmish")
 campaign.missions.skirmish = skirmish.mission("valley")
--- The skirmish's other map kinds (missions/mapgen.lua's KINDS; the author, 2026-12-01): each a mission of its own, so a
--- match can be asked for on one.
+-- The skirmish's other map kinds (missions/mapgen.lua's KINDS): each a mission of its own, so a match can be asked for
+-- on one.
 for _, kind in ipairs(shared.SKIRMISH.kinds) do
   if kind ~= "valley" then campaign.missions[kind] = skirmish.mission(kind) end
 end
@@ -270,8 +269,8 @@ campaign.restart = function(name, seed, difficulty, plan, opts)
 end
 
 -- The freeplay scenario's intro off (missions will be scenarios of their own): its cutscene left "Press Tab to skip the
--- cutscene" on screen under the commander's view, and its crash site stood at the origin, troopers stuck in its wreck
--- (the author's play, 2026-11-27). Its remote calls must come before the first player is created.
+-- cutscene" on screen under the commander's view, and its crash site stood at the origin, troopers stuck in its wreck.
+-- Its remote calls must come before the first player is created.
 local function quiet_freeplay()
   if not remote.interfaces.freeplay then return end
   for fn, v in pairs({set_disable_crashsite = true, set_skip_intro = true, set_created_items = {}, set_respawn_items = {}}) do
@@ -403,7 +402,7 @@ local function wall_laid(e)
 end
 script.on_event(defines.events.on_player_selected_area, function(e) if not wall_laid(e) then command.on_selected_area(e, false) end end)
 script.on_event(defines.events.on_player_alt_selected_area, function(e) if not wall_laid(e) then command.on_selected_area(e, true) end end)
--- (A right-click while a favour is armed disarms it, no order given: the author, 2026-12-04.)
+-- (A right-click while a favour is armed disarms it, no order given.)
 script.on_event("ert-order", function(e)
   if favours_ui.armed(e.player_index) then favours_ui.cancel(e.player_index); return end
   counted(e.player_index)
@@ -434,7 +433,7 @@ script.on_event("ert-group-pace", function(e)
   if p then p.create_local_flying_text{text = {on and "ert.group-pace-on" or "ert.group-pace-off"}, create_at_cursor = true} end
 end)
 -- (R while a favour's strip is aimed turns it an eighth: the retreat's R blocked the game's rotate, and the input
--- linked to it, so a strip never turned; the author, 2026-12-05.)
+-- linked to it, so a strip never turned.)
 local function on_retreat_key(pi)
   if favours_ui.armed(pi) then favours_ui.rotate(pi, 1); return "rotate" end
   counted(pi); if command.retreat(pi) > 0 then command.ack(pi, "move") end
@@ -536,7 +535,7 @@ command.on_strike = function(pi, pos)
   if not powers.strike(p.force.name, pos) then p.create_local_flying_text{text = {words.key(p.force, "strike-refused")}, create_at_cursor = true} end
 end
 powers.on_ready = function(force, what) eva.say(force, what .. "-ready") end
--- EVA on derricks: its holder warned of a capture, told of one taken and one lost. (Its pump online too, till the pump went, 2026-12-05: the line stays in the voice lists, unsaid.)
+-- EVA on derricks: its holder warned of a capture, told of one taken and one lost.
 derricks.on_alarm = function(d, by)
   if eva.say(d.owner, "derrick-capture") then eva.at(d.owner, d.pos) end
 end
@@ -544,9 +543,7 @@ derricks.on_owner = function(d, was, now)
   aar.event(now or was, now and "site-taken" or "site-lost", (d.kind or "derrick") .. (was and (" from " .. was) or ""), d.pos)
   if now then eva.say(now, "derrick-captured") end
   if was and eva.say(was, "derrick-lost") then eva.at(was, d.pos) end
-  -- Grubstake's foreman: a derrick of its taken by the player, or one of the player's taken by its jumper. (Only an AI
-  -- whose faction has a foreman: the Engineer's AI is silent, and a Grubstake player heard Grubstake's foreman taunt
-  -- him for the Engineer's derricks, 2026-12-04.)
+  -- Grubstake's foreman: a derrick of its taken by the player, or one of the player's taken by its jumper.
   local function barks(f) return storage.ai[f] and shared.AI_FACTION[storage.ai[f].faction].barks end
   if was and barks(was) and now == storage.ai[was].enemy then eva.radio(now, "radio-derrick-lost") end
   if now and barks(now) and was == storage.ai[now].enemy then eva.radio(was, "radio-derrick-taken") end
@@ -603,8 +600,8 @@ eva.keeps = function(force, kind)
 end
 script.on_event({defines.events.on_cutscene_finished, defines.events.on_cutscene_cancelled}, beats.on_cutscene_end)
 -- A body keeps its side's colour (its team mask): a corpse is laid neutral, and its mask showed the engine's default
--- orange (Fable's renders, 2026-12-03). The colour kept at the death, a double's from the man it stands for (set by
--- deaths.lua), given to the corpses after (on_post_entity_died's own force is the killer's).
+-- orange (Fable's renders). The colour kept at the death, a double's from the man it stands for (set by deaths.lua),
+-- given to the corpses after (on_post_entity_died's own force is the killer's).
 local function body_colour(en)
   if en and en.valid and en.type == "unit" and en.unit_number then
     storage.died_colour = storage.died_colour or {}
@@ -664,8 +661,7 @@ script.on_event(defines.events.on_entity_damaged, function(e)
   if not en.valid then return end
   if en.type == "simple-entity-with-force" then garrison.on_damaged(e) end
   -- A site (a derrick, the oil works, an outpost, a yard) takes harm only from a unit ordered to attack it: splash and
-  -- strays undone. (The author, 2026-11-30, spectating. In mirror games both sides' rifles, rockets and grenades killed
-  -- them by the dozen.)
+  -- strays undone. (Spectating. In mirror games both sides' rifles, rockets and grenades killed them by the dozen.)
   if en.force.name == "neutral" and shared.CAPTURE_SITE[en.name] then
     local ordered = false
     local c = e.cause
@@ -1025,9 +1021,8 @@ remote.add_interface("nauvis-command", {
     return false
   end,
   favour_kills = function(force, n) favours.of(force).killed = n; favours.rank_up(force) end,
-  -- (A unit's or building's price and seconds, shared.PRICE's through shared.BUILD: a test reads them, never types them.)
-  -- (A side's buildings, each its collision box and its footprint (shared.FOOTPRINT, its picture's ground): a test reads
-  -- overlaps from them, 2026-12-05.)
+  -- (A unit's or building's price and seconds, shared.PRICE's through shared.BUILD: a test reads them, never types
+  -- them.)
   buildings = function(force)
     local out = {}
     for _, b in ipairs(base.list(force)) do
@@ -1254,8 +1249,7 @@ remote.add_interface("nauvis-command", {
   flag_seen = function(key, viewer) return flags.seen(key, viewer) end,
   flag_tint = function(key, viewer) return flags.tint(key, viewer) end,
   supply_cap = function() return rules.cap() end,
-  -- A spectator (the author, 2026-11-30): the fog gone for everyone, the player's briefing skipped, the player a free
-  -- spectator.
+  -- A spectator: the fog gone for everyone, the player's briefing skipped, the player a free spectator.
   spectate = function(pi)
     reveal()
     if storage.campaign then storage.campaign.briefed[pi] = true end

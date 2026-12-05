@@ -11,7 +11,7 @@ local rules = require("scripts.rules")
 local crates = {}
 local C = shared.CRATE
 
--- A death: a truck's load. (A vehicle's salvage crate, GLA's, removed 2026-12-01: the author.)
+-- A death: a truck's load.
 function crates.on_died(e)
   -- (A skirmish's rules may keep the crates out: the setup screen's switch, scripts/rules.lua.)
   if not rules.on("crates") then return end
@@ -20,8 +20,6 @@ function crates.on_died(e)
   local id = registry.id(en)
   local rec = id and registry.rec(id)
   local h = rec and rec.harvest
-  -- (Any load it carries, its crate that load's share: since 2026-12-05 a load grows as it stands on ore and is kept when
-  -- the harvester is ordered away.)
   if not (h and (h.worth or 0) > 0) then return end
   local s = en.surface
   -- (Beside the wreck, not on it: on it, the shots' crate read as part of the hulk.)

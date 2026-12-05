@@ -20,7 +20,6 @@ local function stats(rec) return shared.STATS[rec.base] end
 
 local function enemies_of(force)
   local out = {}
-  -- (Never the neutral force: its derricks and sites read as enemies and were shot down, 2026-11-30.)
   for _, f in pairs(game.forces) do if f ~= force and f.name ~= "neutral" and force.is_enemy(f) then out[#out + 1] = f end end
   return out
 end
@@ -44,7 +43,7 @@ local function in_range(e, t, range)
 end
 
 -- Its reach at a target: its range, and shared.HIGH_GROUND.range more from high ground at a target below that its side
--- sees (the author's pick: high ground a range bonus).
+-- sees (high ground a range bonus).
 local function high(p) return relief.height_at(p.x, p.y) == 1 end
 local function reach(e, st, t)
   if high(e.position) and not high(t.position) and sight.visible(e.force.name, t.position.x, t.position.y) then
@@ -150,7 +149,7 @@ local function fire(rec, st, t)
   -- a dead entity, scenario pact.)
   if not rec.hidden then
     s.create_entity{name = "explosion-gunshot", position = muzzle, target = t}
-    -- (A cannon with a blast fires as a cannon, not a rocket: the battle tank, the author watching 8080)
+    -- (A cannon with a blast fires as a cannon, not a rocket: the battle tank)
     local snd = "ert-fire-" .. ((st.blast and st.warhead == "ap") and "he" or st.warhead)
     if helpers.is_valid_sound_path(snd) then s.play_sound{path = snd, position = muzzle} end
   end
@@ -170,7 +169,7 @@ local function fire(rec, st, t)
     -- (An instant shot: its hit drawn where it lands, its damage, and a splash's to the enemies round it.)
     local tp = t.position
     -- (A flame, its stream drawn from the muzzle to the target, for the eye alone: the scorcher's shot was instant and
-    -- showed no flame, the author watching 8080.)
+    -- showed no flame.)
     if st.warhead == "fire" and not rec.hidden then
       s.create_entity{name = "ert-flame-fx", position = muzzle, source_position = muzzle, target_position = tp, force = e.force}
     elseif not rec.hidden and shared.HIT[st.warhead] then s.create_entity{name = shared.HIT[st.warhead], position = tp} end

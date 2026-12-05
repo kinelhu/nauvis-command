@@ -1,6 +1,6 @@
--- Act one, mission 2, "Pay Dirt" (docs/reviews/2026-12-01-campaign-study.md, "2. Trucks ... kept and given a turn";
--- DESIGN.md, The campaign, redesigned after C&C's): a base build on Trucks's valley (slice.lua lays the map, both bases,
--- the ore and the derricks). Its beats, each once:
+-- Act one, mission 2, "Pay Dirt" (docs/reviews/-campaign-study.md, "2. Trucks... kept and given a turn"; DESIGN.md, The
+-- campaign, redesigned after C&C's): a base build on Trucks's valley (slice.lua lays the map, both bases, the ore and
+-- the derricks). Its beats, each once:
 --   a sleeping camp: Grubstake's camp works (its trucks haul) but sends nothing until the player's first vehicle is out,
 --   or at 5:00 (beats.sleep; C&C's base asleep until the MCV deployed or a deadline);
 --   the turn, visible: both its first trucks dead, the foreman moves operations: a second refinery and two trucks at the
@@ -21,7 +21,6 @@ local common = require("scripts.missions.common")
 local pd = {}
 
 pd.title = "Act one, mission 2: Pay Dirt"
--- (No next: Trucks, its next until 2026-12-04, is a prototype off the campaign's list since, the author's decision.)
 pd.next = nil
 pd.par = 20
 pd.briefing = {
@@ -40,9 +39,9 @@ pd.road_clip = slice.road_clip
 local P, G = "player", "foe"
 local WAKE_AT = 5 * 60   -- seconds
 
--- Its map (2026-12-03): the generator's river valley on a fixed seed, not Trucks's old valley: a river down the middle
--- forded at the lanes' middles, towns at the fords, roads, points of interest, the far field beyond the river (the
--- operations' new field, on Grubstake's side). The same map every time it is played.
+-- Its map: the generator's river valley on a fixed seed, not Trucks's old valley: a river down the middle forded at the
+-- lanes' middles, towns at the fords, roads, points of interest, the far field beyond the river (the operations' new
+-- field, on Grubstake's side). The same map every time it is played.
 pd.SEED, pd.KIND = 555, "river"
 
 function pd.start(seed, difficulty)

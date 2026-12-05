@@ -102,9 +102,8 @@ function relief.lay(s, high, half, ramps)
   return placed, refused
 end
 
--- (Its two sets read by number, not by the "i,j" string: the dressing reads them a few million times, and a string
--- built a read cost more than the rest of the read, 2026-12-04. Remembered for the storage.relief they came from, which
--- relief.lay alone writes, each time a new table; never saved.)
+-- (Remembered for the storage.relief they came from, which relief.lay alone writes, each time a new table; never
+-- saved.)
 local floor = math.floor
 local seen, walls_n, high_n
 local function sets(r)

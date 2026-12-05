@@ -1,19 +1,16 @@
--- The skirmish (the menu pass, 2026-12-04; docs/release/menu-proposal.md): a generated map of a kind (missions/mapgen.lua)
--- and a seed, two sides, the rules its setup screen chose (scripts/setup.lua). It plays on the slice's machinery
--- (missions/slice.lua: the layout, the bases, the dressing, the result) with words of its own: one objective, C&C's rule,
--- and its own lines on the score page (Trucks' trucks and derricks were the skirmish's until today).
+-- The skirmish (the menu pass; docs/release/menu-proposal.md): a generated map of a kind (missions/mapgen.lua) and a
+-- seed, two sides, the rules its setup screen chose (scripts/setup.lua). It plays on the slice's machinery
+-- (missions/slice.lua: the layout, the bases, the dressing, the result) with words of its own: one objective, C&C's
+-- rule, and its own lines on the score page (Trucks' trucks and derricks were the skirmish's until today).
 --
--- The interface with the player-side Grubstake work (another branch, 2026-12-04; agreed by message):
+-- The interface with the player-side Grubstake work (another branch; agreed by message):
 --   start(seed, difficulty, opts), opts the setup: {kind, seed, difficulty, plan, factions = {player, foe},
---     colours = {player, foe}, credits, cap, superweapons, favours, crates, speed, start, units}; any field left out
+--     Colours = {player, foe}, credits, cap, superweapons, favours, crates, speed, start, units}; any field left out
 --     takes its default (skirmish.defaults: each side its headquarters vehicle alone and four of its starting force,
---     RA2's start, 2026-12-05).
+--     RA2's start).
 --   It calls slice.start(seed, difficulty, {skirmish = true, generate = true, kind, plan, credits, factions, colours,
 --     start, units}).
---   slice.start lays each side by opts.factions and calls production.set_faction for both. What was laid is read back
---   (production.faction) into storage.skirmish.laid, and storage.skirmish.fallback is true when it differs from what was
---   asked (since the two branches were merged, 2026-12-04, never: scenario skirmish part 1 begins a Grubstake player
---   against the Engineer and checks both laid).
+--   slice.start lays each side by opts.factions and calls production.set_faction for both.
 --   storage.skirmish = {setup = the setup resolved, laid = {player, foe}, fallback}   (a game's: dropped by a reset)
 local shared = require("shared")
 local slice = require("scripts.missions.slice")
@@ -62,10 +59,10 @@ end
 function skirmish.map_name(kind, seed) return {"ert.map-name", {"ert.kind-" .. kind}, seed} end
 
 -- What a kind's map lays its roads with, over the slice's gravel (campaign.begin reads them after the start). The city
--- (the author, 2026-12-04, of the trailer's gun run): its roads to it asphalt, its own streets the kerbed street and
--- its old town cobbled (their cells' own styles, mapgen.lua's plan; missions/city.lua). No kerbs of Communal Comforts':
--- flat, but on the water_tile layer, which the driver's path requests collide with (drive.lua), they walled every
--- street, and 287 of 296 tanks' orders in the city found no path, scenario traffic. The kit's asphalt draws its kerb.
+-- (of the trailer's gun run): its roads to it asphalt, its own streets the kerbed street and its old town cobbled
+-- (their cells' own styles, mapgen.lua's plan; missions/city.lua). No kerbs of Communal Comforts': flat, but on the
+-- water_tile layer, which the driver's path requests collide with (drive.lua), they walled every street, and 287 of 296
+-- tanks' orders in the city found no path, scenario traffic. The kit's asphalt draws its kerb.
 skirmish.ROADS = {city = {ROAD_STYLE = "asphalt", ROAD_KERBS = false, ROAD_WALKS = true}}
 
 -- The enemy's faction as laid, else as asked, else Grubstake.

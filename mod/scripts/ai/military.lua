@@ -21,10 +21,10 @@ local deploy = require("scripts.deploy")
 local production = require("scripts.production")
 local ledger = require("scripts.ledger")
 
--- Floating (the author, 2026-11-30): at shared.AI.float.supply of the cap with its.bank in hand, its losses come back
--- as soon as they fall, so it spends men: its waves go whole, and its pushes go whatever defence it believes in, every
--- FLOAT_EVERY minutes. (Grubstake's AI stood at the cap with 18,200 in the field and 28,000 in hand from minute 10, its
--- push going at 16:49; 18 of its units died in the game, a mirror game's after-action record.)
+-- Floating: at shared.AI.float.supply of the cap with its.bank in hand, its losses come back as soon as they fall, so
+-- it spends men: its waves go whole, and its pushes go whatever defence it believes in, every FLOAT_EVERY minutes.
+-- (Grubstake's AI stood at the cap with 18,200 in the field and 28,000 in hand from minute 10, its push going at 16:49;
+-- 18 of its units died in the game, a mirror game's after-action record.)
 local function floating(ctx) return ctx.a.float == true end
 
 local military = {}
@@ -61,8 +61,6 @@ local SITE_WORTH = 400
 -- (Its pool's share kept home when it reinforces a wave out.)
 local REINFORCE_KEEP = 0.25
 local REINFORCE_N, REINFORCE_WORTH, REINFORCE_STOP = 5, 1500, 0.3
--- (cap: the group's pace, tiles a second, registry.order's and drive.lua's: a wave of foot and wheels set off at each
--- one's own speed and strung out over 120 to 240 tiles, three dissected games of 2026-11-30.)
 local function send(ctx, ids, kind, pos, cap)
   local a = ctx.a
   local n = #ids
@@ -179,10 +177,10 @@ end
 
 -- The weakest target it believes in: an enemy's derrick or building, scored by what it believes defends it; none it
 -- believes stronger than the wave (turret suicide). Nothing believed: the enemy's start.
--- Scars (the author, 2026-11-30, of valley 33: Grubstake's waves went nine times at one held derrick believed
--- undefended, the defenders out of its sight by then, and lost 17 to 4, 7 to 1, 8 to 4): where its waves and pushes
--- lost worth, that worth times shared.AI.scars.weight is believed there too, halving each.half_life seconds. Its own
--- loss is its own knowledge: no read of the enemy.
+-- Scars (of valley 33: Grubstake's waves went nine times at one held derrick believed undefended, the defenders out of
+-- its sight by then, and lost 17 to 4, 7 to 1, 8 to 4): where its waves and pushes lost worth, that worth times
+-- shared.AI.scars.weight is believed there too, halving each.half_life seconds. Its own loss is its own knowledge: no
+-- read of the enemy.
 local function scar(ctx, pos, lost)
   if not pos or lost <= 0 then return end
   local a = ctx.a
@@ -331,7 +329,7 @@ local function waves(ctx, by, tick)
     -- Reinforcing: while it goes, each 10 s, its pool past a quarter of itself joins it at its pace. (Its pool stood at
     -- home 41 and 49 strong beside a guard of 16 and 23 while waves of 5 and 19 were out, valley 99 dissected.) (In a
     -- batch of REINFORCE_N or REINFORCE_WORTH, and none to a wave that has lost REINFORCE_STOP of what it was sent: one
-    -- and two at a time, they walked alone into the defence that held the wave, the author watching 8080.)
+    -- and two at a time, they walked alone into the defence that held the wave.)
     if w.state == "go" and not w.back and tick % 600 < 60 and #by.pool > 0 and sum(by.wave) >= w.sent * (1 - REINFORCE_STOP) then
       table.sort(by.pool, function(p, q) return value(p.base) > value(q.base) end)
       local keep = math.floor(#by.pool * REINFORCE_KEEP)
@@ -434,9 +432,9 @@ local function waves(ctx, by, tick)
     ids[#ids + 1] = by.pool[i].id; sent = sent + value(by.pool[i].base)
   end
   local t = target(ctx, sent, ids)
-  -- Held (the author, from play: one derrick fortified, and it massed at home for ten minutes and sent nothing): first
-  -- the whole pool, to the cap; held twice running, at what the pool is worth past 0.6 of the defence (the push's own
-  -- rule), the weakest it believes in.
+  -- Held (one derrick fortified, and it massed at home for ten minutes and sent nothing): first the whole pool, to the
+  -- cap; held twice running, at what the pool is worth past 0.6 of the defence (the push's own rule), the weakest it
+  -- believes in.
   if not t then
     local all, worth_all = {}, 0
     for i = 1, math.min(#by.pool, shared.AI.wave_cap) do all[#all + 1] = by.pool[i].id; worth_all = worth_all + value(by.pool[i].base) end
@@ -500,7 +498,6 @@ local function defend(ctx, by, tick)
   local was, hurt = a.truck_hp or {}, {}
   a.truck_hp = {}
   for i = 2, #guarded do
-    -- (Its trucks alone: its derricks are guarded places too since 2026-11-30.)
     local rec = guarded[i].truck
     if rec then
       local hp = rec.e.health
@@ -508,11 +505,10 @@ local function defend(ctx, by, tick)
       a.truck_hp[rec.id] = hp
     end
   end
-  -- Each threat by the place it threatens, and the greatest answered alone. (Every threat in one weighted middle until
-  -- 2026-11-30: a raider by a far derrick and a push at its base sent its defenders between them.) An army on the
-  -- march, APPROACH_WORTH or more within APPROACH tiles, is a threat to its home before it arrives: at DEFEND alone,
-  -- the Engineer's push of 40 (11,700) was answered only inside Grubstake's base, its wave out and its guards spread,
-  -- and 50 of its units fought it in three pieces, valley 33.
+  -- Each threat by the place it threatens, and the greatest answered alone. An army on the march, APPROACH_WORTH or
+  -- more within APPROACH tiles, is a threat to its home before it arrives: at DEFEND alone, the Engineer's push of 40
+  -- (11,700) was answered only inside Grubstake's base, its wave out and its guards spread, and 50 of its units fought
+  -- it in three pieces, valley 33.
   local near_home, near_list = 0, {}
   for _, u in pairs(b.units) do
     if tick - u.seen <= FRESH and (u.x - h.x) ^ 2 + (u.y - h.y) ^ 2 <= APPROACH * APPROACH then
@@ -624,17 +620,15 @@ local function defend(ctx, by, tick)
   return true
 end
 
--- The final push (DESIGN.md, Pacing: "a final push against a base that fights back"): once its army reaches
--- push_share of the cap or it has sent push_after waves, all of it but the home guard and the scout goes at the
--- enemy's headquarters it believes in (its start if none seen), if what it sends is worth more than the defence it
--- believes stands there (no suicide); over when the headquarters falls or a quarter of what it sent is left.
--- The siege (docs/reviews/2026-11-28-prototype-consult.md, item 4): from its fourth wave, at 80% of the cap or from
--- minute SIEGE, a push every PUSH_EVERY minutes while it lives; between pushes its waves go at half size.
--- A push: all but the guard and the scout, at the headquarters it believes in (its start if none seen). It goes when
--- worth more than the defence it believes there, or after two holds running at 60% of it; held, it wants what cracks
--- that defence (economy.lua buys it first: dozers for turrets, sappers for generators, slug buggies for tanks). It
--- gathers GATHER seconds at the lane's derrick it believes weaker (misjudged now and then, its personality's), in sight
--- of the lane: the telegraph (EVA tells the player who sees it, eva.lua), then goes. Over when a quarter is left.
+-- The final push (DESIGN.md, Pacing: "a final push against a base that fights back"): once its army reaches push_share
+-- of the cap or it has sent push_after waves, all of it but the home guard and the scout goes at the enemy's
+-- headquarters it believes in (its start if none seen), if what it sends is worth more than the defence it believes
+-- stands there (no suicide); over when the headquarters falls or a quarter of what it sent is left. A push: all but the
+-- guard and the scout, at the headquarters it believes in (its start if none seen). It goes when worth more than the
+-- defence it believes there, or after two holds running at 60% of it; held, it wants what cracks that defence
+-- (economy.lua buys it first: dozers for turrets, sappers for generators, slug buggies for tanks). It gathers GATHER
+-- seconds at the lane's derrick it believes weaker (misjudged now and then, its personality's), in sight of the lane:
+-- the telegraph (EVA tells the player who sees it, eva.lua), then goes. Over when a quarter is left.
 local SIEGE, PUSH_EVERY, GATHER, SIEGE_FROM = 14, 5, 20, 10
 local function headquarters(ctx)
   local a, b = ctx.a, belief.of(ctx.force)
@@ -739,7 +733,6 @@ local function push(ctx, by, tick)
     end
     return true
   end
-  -- (Its army's supply against the cap's: the cap is supply since 2026-11-30.)
   local army = 0
   for _, list in ipairs({by.pool, by.guard, by.wave, by.hunter, by.scout}) do for _, rec in ipairs(list) do army = army + shared.supply_of(rec.base) end end
   local minute = (tick - a.started) / 3600
@@ -765,9 +758,7 @@ local function push(ctx, by, tick)
   for _, list in ipairs({by.pool, by.hunter}) do
     for _, rec in ipairs(list) do ids[#ids + 1] = rec.id; sent = sent + value(rec.base) end
   end
-  -- (Far the stronger, its guard too but a quarter of it: its army DOMINATE times the enemy's it believes in. The
-  -- Engineer at 12,500 to Grubstake's 750 pushed with 12 of its men, the rest at home, and the game ran out, valley
-  -- 66's batch, 2026-12-01.)
+  -- (Far the stronger, its guard too but a quarter of it: its army DOMINATE times the enemy's it believes in.)
   local theirs, mine = 0, 0
   local bel = belief.of(ctx.force)
   for _, u in pairs(bel and bel.units or {}) do theirs = theirs + belief.value_of(u.kind) * belief.weight(u) end
@@ -816,8 +807,6 @@ local EXPAND_DEF, EARLY = 300, 6
 local TRIP_STALL = 30   -- seconds a capture trip may make no way before it is given up
 local function expand(ctx, by, tick)
   local a = ctx.a
-  -- (Two at once in its first EARLY minutes, one after: one at a time, each used up by its capture since 2026-11-30, the
-  -- race for the map went to whichever side trained faster, Grubstake 9.3 sites by minute 10 to the Engineer's 5.)
   local jumpers, busy = {}, {}
   for _, rec in ipairs(own.units(ctx.force)) do
     -- (Not one given up on while it stands where it stuck, and counted it kept every other capture home; walked 8 tiles
@@ -927,8 +916,7 @@ local function guard(ctx, by)
   -- (Half of it while floating: what falls at home comes back at once.)
   local want = math.floor(army * shared.AI.home_guard * (floating(ctx) and 0.5 or 1) + 0.5)
   -- (Its cheapest at home, its best in the field: the guard took the pool's newest, kept them for good, and the newest
-  -- were its best, eight scorchers waiting in Grubstake's base while its waves went without them, the author watching
-  -- 8080.)
+  -- were its best, eight scorchers waiting in Grubstake's base while its waves went without them.)
   local function by_value(x, y) return value(x.base) > value(y.base) end
   table.sort(by.pool, by_value)          -- dearest first; the cheapest at the end
   while #by.guard < want and #by.pool > 0 do
@@ -954,10 +942,10 @@ local function guard(ctx, by)
   end
 end
 
--- Its breach (the author, from play: a dozer that had nearly broken through two turrets drove at the derrick they
--- guarded and rammed it, the turrets firing on): each 5 s, a building-breaker of a wave or a push (a sapper's structure
--- charge, a dozer's ram) within BREACH of its target goes at the nearest defence it believes in there, within BREACH_R
--- of the target, its order kept and given back once none is left. A crusher treads holds on a clump is left to it.
+-- Its breach (a dozer that had nearly broken through two turrets drove at the derrick they guarded and rammed it, the
+-- turrets firing on): each 5 s, a building-breaker of a wave or a push (a sapper's structure charge, a dozer's ram)
+-- within BREACH of its target goes at the nearest defence it believes in there, within BREACH_R of the target, its
+-- order kept and given back once none is left. A crusher treads holds on a clump is left to it.
 local BREACH, BREACH_R = 25, 20
 local function breaker(kind)
   local st = shared.STATS[kind]
@@ -1272,7 +1260,7 @@ local function clear_garrisons(ctx, by, tick)
     if shared.GARRISON.clear[rec.base] then
       -- (To a point outside it on the clearer's side, not its middle: a walk that ends inside a building the engine
       -- plans through it, and an armed man blocked by what he can destroy shoots it, so they fired on at it emptied;
-      -- the author, spectating forest 4242, 2026-12-01; scenario aiclear sappers=3.)
+      -- scenario aiclear sappers=3.)
       local p = rec.e.position
       local dx, dy = p.x - best.x, p.y - best.y
       local dl = math.max(0.1, math.sqrt(dx * dx + dy * dy))
@@ -1366,8 +1354,7 @@ local function use_favours(ctx, tick)
   end
   -- (The landings, the airlift's and the ambush's: down where its own side fights, never on the enemy's thickest:
   -- land_behind tiles behind its wave's front as it nears its target, or halfway out to a threat it is defending its
-  -- home against. Aimed at the enemy's hot spot, each side dropped its men into the other's base every clock, six lost
-  -- and nothing killed, five times a game: seed 11 traced, 2026-12-05.)
+  -- home against.)
   for _, k in ipairs({"airlift", "ambush"}) do
     if favours.wait(force, k) == 0 then
       local at
@@ -1411,10 +1398,10 @@ local function use_favours(ctx, tick)
   end
 end
 
--- Outposts (the author, 2026-11-30: a second base a deployed vehicle's, a refinery a mining outpost): a refinery of its
--- more than OUT_FROM tiles from home with no outpost of its within OUT_NEAR wants one (a.outpost_wanted, economy.lua
--- buys its deployable); the deployable goes to the spot nearest home round that refinery where its building fits, and
--- deploys there. Each 10 s.
+-- Outposts (a second base a deployed vehicle's, a refinery a mining outpost): a refinery of its more than OUT_FROM
+-- tiles from home with no outpost of its within OUT_NEAR wants one (a.outpost_wanted, economy.lua buys its deployable);
+-- the deployable goes to the spot nearest home round that refinery where its building fits, and deploys there. Each 10
+-- s.
 local OUT_FROM, OUT_NEAR, STUCK_FOR = 40, 20, 30
 local function outposts(ctx, tick)
   if tick % 600 >= 60 then return end

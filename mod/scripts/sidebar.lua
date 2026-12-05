@@ -95,8 +95,7 @@ local function build(p, force)
   local row = f.add{type = "flow", name = "ert_side_tools", direction = "horizontal"}
   row.add{type = "button", name = "ert_side_sell", caption = {"ert.sell"}, tooltip = {"ert.sell-tooltip"}}
   row.add{type = "button", name = "ert_side_repair", caption = {"ert.repair"}, tooltip = {"ert.repair-tooltip"}}
-  -- (A third, Pump, bought a derrick's pump till 2026-12-05: cut, the author.) The powers, each on a clock (the
-  -- mechanics consult's item 5): a row of their own, each button its wait.
+  -- The powers, each on a clock (the mechanics consult's item 5): a row of their own, each button its wait.
   local pw = f.add{type = "flow", name = "ert_side_powers", direction = "horizontal"}
   -- (Its side's own top weapon: the Engineer's missile, Grubstake's rocket storm; words.lua.)
   local P = shared.POWERS[words.faction(force) == "grubstake" and "storm" or "nuke"]
@@ -127,8 +126,8 @@ local function build(p, force)
   f.add{type = "label", name = "ert_side_power"}
   -- The body: the power strip down the cameos' left edge, the cameos in a pane that scrolls on a short screen. (The
   -- strip inside the pane, scrolling with the cameos: beside it, as tall as all of them, it held the body taller than
-  -- the screen, the pane never scrolled and the frame cut off the tabs at its foot; the author, from play: the
-  -- upgrades' heading showing and its cameos out of reach.)
+  -- the screen, the pane never scrolled and the frame cut off the tabs at its foot: the upgrades' heading showing and
+  -- its cameos out of reach.)
   local body = f.add{type = "flow", name = "ert_side_body", direction = "horizontal"}
   body.style.vertically_stretchable, body.style.vertically_squashable = true, true
   local pane = body.add{type = "scroll-pane", name = "ert_side_scroll", horizontal_scroll_policy = "never",
@@ -166,8 +165,8 @@ local function build(p, force)
         local pic = shared.BUILD[name].picture or shared.cameo(name, force)
         local b = cell.add{type = "sprite-button", name = "ert_build_button", style = "ert_cameo", sprite = pic,
           tooltip = tooltip(name), tags = {ert_build = name, ert_tab = tab}}
-        -- (Both buttons: the right-click that holds and cancels never reached the handler in the window, the author's
-        -- play test, 2026-12-05; the ui test calls the handler and passed.)
+        -- (Both buttons: the right-click that holds and cancels never reached the handler in the window; the ui test
+        -- calls the handler and passed.)
         b.mouse_button_filter = {"left-and-right"}
         local wipe = b.add{type = "sprite", name = "ert_cameo_wipe", sprite = "ert-wipe-0", style = "ert_cameo_wipe"}
         wipe.ignored_by_interaction, wipe.visible = true, false
@@ -329,11 +328,11 @@ function sidebar.radar_on(force)
 end
 
 -- The minimap at the sidebar's head while the radar is on; EVA says when it comes and goes.
--- The radar (the author, from play; the UI consult's item 7): a frame of its own over the sidebar while the radar is
--- on. The engine's minimap (it draws the chart, and the fog's eye charts the whole map), under a grid of RADAR_CELLS
--- cells blacked where the player has never seen (fog.darkness at its shroud), and a box where the camera looks; a click
--- on it takes the view there. Overlays ignore clicks. (Cells of 8 px, as many as fill the slot: 32 cells of whole
--- pixels left the map's right and foot uncovered.)
+-- The radar (the UI consult's item 7): a frame of its own over the sidebar while the radar is on. The engine's minimap
+-- (it draws the chart, and the fog's eye charts the whole map), under a grid of RADAR_CELLS cells blacked where the
+-- player has never seen (fog.darkness at its shroud), and a box where the camera looks; a click on it takes the view
+-- there. Overlays ignore clicks. (Cells of 8 px, as many as fill the slot: 32 cells of whole pixels left the map's
+-- right and foot uncovered.)
 local RADAR_CELL = 8
 local RADAR_CELLS = math.floor((WIDTH - 12) / RADAR_CELL)
 local function radar_geometry()

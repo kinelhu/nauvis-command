@@ -1,6 +1,6 @@
--- The hidden surface the menus draw on (the menu pass, 2026-12-04; DESIGN.md, Findings, map previews in the GUI): a
--- camera element shows a surface and the render objects on it, so a map's replica, the score page's graphs and later the
--- heatmap are drawn here and seen through cameras. Nothing is autoplaced on it; it is never played on.
+-- The hidden surface the menus draw on (the menu pass; DESIGN.md, Findings, map previews in the GUI): a camera element
+-- shows a surface and the render objects on it, so a map's replica, the score page's graphs and later the heatmap are
+-- drawn here and seen through cameras. Nothing is autoplaced on it; it is never played on.
 --   storage.preview = {objs = {[tag] = {render objects}}, laid = {[tag] = key of what is laid}}
 local shared = require("shared")
 local ore = require("scripts.ore")
@@ -11,9 +11,7 @@ preview.NAME = "ert-preview"
 preview.STEP, preview.N = 4, 56
 -- Where each drawing lies on the surface.
 preview.AT = {replica = {x = 0, y = 0}, graph = {x = 400, y = 0}}
--- (A camera element at zoom z shows about size / (32 z) times FIT tiles across, not size / (32 z): at size / (32 tiles)
--- the replica's homes sat on the picture's edge, 88 of its 118 tiles in view, the window's shots, 2026-12-04, and the
--- probe's of the proposal before them. Measured, not documented.)
+-- (Measured, not documented.)
 preview.FIT = 0.745
 
 function preview.surface()
@@ -50,9 +48,7 @@ function preview.keep(tag, o)
   return o
 end
 
--- A layout's ground as the replica draws it: water as it is, high ground dry, the rest grass. The city map's (mapgen's
--- city plan, L.city) its blocks concrete, its parks grass, its streets dark (lab-dark-2, asphalt's tone: refined
--- concrete beside concrete read as one grey mass): without them its replica was the plain's (the menu shots, 2026-12-04).
+-- A layout's ground as the replica draws it: water as it is, high ground dry, the rest grass.
 local function tile_of(L, x, y)
   local t = L.tile_at(x + 0.5, y + 0.5)
   if t:find("water") then return (t == "deepwater" and "deepwater") or (t == "water-shallow" and "water-shallow") or "water" end

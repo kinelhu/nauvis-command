@@ -1,9 +1,9 @@
--- Team colour (the author, 2026-12-02). A force's colour is its custom_color: the engine tints every layer of
--- apply_runtime_tint by it on a building (its render's team mask) and a unit (its mask), and a car by its own colour
--- (set here at its making, from its force's). Each side the colour chosen for it on the skirmish's setup screen, else
--- its faction's default (shared.TEAM.default), and a side whose colour another side has already takes the next free one
--- in shared.TEAM.order. (The per-player mod setting ert-team-colour is gone, the author, 2026-12-04. A stored value of
--- it is dropped by the engine with the setting, and nothing reads it.)
+-- Team colour. A force's colour is its custom_color: the engine tints every layer of apply_runtime_tint by it on a
+-- building (its render's team mask) and a unit (its mask), and a car by its own colour (set here at its making, from
+-- its force's). Each side the colour chosen for it on the skirmish's setup screen, else its faction's default
+-- (shared.TEAM.default), and a side whose colour another side has already takes the next free one in shared.TEAM.order.
+-- (The per-player mod setting ert-team-colour is gone. A stored value of it is dropped by the engine with the setting,
+-- and nothing reads it.)
 --   storage.team = {[force name] = colour name}
 local shared = require("shared")
 

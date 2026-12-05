@@ -1,12 +1,12 @@
--- A man standing (shared.STAND; the author, 2026-12-03, of the infantry's own figures in the sandbox: a stopped soldier
--- froze on a run frame). The engine gives a unit no idle animation, and shows a unit that stops on whatever frame of
--- its run it stopped on. A man with a standing form (<name>-stand, prototypes/roster.lua: his standing picture for his
--- run) who holds, has arrived where he was sent, has no order, or is capturing (his capture counting: rec.capture; the
--- author, 2026-12-04, of the trailer), and has not moved for STILL ticks, is remade in it (not one
--- attacking or attack-moving: still while he fires, swapped each pause, he would churn) (registry.reform: same place, facing,
--- health and order); he is remade back as soon as he moves (a hold's distraction sends him at an enemy) or is given an
--- order that is not a hold (registry.order's hook). A man dug in, digging or getting up is digin.lua's.
--- Each swap re-aims whoever was ordered to attack him (registry.order: the order's target is his id, its entity new).
+-- A man standing (shared.STAND, of the infantry's own figures in the sandbox: a stopped soldier froze on a run frame).
+-- The engine gives a unit no idle animation, and shows a unit that stops on whatever frame of its run it stopped on. A
+-- man with a standing form (<name>-stand, prototypes/roster.lua: his standing picture for his run) who holds, has
+-- arrived where he was sent, has no order, or is capturing (his capture counting: rec.capture, of the trailer), and has
+-- not moved for STILL ticks, is remade in it (not one attacking or attack-moving: still while he fires, swapped each
+-- pause, he would churn) (registry.reform: same place, facing, health and order); he is remade back as soon as he moves
+-- (a hold's distraction sends him at an enemy) or is given an order that is not a hold (registry.order's hook). A man
+-- dug in, digging or getting up is digin.lua's. Each swap re-aims whoever was ordered to attack him (registry.order:
+-- the order's target is his id, its entity new).
 --   rec.still = {x, y, since}; rec.stood = {x, y} where he was set standing
 local shared = require("shared")
 local registry = require("scripts.registry")

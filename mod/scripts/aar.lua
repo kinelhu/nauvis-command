@@ -1,5 +1,5 @@
--- The after-action report's record (the author, 2026-11-30). One record a game, kept in storage, read by whatever draws
--- it: today tools/aar.py's page from a test's aar.json; later the debrief's own tabs. Nothing here draws.
+-- The after-action report's record. One record a game, kept in storage, read by whatever draws it: today tools/aar.py's
+-- page from a test's aar.json; later the debrief's own tabs. Nothing here draws.
 --   storage.aar = {started, every, sides = {[force] = side}, events = {{t, force, kind, text, x, y}}}
 --   side = {faction, samples = {{t, army, supply, bank, earned}}, kinds = {[name] = {built, lost, lost_value, kills,
 --     killed_value}}, ai = {plan, lines = {{t, text}}} | nil}
@@ -13,15 +13,14 @@ local ore = require("scripts.ore")
 local aar = {}
 local EVERY = 30 * 60          -- ticks a sample
 local MOST = {events = 600, lines = 600, deaths = 5000, snaps = 180}
-local SNAP = 10 * 60           -- ticks an army snapshot (the trace: the author, 2026-11-30, wanting to see
-                               -- what happens within single games)
+local SNAP = 10 * 60           -- ticks an army snapshot (the trace of what happens within a game)
 aar.roles = nil                -- set by control.lua: an AI force's unit roles (storage.ai[f].roles), or nil
 aar.supply = nil               -- set by control.lua: production.headcount
 aar.faction = nil              -- set by control.lua: production.faction
 aar.spots = nil                -- set by control.lua: the mission's spots (homes, derricks, sites, ore fields)
 
 -- The map, once, at the first sample (the mission laid by then): its ground every STEP tiles as a row of letters ("w"
--- water, " " off the map, "." ground), its half-width, and its spots: for the heatmaps (the author, 2026-11-30).
+-- water, " " off the map, "." ground), its half-width, and its spots: for the heatmaps.
 local STEP = 6
 local function map_of()
   local s = game.surfaces.nauvis
@@ -42,8 +41,7 @@ local function map_of()
     for _, p in ipairs(list or {}) do out[#out + 1] = {x = p.x or p[1], y = p.y or p[2], kind = p.kind or p[3]} end
     return out
   end
-  -- (The ore fields as laid, each its square and kind, for the replay to draw: the author, 2026-11-30. The mission's
-  -- spots when none was laid.)
+  -- (The ore fields as laid, each its square and kind, for the replay to draw. The mission's spots when none was laid.)
   local fields = {}
   for _, f in ipairs(ore.fields()) do fields[#fields + 1] = {x = f.x, y = f.y, kind = f.kind, size = f.size} end
   return {half = half, step = STEP, rows = rows, homes = {player = sp.player, foe = sp.ai}, derricks = pts(sp.derricks),
@@ -193,7 +191,7 @@ local function snap()
       spread = math.floor(spread), far = far}
   end
   -- (And every unit and building where it stands, for the replay: per side, flat rows of kind index, x, y, health in
-  -- tenths, role index. The author, 2026-11-30)
+  -- tenths, role index.)
   r.kinds = r.kinds or {}; r.kind_ix = r.kind_ix or {}
   r.role_names = r.role_names or {}; r.role_ix = r.role_ix or {}
   local function ix(list, map, name)
@@ -262,8 +260,6 @@ function aar.sample()
   if r and not r.map then r.map = map_of() end
   local worth = {}
   for _, rec in ipairs(registry.each()) do
-    -- (Armed units only: harvesters, trucks, capturers and deployables counted in it until 2026-11-30, four harvesters
-    -- 2,400 of a 4,100 "army" at minute 6, valley 33.)
     local st = rec.kind == "unit" and shared.STATS[rec.base]
     if st and st.warhead and rec.e.valid then
       local f = rec.e.force.name
@@ -291,9 +287,9 @@ end
 
 function aar.record() return storage.aar end
 
--- The most valuable unit a side had (the score page's MVP; the menu pass, 2026-12-04): the unit whose kills were worth
--- the most, kept at each kill (its tally only rises, so the best at any kill is the best of the game). Its kind, rank,
--- the worth it destroyed, and whether it stood at the end.
+-- The most valuable unit a side had (the score page's MVP; the menu pass): the unit whose kills were worth the most,
+-- kept at each kill (its tally only rises, so the best at any kill is the best of the game). Its kind, rank, the worth
+-- it destroyed, and whether it stood at the end.
 function aar.mvp(rec)
   local r = storage.aar
   if not (r and not r.ended and rec and rec.e and rec.e.valid and rec.vet) then return end

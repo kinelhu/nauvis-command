@@ -1,7 +1,7 @@
--- Mission 3, "Pact" (docs/reviews/2026-11-28-prototype-consult.md, section 4): a third party as a weapon. The player
--- south-west, Grubstake north-east, three nests on the diagonal between. Grubstake's pacifier antennas hold a cease
--- fire between it and the wild; the forward one points the nests' raids at the player. With both down the pact is
--- broken and the nests turn on Grubstake.
+-- Mission 3, "Pact" (docs/reviews/-prototype-consult.md, section 4): a third party as a weapon. The player south-west,
+-- Grubstake north-east, three nests on the diagonal between. Grubstake's pacifier antennas hold a cease fire between it
+-- and the wild; the forward one points the nests' raids at the player. With both down the pact is broken and the nests
+-- turn on Grubstake.
 local registry = require("scripts.registry")
 local base = require("scripts.base")
 local ledger = require("scripts.ledger")

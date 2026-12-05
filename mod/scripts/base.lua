@@ -65,10 +65,9 @@ local function gap(ax0, ay0, ax1, ay1, bx0, by0, bx1, by1)
   local dy = math.max(0, by0 - ay1, ay0 - by1)
   return math.max(dx, dy)
 end
--- Whether `name` at pos keeps its roof off its side's buildings and theirs off it (the author's play test, 2026-12-05):
--- the building further south is drawn on top, so its body (BODIES, its picture's visible part) must not reach the
--- ground (collision box) of one further north. For what the game lays and the AI places; a player's own placing is the
--- player's.
+-- Whether `name` at pos keeps its roof off its side's buildings and theirs off it: the building further south is drawn
+-- on top, so its body (BODIES, its picture's visible part) must not reach the ground (collision box) of one further
+-- north. For what the game lays and the AI places; a player's own placing is the player's.
 function base.roof_clear(force, name, pos)
   local mine = BODIES[name]
   local ax0, ay0, ax1, ay1 = box_of(name, pos)
@@ -128,11 +127,8 @@ function base.can_place(force, name, pos)
       if gap(x0, y0, x1, y1, bx0, by0, bx1, by1) <= (shared.ANCHOR_REACH[b.name] or shared.BUILD_REACH) then return true end
     end
   end
-  -- (A refinery stood by any ore field until 2026-11-30; now in a base's reach as any building, C&C's rule: the author.
-  -- A far field is mined from a deployed post or camp beside it, or by harvesters driving from home.)
-  -- (Walls, then every defence, in a base's reach alone, 2026-12-05: a derrick ringed with walls blocked every capture,
-  -- and a turret on a derrick by the enemy's door held its base in; the author. A defence went by a held derrick,
-  -- within 3, and by a refinery till then; a refinery is an anchor as any building.)
+  -- (A far field is mined from a deployed post or camp beside it, or by harvesters driving from home.) (A defence went
+  -- by a held derrick, within 3, and by a refinery till then; a refinery is an anchor as any building.)
   return false, "too-far"
 end
 
@@ -162,8 +158,8 @@ function base.place(force, name, pos)
 end
 base.on_placed = nil
 
--- Low power shown where it bites (the author, 2026-11-27): a blinking unplugged icon over each building that draws,
--- while its force is short. Checked each second.
+-- Low power shown where it bites: a blinking unplugged icon over each building that draws, while its force is short.
+-- Checked each second.
 --   storage.base_low[force] = {[registry id] = render object}
 -- Each second, every headquarters standing pays its side shared.HQ_INCOME.
 function base.hq_income(tick)
@@ -212,7 +208,7 @@ function base.tick(tick)
         -- (A powered turret dark under low power: cut Grubstake's shacks and its scrap cannons fall silent;
         -- disabled_by_script, as `active` is read only in 2.1.) Its dark shown to every side, a blinking unplugged
         -- icon: a rebuilt cannon stood dark among the player's units, full health and silent, and read as a dead turret
-        -- that would not go (the author, 2026-11-27).
+        -- that would not go.
         if shared.POWERED_TURRETS[b.name] then
           b.e.disabled_by_script = low
           storage.base_dark = storage.base_dark or {}

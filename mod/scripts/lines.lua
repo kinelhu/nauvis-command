@@ -1,7 +1,7 @@
--- Order lines (the UI pass, 2026-11-29; Generals' waypoint lines): from each unit the player has selected to where its
--- order sends it, while it is on its way: green a move, orange an attack-move, red an attack, blue a capture's target,
--- yellow a harvester's leg (to ore or its dock), a small ring at the end; then on along its waypoints (rec.queue,
--- ALT + right-click), leg by leg, each its own colour.
+-- Order lines (the UI pass; Generals' waypoint lines): from each unit the player has selected to where its order sends
+-- it, while it is on its way: green a move, orange an attack-move, red an attack, blue a capture's target, yellow a
+-- harvester's leg (to ore or its dock), a small ring at the end; then on along its waypoints (rec.queue, ALT +
+-- right-click), leg by leg, each its own colour.
 -- Drawn for the selecting player only, redrawn each half second (a line follows its unit).
 --   storage.lines = {[player] = {render objects}}
 local registry = require("scripts.registry")

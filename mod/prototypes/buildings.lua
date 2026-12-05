@@ -15,7 +15,7 @@ building("ert-command-post", {icon = "__base__/graphics/icons/radar.png", health
 
 -- The forward post (a command truck deployed): its own render (tools/blender/eng_forward_post.py: the truck on its
 -- jacks, an armoured block, a short mast, the team's colour on its roofs and banner), which util.building puts in place
--- of the stand-in below (Landing Party's command relay, which read as a radar station, no faction colour; the author).
+-- of the stand-in below (Landing Party's command relay, which read as a radar station, no faction colour).
 building("ert-forward-post", {icon = "__base__/graphics/icons/radar.png", health = shared.STATS["ert-forward-post"].health,
   collision = {{-1.4, -1.4}, {1.4, 1.4}}, selection = {{-1.6, -1.6}, {1.6, 1.6}},
   animations = {layers = {u.sheet("player/command-relay", "body", nil, 0.5),
@@ -97,8 +97,8 @@ do
   sh.final_action = nil
   data:extend({sh})
   -- (Lobbed: the shell as a stream's one particle, falling in an arc, the shell's action where it lands. As an
-  -- artillery projectile it flew flat and slow: the author, watching 8080. Its horizontal speed: its range in its
-  -- flight's time, so at full range it is in the air st.flight s.)
+  -- artillery projectile it flew flat and slow. Its horizontal speed: its range in its flight's time, so at full range
+  -- it is in the air st.flight s.)
   local function anim(spr)
     if not spr then return nil end
     if spr.layers then
@@ -204,7 +204,6 @@ data:extend({gtg, {type = "item", name = "ert-gate", icon = gtg.icon, hidden = t
 do
   local S = require("__landing-party-graphics__.graphics.sheets")["player/threat-scanner"].north
   local function l(file, extra)
-    -- (Its files hold frame 0 alone, whatever its sheet's 8 say: the smoke test's window refused 8, 2026-11-28.)
     local x = {filename = "__landing-party-graphics__/graphics/player/threat-scanner/north-" .. file .. ".png", width = S.width,
       height = S.height, frame_count = 1, line_length = 1, scale = 0.5, shift = S.shift}
     for k, v in pairs(extra or {}) do x[k] = v end
@@ -217,9 +216,9 @@ end
 
 -- The tesla coil: an ammo turret kept loaded (the Engineer has no electric network), its picture its own render
 -- (tools/blender/eng_tesla_coil.py: the workshop's tesla tower made a 2x2 turret; Space Age's tesla turret had stood
--- in, 3x3 and Fulgora's, the author), the whole coil its base (nothing on it turns: its head an empty picture). Its
--- shot is a script trigger (control.lua's on_script_trigger_effect) that gunnery.chain turns into the tank's lightning:
--- a bolt, then jumps. Dark under low power. (It replaced the laser turret, 2026-11-29.)
+-- in, 3x3 and Fulgora's), the whole coil its base (nothing on it turns: its head an empty picture). Its shot is a
+-- script trigger (control.lua's on_script_trigger_effect) that gunnery.chain turns into the tank's lightning: a bolt,
+-- then jumps. Dark under low power.
 do
   local tt = data.raw["electric-turret"]["tesla-turret"]
   local s = shared.STATS["ert-tesla-coil"]

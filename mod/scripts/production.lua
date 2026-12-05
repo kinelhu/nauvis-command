@@ -5,8 +5,8 @@
 --   cannot pay it. Under low power a units' tab builds at 1 / shared.LOW_POWER_TIME the speed; structures and defences
 --   at full speed (shared.FULL_SPEED_TABS).
 --   A structure tab builds one at a time and holds it ready until placed; a unit tab queues up to shared.QUEUE_MAX and
---   trains the queue's first items at once, one a producer (up to shared.PRODUCERS.max: Generals' factories, the
---   author's pick, 2026-11-29), each unit leaving by the next producer's door in turn, the primary's first.
+--   trains the queue's first items at once, one a producer (up to shared.PRODUCERS.max: Generals' factories), each unit
+--   leaving by the next producer's door in turn, the primary's first.
 --   storage.prod[force name] = {[tab] = {queue = {names}, prog = {s each item in a line}, pay = {credits each}, ready
 --   (a name or nil), stalled, door (the last door used)}}
 local shared = require("shared")
@@ -193,8 +193,8 @@ local function spawn(force, tab, name)
   local pos = p.e.position
   local s = game.surfaces.nauvis
   -- (Out of the side facing away from its headquarters, then the others: always south, a motor pool north of its claim
-  -- office put its cars in the slot between the two and they never got out; the author's play test, 2026-12-05. Each
-  -- side's door a tile and a half past its wall, taken if free ground is within 2 of it; south as before if none.)
+  -- office put its cars in the slot between the two and they never got out. Each side's door a tile and a half past its
+  -- wall, taken if free ground is within 2 of it; south as before if none.)
   local hq
   for _, b in ipairs(base.list(force)) do
     local spec = shared.BUILD[b.name]
@@ -220,7 +220,7 @@ local function spawn(force, tab, name)
   local e = s.create_entity{name = fog.born_as(force, name, at), position = at, force = force}
   if not e then return nil end
   -- (A car out of the door facing away from it: born facing into its own bay, it turned on the spot and wound out
-  -- through the base, the author from play.)
+  -- through the base.)
   if e.type == "car" then e.orientation = face end
   local id = registry.add(e)
   if production.on_spawn then production.on_spawn(force, name, id) end
@@ -256,7 +256,7 @@ function production.tick(tick)
     local _, _, low = base.power(force)
     for tab, t in pairs(tabs) do
       -- (Low power slows the units' tabs alone: buildings and defences build at full speed, so a generator can always
-      -- be had at once, the author's play test, 2026-12-05)
+      -- be had at once)
       local speed = (low and not shared.FULL_SPEED_TABS[tab]) and 1 / shared.LOW_POWER_TIME or 1
       t.stalled = nil
       -- (On hold, the player's right-click: no progress and no spending until it is taken off.)

@@ -16,11 +16,11 @@ function util_.frame0(a, out, dir)
 end
 
 -- A building's selection box over its picture, the C&C way: the roof drawn north of the footprint is the building too
--- (the author, playing Squatter's Rights, 2026-12-04; a click on a town building's roof, 2 to 8 tiles north of its lot,
--- was a click on the ground). roof_top: the box's north edge, the picture's roof line (graphics/buildings/roofs.lua,
--- tools/roof_boxes.py) where it rises above the footprint's (`top`), else `top`. Such a building's selection_priority
--- is under a unit's (50, the engine's default): a man standing on the street before a roof is hovered and clicked
--- before it (command.lua's own lookup keeps the same order).
+-- (a click on a town building's roof, 2 to 8 tiles north of its lot, was a click on the ground). roof_top: the box's
+-- north edge, the picture's roof line (graphics/buildings/roofs.lua, tools/roof_boxes.py) where it rises above the
+-- footprint's (`top`), else `top`. Such a building's selection_priority is under a unit's (50, the engine's default): a
+-- man standing on the street before a roof is hovered and clicked before it (command.lua's own lookup keeps the same
+-- order).
 local okroof, ROOFS = pcall(require, "graphics.buildings.roofs")
 if not okroof or type(ROOFS) ~= "table" then ROOFS = {} end
 util_.ROOF_PRIORITY = 40
@@ -76,10 +76,9 @@ function util_.render_of(name)
   return {layers = layers}
 end
 
--- Rubble the size of a footprint (the author, spectating forest 4242, 2026-12-01): vanilla's big remnants is one heap
--- of 3 by 3 under a 6 by 6 boarding house or an 8 by 6 warehouse. Its four heaps tiled over w by h, one a cell of about
--- 3, each scaled to its cell; four variations, the heaps' order turned in each. ert-rubble-<w>x<h>, made once a size. A
--- footprint under 4 a side keeps vanilla's.
+-- Rubble the size of a footprint: vanilla's big remnants is one heap of 3 by 3 under a 6 by 6 boarding house or an 8 by
+-- 6 warehouse. Its four heaps tiled over w by h, one a cell of about 3, each scaled to its cell; four variations, the
+-- heaps' order turned in each. ert-rubble-<w>x<h>, made once a size. A footprint under 4 a side keeps vanilla's.
 function util_.rubble(w, h)
   w, h = math.floor(w + 0.5), math.floor(h + 0.5)
   if w < 4 and h < 4 then return "big-remnants" end
@@ -139,9 +138,7 @@ function util_.ruin_corpse(name, layers)
   if data.raw.corpse[name] then return name end
   local c = table.deepcopy(data.raw.corpse["big-remnants"])
   c.name, c.localised_name = name, {"ert.rubble"}
-  -- (No shadow layer: a corpse lies on the remnants layer, under the game's shadow pass, so its own shadow was drawn
-  -- over its body and every ruin read near black in the window, the files themselves as bright as their buildings,
-  -- shots.sh rubble, 2026-12-01. A heap's own shading is in its body.)
+  -- (A heap's own shading is in its body.)
   local lit = {}
   for _, l in ipairs(layers) do if not l.draw_as_shadow then lit[#lit + 1] = l end end
   c.animation = {layers = lit}

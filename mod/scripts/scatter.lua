@@ -1,10 +1,10 @@
--- Infantry stepping out of a crusher's path (shared.SCATTER; the author, 2026-12-04, of the trailer; then, of a first
--- cut that ran them 4 to 6 tiles for 2.5 s). When a crusher kills a man (crush.lua), the men of his side in its path
--- (ahead of it, within `ahead` tiles along its heading and `lane` tiles either side of its line) step `min` to `max`
--- tiles aside at a run, square to its heading on the side each stands, a seeded distance, once a crusher each `every`
--- seconds. Arrived, or after `back` seconds, each takes up his own order again, whatever it was. Men beside or behind
--- it, and men dug in, are let be. AI and player men alike; while he steps, the AI's orders to him are refused
--- (own.lua), and the player's own word still wins.
+-- Infantry stepping out of a crusher's path (shared.SCATTER, of the trailer; then, of a first cut that ran them 4 to 6
+-- tiles for 2.5 s). When a crusher kills a man (crush.lua), the men of his side in its path (ahead of it, within
+-- `ahead` tiles along its heading and `lane` tiles either side of its line) step `min` to `max` tiles aside at a run,
+-- square to its heading on the side each stands, a seeded distance, once a crusher each `every` seconds. Arrived, or
+-- after `back` seconds, each takes up his own order again, whatever it was. Men beside or behind it, and men dug in,
+-- are let be. AI and player men alike; while he steps, the AI's orders to him are refused (own.lua), and the player's
+-- own word still wins.
 --   storage.scatter = {by = {[crusher id] = tick}, men = {[id] = true}, n}; rec.scatter = {till, spec, kept}
 local shared = require("shared")
 local registry = require("scripts.registry")

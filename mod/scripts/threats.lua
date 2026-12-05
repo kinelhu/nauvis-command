@@ -76,9 +76,8 @@ end
 
 -- What its scouts saw (the fun consult: "scouting pays, but the player is not told what it saw"; Grubstake's opening
 -- was named in the debrief alone): EVA once a game on the first sight of an enemy's drone shed, its second bunkhouse,
--- its second motor pool, its first mortar buggy. storage.scouted[force] = {seen = {[id] = name}, said = {[line] = true}}.
--- (And the Engineer's for a Grubstake player, 2026-12-04: its roboport's drones, its artillery truck, its second
--- barracks and second vehicle bay.)
+-- its second motor pool, its first mortar buggy. storage.scouted[force] = {seen = {[id] = name}, said = {[line] =
+-- true}}.
 local SCOUT_ONE = {["ert-drone-shed"] = "scout-air", ["ert-mortar-buggy"] = "scout-artillery", ["ert-roboport"] = "scout-air",
   ["ert-artillery-truck"] = "scout-artillery"}
 local SCOUT_TWO = {["ert-bunkhouse"] = "scout-infantry", ["ert-motor-pool"] = "scout-vehicles", ["ert-barracks"] = "scout-infantry",

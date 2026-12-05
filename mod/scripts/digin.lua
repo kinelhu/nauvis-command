@@ -1,8 +1,8 @@
 -- Dig in (the fun consult's item 5: RA2's GI deploy; shared.DIG). A trooper or rocket trooper told to dig in holds, and
 -- after DIG.setup s becomes its dug-in form ("-dug": more range, less damage taken, no moving; registry.reform),
--- sandbags round it (built up in stages while it digs, whole while it is dug in, gone when it gets up; the author,
--- 2026-12-04, of the beige ring drawn before). Any order but hold gets it up: its own form again at once, the order
--- held back DIG.rise s, then given. A crusher still kills it where it kneels (crush.lua takes infantry by armour).
+-- sandbags round it (built up in stages while it digs, whole while it is dug in, gone when it gets up, of the beige
+-- ring drawn before). Any order but hold gets it up: its own form again at once, the order held back DIG.rise s, then
+-- given. A crusher still kills it where it kneels (crush.lua takes infantry by armour).
 --   rec.dig = {at (the tick it is dug in)} while digging; rec.form == "-dug" dug in; rec.rise = {at, spec} getting up;
 --   rec.dig_ring = {stage, back, front}: the sandbags' two render objects (the back under the man, the front over his feet);
 --   rec.dig_face: the way he faced as he began to dig, of 8 (north 0, clockwise): the horseshoe opens behind it, and stays

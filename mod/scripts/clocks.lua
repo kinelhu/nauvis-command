@@ -1,6 +1,6 @@
--- The top weapons' clocks (the UI pass, 2026-11-29: C&C shows every side's superweapon countdown at the screen's top):
--- a strip at the top middle, a line a side whose top weapon stands, its weapon's name and its time left or READY;
--- one's own in green, an enemy's in red. Shown while the sidebar is. Each second.
+-- The top weapons' clocks (the UI pass: C&C shows every side's superweapon countdown at the screen's top): a strip at
+-- the top middle, a line a side whose top weapon stands, its weapon's name and its time left or READY; one's own in
+-- green, an enemy's in red. Shown while the sidebar is. Each second.
 local shared = require("shared")
 local powers = require("scripts.powers")
 local words = require("scripts.words")

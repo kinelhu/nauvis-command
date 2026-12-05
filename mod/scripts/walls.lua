@@ -1,9 +1,9 @@
--- Walls laid as a line (shared.WALL_LINE; the author, 2026-12-05: 1 by 1 segments, an outline, the line previewed while
--- dragged). Once a wall or fence is bought and ready, the cursor holds ert-wall-tool, a selection tool sending the
--- engine's pre-selection events: pressed, each tile of the line from the press to the cursor is drawn, green where a
--- segment goes, red where it cannot (blocked, out of the base's reach, or past the credits), with the line's cost at
--- the cursor; released, the green tiles are laid. The line runs along the drag's longer axis, one tile thick. The first
--- segment is the one bought, each after it its price (production.place_line); the tool stays until Escape or Q.
+-- Walls laid as a line (shared.WALL_LINE: 1 by 1 segments, an outline, the line previewed while dragged). Once a wall
+-- or fence is bought and ready, the cursor holds ert-wall-tool, a selection tool sending the engine's pre-selection
+-- events: pressed, each tile of the line from the press to the cursor is drawn, green where a segment goes, red where
+-- it cannot (blocked, out of the base's reach, or past the credits), with the line's cost at the cursor; released, the
+-- green tiles are laid. The line runs along the drag's longer axis, one tile thick. The first segment is the one
+-- bought, each after it its price (production.place_line); the tool stays until Escape or Q.
 --   storage.walls = {[player] = {render objects}}
 local shared = require("shared")
 local base = require("scripts.base")

@@ -23,19 +23,17 @@ local N = math.floor(HALF / STEP)
 mapgen.HALF = HALF
 
 local M32 = 4294967296
--- Its kinds (the author, 2026-12-01): the valley, two or three lanes round a lake (the first, and the default); the
--- plain, no lake and no mesas, armies meeting in the open; the river, a band of water down the middle forded where the
--- lanes cross it (chokes, long ways home); the forest, the valley under thick woods (the dressing's forest field from
--- 0.5, not 0.64, and closer to the lanes: pathing); the corners, the bases at opposite corners and the lanes round the
--- diagonal (long ways, late expansion).
+-- Its kinds: the valley, two or three lanes round a lake (the first, and the default); the plain, no lake and no mesas,
+-- armies meeting in the open; the river, a band of water down the middle forded where the lanes cross it (chokes, long
+-- ways home); the forest, the valley under thick woods (the dressing's forest field from 0.5, not 0.64, and closer to
+-- the lanes: pathing); the corners, the bases at opposite corners and the lanes round the diagonal (long ways, late
+-- expansion).
 mapgen.KINDS = {
   valley = {},
   plain = {dry = true, flat = true},
   river = {river = 12, ford = 16},
   forest = {forest = 0.5, corridor = 5},
   corners = {corners = true},
-  -- (The city, 2026-12-04: a grid of streets and blocks round the middle on flat dry ground, its outskirts fading into
-  -- the plain; missions/city.lua lays it.)
   city = {city = true, dry = true, flat = true},
 }
 local function hash(ix, iy, seed)
@@ -46,8 +44,7 @@ local function hash(ix, iy, seed)
 end
 local function smooth(t) return t * t * (3 - 2 * t) end
 -- (Each seed's last two lattice squares and their corners' hashes kept, as terrain.lua's: snoise reads a point and its
--- image by turns, and the next point is mostly in one of them. The same hashes, so the same values to the bit; the
--- dressing made faster, 2026-12-04.)
+-- image by turns, and the next point is mostly in one of them.)
 local corners = {}
 local function value(x, y, seed)
   local ix, iy = math.floor(x), math.floor(y)
@@ -72,10 +69,10 @@ end
 local function noise(x, y, scale, seed)
   return (value(x / scale, y / scale, seed) * 2 + value(x / scale * 2 + 17, y / scale * 2 - 31, seed + 1)) / 3
 end
--- A noise the same at (x, y) and (-x, -y) and continuous across the middle line x = 0 (the author's maps, 2026-12-02:
--- read at the canonical point alone, the field jumped at x = 0, and lakes, mesas and ground were cut there in straight
--- lines the whole map's height, the map tour). Within a band of the line it is the mean of the point's and its image's,
--- stretched back to the noise's spread; past the band the canonical point's own.
+-- A noise the same at (x, y) and (-x, -y) and continuous across the middle line x = 0 (read at the canonical point
+-- alone, the field jumped at x = 0, and lakes, mesas and ground were cut there in straight lines the whole map's
+-- height, the map tour). Within a band of the line it is the mean of the point's and its image's, stretched back to the
+-- noise's spread; past the band the canonical point's own.
 local function snoise(x, y, scale, seed)
   local a, b = noise(x, y, scale, seed), noise(-x, -y, scale, seed)
   local c = (x < 0 or (x == 0 and y <= 0)) and a or b
@@ -363,8 +360,7 @@ local function attempt(seed, kind)
   local wseed, mseed = seed * 3 + 101, seed * 5 + 211
   -- 2. The fields.
   local W, H, lane = {}, {}, {}
-  -- (W again under numeric keys, for tile_at, the dressing's hottest call: its four string keys a call were most of the
-  -- dressing's time, 2026-12-04. The same values; a key of -0, which the string key "-0,k" never matched, misses here too.)
+  -- (The same values; a key of -0, which the string key "-0,k" never matched, misses here too.)
   local WN = {}
   for i = -N - 1, N + 1 do for k = -N - 1, N + 1 do
     local x, y = i * STEP, k * STEP
@@ -377,9 +373,9 @@ local function attempt(seed, kind)
     else
       -- (The noise leads, the lanes' distance only lifts it to 0.6: by distance first, two thirds of the map was water
       -- and every attempt failed its dry check, scenario mapgen.) None within 20 of a lane.
-      -- (Less of it, 2026-12-02: a third of each map was sea, its corners all water, the map tour. And no hard edge: at
-      -- 26 from a lane and 64 from home it was cut to dry outright, and its shores ran straight beside the lanes and round
-      -- the homes in arcs, stepped tile by tile; now the cut eases in over 8 tiles, its line wobbled by a finer noise.)
+      -- (And no hard edge: at 26 from a lane and 64 from home it was cut to dry outright, and its shores ran straight
+      -- beside the lanes and round the homes in arcs, stepped tile by tile; now the cut eases in over 8 tiles, its line
+      -- wobbled by a finer noise.)
       w = (snoise(x, y, 70, wseed) - 0.5) * 2.4 - 0.95 + math.min(0.6, math.max(0, d - 26) / 60)
       -- (Its wobble 24 tiles from crest to crest and 12 deep: at 6 deep the shore beside a lane still ran ruler-straight,
       -- seed 2024's wedge lakes.)
@@ -402,8 +398,8 @@ local function attempt(seed, kind)
     end
     -- (The river: water within K.river of the middle line, x = 0, but at the fords, within K.ford of where a lane
     -- crosses it; the lanes cross at their middles.)
-    -- (Meandering, 2026-12-03: a band of x within K.river of 0 drew a canal, ruler-straight down the map, the map tour.
-    -- Its middle line f(y) = sin(pi y / yc) times a noise even in y: odd, so the map stays its own image, and through
+    -- (Meandering: a band of x within K.river of 0 drew a canal, ruler-straight down the map, the map tour. Its middle
+    -- line f(y) = sin(pi y / yc) times a noise even in y: odd, so the map stays its own image, and through
     -- x = 0 at y = 0 and at the fords, +-yc, where the lanes cross. Its width wobbles by an even noise too.)
     local rcx, rw = cx, K.river
     if K.river then
@@ -426,8 +422,6 @@ local function attempt(seed, kind)
   -- 3. Ramps: each plateau's rim along both its lanes; each mesa's rim nearest a lane.
   local ramps = {}
   local function ramp(p, rr) ramps[#ramps + 1] = {x = p.x, y = p.y, r = rr}; ramps[#ramps + 1] = {x = -p.x, y = -p.y, r = rr} end
-  -- (14 wide, not 10: a third of a batch's given-up capture trips, 14 of 37, stood 38 to 53 tiles from their home, at
-  -- its plateau's rim, by the cliffs' ends at its ramps, 2026-12-01.)
   ramp(along(P, W1, RH), BASE_RAMP); ramp(along(P, W2, RH), BASE_RAMP)
   -- (Three lanes: a third ramp, toward the middle's.)
   if three then ramp(along(P, W3, RH), BASE_RAMP) end
@@ -581,9 +575,9 @@ local function attempt(seed, kind)
   for _, d in ipairs(derricks) do if not why and not got(d[1], d[2]) then why = "a derrick unreached" end end
   for _, s in ipairs(sites) do if not why and not got(s[1], s[2]) then why = "a site unreached" end end
   if not why and (wet(math.floor(ore.x / STEP), math.floor(ore.y / STEP)) or H[key(math.floor(ore.x / STEP), math.floor(ore.y / STEP))]) then why = "the ore wet or high" end
-  -- Its other fields (ore.lua's kinds; 2026-11-30): a home field 28 tiles to a side of the AI's home on its plateau, and
-  -- a rich one 34 tiles from the north lane's middle toward the AI's home, on low ground (its image by the south
-  -- lane's): each at the dry point nearest its mark the flood reaches, its square on one level, 14 tiles from any site.
+  -- Its other fields (ore.lua's kinds): a home field 28 tiles to a side of the AI's home on its plateau, and a rich one
+  -- 34 tiles from the north lane's middle toward the AI's home, on low ground (its image by the south lane's): each at
+  -- the dry point nearest its mark the flood reaches, its square on one level, 14 tiles from any site.
   local function field_at(tx, ty, size, level)
     local best, bd
     for i = math.floor((tx - 16) / STEP), math.floor((tx + 16) / STEP) do for k = math.floor((ty - 16) / STEP), math.floor((ty + 16) / STEP) do
@@ -689,7 +683,7 @@ local function attempt(seed, kind)
     -- (Ground for certain where the field is too low for the noises to lift it to the shallows: w is the four corners'
     -- weighted mean, so at most their highest; each snoise lies within 0.5 +- 0.705 (its mean's stretch of 1.41), so
     -- the two breaks add at most 0.705 * (0.3 + 0.2) = 0.3525; under -0.06 - 0.3525 the tile is grass-1 whatever the
-    -- noise. The same answer without the noise, for most of the land: the dressing made faster, 2026-12-04.)
+    -- noise.)
     if a < -0.43 and b < -0.43 and c < -0.43 and d < -0.43 then return "grass-1" end
     local w = (a + (b - a) * tx) + ((c + (d - c) * tx) - (a + (b - a) * tx)) * ty
     -- (Its shore broken at two scales, 14 tiles and 5: at one, 6, the bilinear field drew it as long stepped lines.)
@@ -697,8 +691,6 @@ local function attempt(seed, kind)
     w = w14 + (snoise(x, y, 5, wseed + 9) - 0.5) * 0.2
     -- (Deep water in a lake's body, shallows at its rim: one pale cyan field edged with sand read as a paint fill. Deep
     -- by the smoother field: by the finest, deep water came speckled.)
-    -- (Not vanilla's green water: tried in one zone of each map, 2026-12-03, at the game's zoom a green lake read as a
-    -- grassy field, the map tour's 2024.)
     if w14 > 0.45 then return "deepwater" end
     if w > 0.04 then return "water" end
     if w > -0.06 then return "water-shallow" end

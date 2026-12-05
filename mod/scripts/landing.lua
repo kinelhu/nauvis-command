@@ -1,8 +1,7 @@
 -- Where a landing comes down: the airlift's men, the supply drop's crates, the ambush's men out of the ground. A spot
 -- is free when a man could stand there (no water, no cliff, no footprint: can_place_entity) and it lies outside every
 -- building's drawn picture, which its selection box covers from its footprint's south edge up to its roof line
--- (prototypes/util.lua, roof_top; DESIGN.md "A building is its picture"). The author, 2026-12-04, of the trailer's
--- airlift.
+-- (prototypes/util.lua, roof_top; DESIGN.md "A building is its picture")., of the trailer's airlift.
 local shared = require("shared")
 local landing = {}
 local SUF = shared.TWIN_SUFFIX

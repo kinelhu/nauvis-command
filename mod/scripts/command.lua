@@ -30,8 +30,7 @@ end
 
 -- The selection's live units (dead ones pruned), sorted by kind then id.
 -- (By the record's kind, not its entity's name: a man's name changes with his form, ert-trooper walking and
--- ert-trooper-stand standing, and the cards bar reordered itself as a squad carried out its orders, the author's play
--- test, 2026-12-05.)
+-- ert-trooper-stand standing, and the cards bar reordered itself as a squad carried out its orders.)
 function command.live(pi)
   local sel = storage.cmd.selected[pi]
   local out = {}
@@ -75,9 +74,9 @@ function command.set(pi, ids)
   changed(pi)
 end
 
--- One's own garrisoned building selected, a click on it with nothing else of the player's under the click (the author's
--- play test, 2026-12-05): its card shows the men inside and lets them out (cards.lua), and ALT + D empties it. Gone
--- with any other selection, and once it is empty or no longer the player's.
+-- One's own garrisoned building selected, a click on it with nothing else of the player's under the click: its card
+-- shows the men inside and lets them out (cards.lua), and ALT + D empties it. Gone with any other selection, and once
+-- it is empty or no longer the player's.
 --   storage.cmd.held[pi] = {e, mark}
 function command.select_held(pi, e)
   storage.cmd.held = storage.cmd.held or {}
@@ -104,9 +103,9 @@ function command.held(pi)
 end
 
 -- The tool's drag: the player's own registered units in it, in place of the selection or added to it. With no unit in
--- it, its buildings (C&C's rule): a click's one building; a drag's producers, all of them (one rally for all, the
--- author, 2026-12-04, on the trailer's muster), or its first building where it holds no producer. Shift (add) with no
--- unit selected: each producer in it added to the buildings selected, or taken out if it was in.
+-- it, its buildings (C&C's rule): a click's one building; a drag's producers, all of them (one rally for all, on the
+-- trailer's muster), or its first building where it holds no producer. Shift (add) with no unit selected: each producer
+-- in it added to the buildings selected, or taken out if it was in.
 local function producer_tab(name) local s = shared.BUILD[name]; return s and s.opens end
 local function is_producer(id) local rec = registry.rec(id); return rec and producer_tab(rec.base) ~= nil end
 
@@ -218,12 +217,12 @@ function command.primary(force, tab)
   return id and registry.get(id) and id or nil
 end
 
--- A move's formation (Landing Party's, 2026-11-12: every unit had the one point and stood in a heap): a slot each on a
--- square grid round the point, spaced by the largest unit's size, filled from the middle out, each unit given the free
--- slot nearest its place in the group moved to the point, so the group keeps its shape and nobody crosses it.
+-- A move's formation (Landing Party's: every unit had the one point and stood in a heap): a slot each on a square grid
+-- round the point, spaced by the largest unit's size, filled from the middle out, each unit given the free slot nearest
+-- its place in the group moved to the point, so the group keeps its shape and nobody crosses it.
 function command.formation(units, pos)
   -- (Each unit's entity read again: an order given meanwhile may have remade it, a standing man set walking, and a
-  -- stale one crashed here, the author's play test, 2026-12-05.)
+  -- stale one crashed here.)
   local live = {}
   for _, u in ipairs(units) do
     local e = registry.get(u.id)
@@ -270,7 +269,7 @@ function command.formation(units, pos)
     end
     taken[best] = true
     -- (A slot on a building, a derrick under the click, moved to the nearest spot the man can stand: sent onto it, he
-    -- stood idle behind the others, the author's play test, 2026-12-05.)
+    -- stood idle behind the others.)
     local sl = slots[best]
     local surf = o.u.e.surface
     if not surf.can_place_entity{name = o.u.e.name, position = sl, force = o.u.e.force} then
@@ -299,9 +298,9 @@ end
 -- The building under the cursor at pos (a registered building or a garrison's town building or ruin): the one whose
 -- selection box holds pos, its picture's roof with its footprint (prototypes/util.lua, roof_top); of two, the one drawn
 -- in front, the southern. (A garrison was found by a radius of 0.5 round the click, on the footprint alone, and a click
--- on a town building's roof, drawn 2 to 8 tiles north of its lot, was a move: the author, playing Squatter's Rights,
--- 2026-12-04. Scenario roofclick.) (The search runs from 1 north of pos to 13 south of it: a roof rises at most 8 tiles
--- above a footprint at most 8 deep; a box's sides are its footprint's, so 1 tile either side finds it.)
+-- on a town building's roof, drawn 2 to 8 tiles north of its lot, was a move. Scenario roofclick.) (The search runs
+-- from 1 north of pos to 13 south of it: a roof rises at most 8 tiles above a footprint at most 8 deep; a box's sides
+-- are its footprint's, so 1 tile either side finds it.)
 local function building_under(surface, pos)
   local best
   for _, e in pairs(surface.find_entities_filtered{area = {{pos.x - 1, pos.y - 1}, {pos.x + 1, pos.y + 13}}}) do
@@ -377,8 +376,7 @@ function command.order(pi, pos, attackmove)
   end
   local surface = units[1].e.surface
   local force = force_of(pi)
-  -- A right-click on a selected command truck or prospector's wagon deploys it where it stands (C&C's MCV; the author,
-  -- 2026-12-05).
+  -- A right-click on a selected command truck or prospector's wagon deploys it where it stands (C&C's MCV).
   if not attackmove then
     for _, u in ipairs(units) do
       if shared.DEPLOYS[u.base] and box_has(u.e, pos, 0.3) then
@@ -390,8 +388,7 @@ function command.order(pi, pos, attackmove)
     end
   end
   -- Harvesters (C&C's): on ore, they harvest there and keep at it; on their own side's refinery, they unload there (and
-  -- keep it as theirs). The rest of the selection takes the click as without them. (Before 2026-12-05 a right-click was a
-  -- move for a harvester too, and one ordered away never went back to work, the play test.)
+  -- keep it as theirs). The rest of the selection takes the click as without them.
   if not attackmove then
     local hv, rest = {}, {}
     for _, u in ipairs(units) do
@@ -431,7 +428,7 @@ end
 -- The order for units (command.order's, after its harvesters took theirs).
 function command.order_units(pi, units, pos, attackmove, surface, force)
   -- (Not on an attack-move: its click is ground, even beside a derrick. Before, an attack-move landing within 2 tiles
-  -- of an enemy's derrick ordered an attack on it, one way the author's squads may have turned on derricks.)
+  -- of an enemy's derrick ordered an attack on it, one way squads turned on derricks.)
   local d = not attackmove and derricks.near(pos, 2)
   if d and d.owner ~= force.name then
     local rest, n = {}, 0
@@ -485,7 +482,7 @@ function command.order_units(pi, units, pos, attackmove, surface, force)
   end
   -- On a neutral building with engineers selected (an abandoned one: Squatter's Rights' field office): they take it,
   -- the rest go up beside it. Found by the click on any part of it, indestructible or not (target_at takes enemies
-  -- within 1.5 of their middle that can be harmed: the office could not be taken by hand, the author, 2026-12-01).
+  -- within 1.5 of their middle that can be harmed: the office could not be taken by hand).
   local neutrals = (top and top.force.name == "neutral") and {top} or {}
   if not foe then for _, en in pairs(surface.find_entities_filtered{position = pos, force = "neutral"}) do neutrals[#neutrals + 1] = en end end
   for _, en in ipairs(neutrals) do
@@ -661,16 +658,15 @@ function command.force_fire(pi, pos)
   local s = units[1].e.surface
   local t
   for _, e in pairs(s.find_entities_filtered{position = pos, radius = 1.2}) do
-    -- (Only what can be hurt, a wall too (below): a click on what cannot be, a tree, gives no order, the author,
-    -- 2026-12-05.)
+    -- (Only what can be hurt, a wall too (below): a click on what cannot be, a tree, gives no order.)
     if e.valid and e.is_entity_with_health and e.health and not mine[e.unit_number or -1] and e.type ~= "resource"
       and (e.destructible or e.type == "wall")
       and e.name:sub(1, #shared.BLOCKER_PREFIX) ~= shared.BLOCKER_PREFIX then t = e; break end
   end
   if not t then return 0 end
   -- What can fall when fired on (C&C's): a wall too. A mission's walls are made indestructible so that the engine's
-  -- pathfinder walks round them, a compound's (missions/compound.lua): force-fired, one was shot and never hurt, the
-  -- author, 2026-12-04. Only the one fired on: its neighbours stay as the pathfinder plans by, scenario wallfire.
+  -- pathfinder walks round them, a compound's (missions/compound.lua): force-fired, one was shot and never hurt. Only
+  -- the one fired on: its neighbours stay as the pathfinder plans by, scenario wallfire.
   local n = 0
   for _, u in ipairs(units) do
     local rec = registry.rec(u.id)

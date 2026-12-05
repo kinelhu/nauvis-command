@@ -8,7 +8,7 @@ local own = require("scripts.own")
 local base = require("scripts.base")
 local ore = require("scripts.ore")
 local belief = require("scripts.ai.belief")
--- (And its roof clear of its side's buildings, theirs of it: base.roof_clear, the author's play test, 2026-12-05.)
+-- (And its roof clear of its side's buildings, theirs of it: base.roof_clear.)
 local function base_can(force, name, s)
   local q = {x = s.x, y = s.y}
   return (base.can_place(force, name, q)) and base.roof_clear(force, name, q)
@@ -52,7 +52,7 @@ function planner.orient(ctx)
     for _, s in ipairs(list) do
       -- (Facing east or west, mirrored, not turned: its north stays north, so a building's roof, which rises north,
       -- falls on the same side of its neighbour on both sides of the map. Turned, the base facing west had its motor
-      -- pool south of its claim office and each roof over the other's ground; the author's play test, 2026-12-05.)
+      -- pool south of its claim office and each roof over the other's ground.)
       local x = home.x + s[1] * fx - s[2] * fy
       local y = home.y + s[1] * fy + (fx ~= 0 and s[2] or s[2] * fx)
       a.slots[name][#a.slots[name] + 1] = {x = math.floor(x) + 0.5, y = math.floor(y) + 0.5}
@@ -78,21 +78,18 @@ function planner.adopt(ctx)
   end
 end
 
--- A refinery's spot: by the field nearest its home that none of its refineries serves (16 tiles of its middle) and
--- that it believes held by under EXPAND_DEF of the enemy's, on the field's side toward its home. Ore is the map's,
--- known as derricks are. (2026-11-30: a refinery by its home field, then its expansions.)
+-- A refinery's spot: by the field nearest its home that none of its refineries serves (16 tiles of its middle) and that
+-- it believes held by under EXPAND_DEF of the enemy's, on the field's side toward its home. Ore is the map's, known as
+-- derricks are.
 local SERVES, EXPAND_DEF = shared.FIELD_SERVED, 300
 function planner.refineries(force)
   local out = {}
   for _, b in ipairs(own.buildings(force)) do if shared.REFINERIES[b.name] and b.e.valid then out[#out + 1] = b.e.position end end
   return out
 end
--- Where a refinery goes (a base's reach since 2026-11-30): by the nearest unserved field it believes it may take,
--- within its reach (its base's, a post's or a camp's); with none, and no refinery yet, the spot of its base nearest
--- that field (its harvesters drive). Nil with the field it would want an outpost at (economy.lua, military.lua's
--- outposts). Kept 10 s.
--- (Off every ore field: a refinery's footprint clear of each field's square; the fallback's spot nearest a field had
--- stood on it, scenario fields seed 777, 2026-12-05.)
+-- Where a refinery goes (a base's reach): by the nearest unserved field it believes it may take, within its reach (its
+-- base's, a post's or a camp's); with none, and no refinery yet, the spot of its base nearest that field (its
+-- harvesters drive). Nil with the field it would want an outpost at (economy.lua, military.lua's outposts). Kept 10 s.
 local function off_fields(name, p)
   local F = shared.FOOTPRINT[name] or {6, 6}
   for _, f in ipairs(ore.fields()) do
@@ -154,9 +151,9 @@ function planner.establish(ctx, name)
   return false
 end
 
--- A faction's start laid on its template for a side no AI runs (a player's Grubstake, 2026-12-04): the same slots,
--- turned the same way, as its AI's establish lays them, its headquarters already standing. Its slots are not kept: an
--- AI started on the side later adopts what stands (planner.adopt).
+-- A faction's start laid on its template for a side no AI runs (a player's Grubstake): the same slots, turned the same
+-- way, as its AI's establish lays them, its headquarters already standing. Its slots are not kept: an AI started on the
+-- side later adopts what stands (planner.adopt).
 function planner.lay(force, faction, enemy_home, names)
   local ctx = {force = force, a = {force = force, faction = faction, enemy_home = enemy_home, slots = {}}}
   planner.orient(ctx)
@@ -236,8 +233,6 @@ function planner.place_ready(ctx, tab)
     local ok, why = false, "no field"
     if q then ok, why = production.place(force, tab, q) end
     if ok then
-      -- (Its spots read again: kept 10 s, the spot just taken was offered for the next refinery, bought at once and
-      -- sold back 40 s later, no field left in reach; a skirmish's bare start, 2026-12-05.)
       a.fs = nil
       ctx.log(string.format("placed %s by the %s field at %d,%d", name:gsub("^ert%-", ""), f.kind, math.floor(f.x), math.floor(f.y)))
       return
@@ -249,8 +244,7 @@ function planner.place_ready(ctx, tab)
   for _, s in ipairs(a.slots[name] or {}) do
     if not s.state then
       local ok, why = production.place(force, tab, {x = s.x, y = s.y})
-      -- (Blocked: the nearest spot round the slot that takes it, rings 2 tiles apart out to 12. The buildings grew to
-      -- C&C's scale, 2026-11-29, and a template's slots then overlapped: Rush's second bunkhouse was dropped.)
+      -- (Blocked: the nearest spot round the slot that takes it, rings 2 tiles apart out to 12.)
       if not ok and why ~= "nothing-ready" then
         for r = 2, 12, 2 do
           for k = 0, 15 do

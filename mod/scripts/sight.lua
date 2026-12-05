@@ -113,8 +113,8 @@ function sight.update(recs)
       end
     end
   end
-  -- A held building sees as its men would from its edge (they are out of the world inside it, and it saw nothing: the
-  -- author's play test, 2026-12-05). Seer "gar<unit number>".
+  -- A held building sees as its men would from its edge (they are out of the world inside it, and it saw nothing). Seer
+  -- "gar<unit number>".
   for un, g in pairs(storage.garrisons or {}) do
     if g.e and g.e.valid and #g.men > 0 then
       local name = type(g.force) == "string" and g.force or g.force.name

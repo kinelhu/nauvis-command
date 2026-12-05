@@ -1,4 +1,4 @@
--- The favours on screen (favours.lua; the author, 2026-12-03):
+-- The favours on screen (favours.lua):
 --   the green Favours button on the sidebar's powers row (sidebar.lua) opens the tree: the side's rank, its points, the
 --   kills toward the next rank, and three tiers of cards, each a favour with its icon, what it does and whether it can
 --   be bought;

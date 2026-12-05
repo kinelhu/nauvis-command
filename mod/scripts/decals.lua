@@ -1,9 +1,9 @@
--- The ground's decals (the author, 2026-12-02: decals over the vanilla ground): oil stains, scorch and churned mud,
--- drawn by script on the decals layer, under the roads, where a map's things are: oil round the derricks and in the
--- yards that hold fuel; mud on the roads' verges, more by water; scorch round the wrecks. (No rubble decal: the wrecked
--- and destroyed buildings carry their own rendered rubble, and a decal beside them, procedural or rendered, read worse,
--- the author, 2026-12-02.) Seeded by a place's distance from the middle's two coordinates, the same at a point's image:
--- a point-symmetric map's decals are its image's.
+-- The ground's decals (decals over the vanilla ground): oil stains, scorch and churned mud, drawn by script on the
+-- decals layer, under the roads, where a map's things are: oil round the derricks and in the yards that hold fuel; mud
+-- on the roads' verges, more by water; scorch round the wrecks. (No rubble decal: the wrecked and destroyed buildings
+-- carry their own rendered rubble, and a decal beside them, procedural or rendered, read worse.) Seeded by a place's
+-- distance from the middle's two coordinates, the same at a point's image: a point-symmetric map's decals are its
+-- image's.
 --   storage.decals = {n = count, by = {[kind] = n}}
 local shared = require("shared")
 

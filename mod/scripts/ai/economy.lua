@@ -79,8 +79,8 @@ function economy.pick(ctx, tab)
     end
   end
   -- (And toward its building-breakers when it believes in defences: a third or more of the enemy's worth it sees in
-  -- turrets leans its mix to the warheads strong against structures, the sapper's charge, the dozer's ram. The author,
-  -- and it avoided the player's turrets instead.)
+  -- turrets leans its mix to the warheads strong against structures, the sapper's charge, the dozer's ram., and it
+  -- avoided the player's turrets instead.)
   if belief.defence_share(ctx.force) >= 1 / 3 then
     for name in pairs(mix) do
       local st = shared.STATS[name]
@@ -160,10 +160,10 @@ function economy.pick(ctx, tab)
   return best
 end
 
--- Expansion (the ore fields, 2026-11-30): a refinery at the next field when the ore left by its refineries is under its
--- plan's expand_at, or while it has fewer than its plan's refineries (Boom's two); each 10 s, its structures tab idle,
--- the price in hand. Ahead of its build order: a field run dry is no income. (What is left it reads of the fields its
--- own refineries serve alone: its harvesters' knowledge.)
+-- Expansion (the ore fields): a refinery at the next field when the ore left by its refineries is under its plan's
+-- expand_at, or while it has fewer than its plan's refineries (Boom's two); each 10 s, its structures tab idle, the
+-- price in hand. Ahead of its build order: a field run dry is no income. (What is left it reads of the fields its own
+-- refineries serve alone: its harvesters' knowledge.)
 local EXPAND_AT, SAVE_FOR, DEPLOY_FOR = 15000, 150, 90
 local DEAR_WAIT, DEPLOY_OFF = 45, 60
 local LEFT_BY = shared.FIELD_SERVED
@@ -179,8 +179,6 @@ local function expand(ctx, tick)
   -- (Whether it needs to, before where: it asked where first, and a field it read as unserved, its own mined home
   -- field, had it wanting an outpost and saving for one at 0:50, skirmish 55.)
   local refs = planner.refineries(force)
-  -- (Not before its first refinery, its build order's: from a skirmish's bare start, 2026-12-05, Boom's plan of two took
-  -- the structures tab at 1:00 for a second smelter it found no field for at 1:40, and its barracks came at 2:08.)
   if #refs == 0 then return end
   local left = 0
   -- (A field within LEFT_BY of a refinery counted as its: its first refinery stands at the base's spot nearest a field
@@ -192,8 +190,7 @@ local function expand(ctx, tick)
     end
   end
   local why, low = nil, left < (ctx.plan.expand_at or EXPAND_AT)
-  -- (Its plan's second refinery once both its producers stand: from a skirmish's bare start Boom's took the tab
-  -- before its barracks, 2026-12-05. A laid base has them from the start.)
+  -- (A laid base has them from the start.)
   local producing = true
   for _, name in pairs(F.producers or {}) do if base.count(force, name) == 0 then producing = false end end
   if low then why = math.floor(left) .. " ore left by its refineries"
@@ -287,7 +284,6 @@ local function front_derrick(ctx)
   local a, F = ctx.a, ctx.f
   local best, bd
   for _, d in ipairs(own.derrick_spots(ctx.force)) do
-    -- (Only one in its base's reach, where a defence may stand since 2026-12-05: its ring of spots runs 3 to 8 out.)
     if d.mine and d.kind == "derrick" and base.near_anchor(ctx.force, d, 8) then
       local n = 0
       for _, b in ipairs(own.buildings(ctx.force)) do
@@ -343,7 +339,6 @@ function economy.tick(ctx, tick)
   end
   a.float_s = ledger.balance(force) / math.max(1, rate / 60)
   local was = a.float
-  -- (No unit line, no float: a skirmish's bare start has none, and its 7,500 read as floating, 2026-12-05.)
   if rate > 0 and a.float_s > G.on and ledger.balance(force) > G.bank then a.float = true elseif rate == 0 or a.float_s < G.off then a.float = false end
   if a.float ~= was then ctx.log(a.float and string.format("floating: %d s of production in hand", math.floor(a.float_s)) or "spending: its credits down") end
   expand(ctx, tick)
@@ -539,7 +534,7 @@ function economy.tick(ctx, tick)
       want = economy.pick(ctx, "vehicles")
       -- (Its pick short of its price: noted, so the other tabs keep it back DEAR_WAIT s at most. The barracks bought
       -- whatever was cheap whenever they could, its 900 tank never came, and the Engineer met Grubstake's scorchers
-      -- with 48 flame troopers, 46 grenadiers and three tanks; the author watching 8080.)
+      -- with 48 flame troopers, 46 grenadiers and three tanks.)
       if want and not affords(want) then
         if not (a.dear and a.dear.name == want) then a.dear = {name = want, since = tick} end
         want = nil

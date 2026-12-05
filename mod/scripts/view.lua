@@ -5,14 +5,12 @@ local fog = require("scripts.fog")
 
 local view = {}
 
--- The engine's alerts off: their beep at every unit lost grows tiresome (the author, 2026-11-27); a C&C game
--- speaks its own.
+-- The engine's alerts off: their beep at every unit lost grows tiresome; a C&C game speaks its own.
 local QUIET = {"entity_destroyed", "entity_under_attack", "turret_fire", "turret_out_of_ammo"}
 
 local HIDDEN_GUI = {"show_controller_gui", "show_research_info", "show_side_menu", "show_quickbar", "show_shortcut_bar",
   "show_minimap", "show_crafting_queue", "show_tool_bar", "show_surface_list", "show_map_view_options", "show_entity_info",
-  -- (The engine's entity tooltip sat at the top right, under the sidebar, the author saw; C&C has none, our cards
-  -- tell.)
+  -- (The engine's entity tooltip sat at the top right, under the sidebar; C&C has none, our cards tell.)
   "show_entity_tooltip"}
 
 function view.init() storage.view = storage.view or {cam = {}} end
@@ -31,7 +29,7 @@ local function into_remote(p, pos)
 end
 
 -- The commander may not mine or deconstruct: in remote view a right-click on ore ran the engine's deconstruction
--- ("Resources cannot be deconstructed", the author, 2026-11-27).
+-- ("Resources cannot be deconstructed").
 local DENIED = {"begin_mining", "begin_mining_terrain", "deconstruct", "upgrade", "craft"}
 local function commander_group()
   local g = game.permissions.get_group("ert-commander")
@@ -58,7 +56,7 @@ end
 
 -- Out of remote view by any key (Tab, M: the menu toggle alone is held by toggle_menu_leaves_remote_view): back where
 -- the camera was. (The event fires after the switch, when the position is the god body's: Tab once snapped the view
--- there, the author saw it.)
+-- there.)
 function view.on_controller_changed(e)
   local p = game.get_player(e.player_index)
   if p and p.controller_type ~= defines.controllers.remote then into_remote(p, storage.view.cam[p.index] or shared.VIEW.start) end
@@ -81,8 +79,7 @@ function view.look(p, pos)
 end
 
 -- (A vanilla shortcut's item (a planner, a remote, a wire: ALT + D and the like, which no custom input blocks) taken
--- out of the cursor and the command tool given back: the commander has no use for them, and one left the tool gone, the
--- author, 2026-12-05.)
+-- out of the cursor and the command tool given back: the commander has no use for them, and one left the tool gone.)
 function view.on_cursor_changed(e)
   local p = game.get_player(e.player_index)
   if not p then return end

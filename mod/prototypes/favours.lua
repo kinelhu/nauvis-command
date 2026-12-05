@@ -116,8 +116,8 @@ data:extend({{type = "sound", name = "ert-jet-pass", filename = "__nauvis-comman
 -- The aim's stand-ins (favours_ui.lua): an item whose ghost the player holds while a favour is armed, its entity's
 -- picture what the favour reaches (a circle, or a line favour's strip in each eighth of a turn), drawn by the engine
 -- under the cursor as any building's preview is. Placed anywhere (no collision); the script takes the ghost up at once
--- and calls the favour there. (Its picture, not a radius_visualisation_specification: the author saw no circle round a
--- held ghost, and the mines' strip stretched in some turns.)
+-- and calls the favour there. (Its picture, not a radius_visualisation_specification, and the mines' strip stretched in
+-- some turns.)
 do
   local function stand_in(name, sprite, distance, icon)
     data:extend({
@@ -136,7 +136,7 @@ end
 
 -- The signal smokes (shared.FAVOURS.signal): a small thick column of the cloud's puffs, its tone, its seconds.
 do
-  -- (Bright and big: the author, 2026-12-04.)
+  -- (Bright and big.)
   local TONES = {red = {1, 0.22, 0.12, 0.95}, blue = {0.35, 0.6, 1, 0.9}, ochre = {1, 0.75, 0.35, 0.95}, green = {0.35, 1, 0.35, 0.9}}
   for tone, c in pairs(TONES) do
     local sm = table.deepcopy(data.raw["smoke-with-trigger"]["poison-cloud-visual-dummy"])

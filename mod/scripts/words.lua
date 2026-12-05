@@ -1,6 +1,6 @@
--- A side's own words (2026-12-04, Grubstake playable): a locale key that names the Engineer's things (its missile, its
--- radar, its barracks) has a faction's version, <key>-<faction> in the locale, read for a player of that faction; every
--- other key is read as it is. And a side's name, by its faction, where a force's name would show.
+-- A side's own words (Grubstake playable): a locale key that names the Engineer's things (its missile, its radar, its
+-- barracks) has a faction's version, <key>-<faction> in the locale, read for a player of that faction; every other key
+-- is read as it is. And a side's name, by its faction, where a force's name would show.
 local words = {}
 
 -- The keys with a faction's own version, by faction (each in the locale as <key>-<faction>).

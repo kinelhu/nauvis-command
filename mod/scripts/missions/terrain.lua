@@ -1,6 +1,5 @@
--- A mission's map dressed from its seed, over the layout its tile_at lays (the author, 2026-11-28, without hand
--- design). The layout stays the mission's (water, lanes, where bases and derricks stand); this adds, all from noise
--- keyed by the seed:
+-- A mission's map dressed from its seed, over the layout its tile_at lays (without hand design). The layout stays the
+-- mission's (water, lanes, where bases and derricks stand); this adds, all from noise keyed by the seed:
 --   ground: grass of four kinds, dry patches, dirt, sand along the shores;
 --   roads: worn tracks between the bases, the derricks and the passes (a mission's lanes or fords), so the routes read;
 --   forests and rocks: in patches the noise picks, never on a base, a derrick, the ore, an entity of a side or a road's
@@ -14,9 +13,6 @@ local relief = require("scripts.missions.relief")
 local terrain = {}
 
 local M32 = 4294967296
--- (The library's functions held as locals, the lattice's corners remembered and the octaves written out: the same
--- arithmetic in the same order, so the same values to the bit, about three times as fast; the dressing made faster,
--- 2026-12-04, DESIGN.md.)
 local bxor, rshift, floor = bit32.bxor, bit32.rshift, math.floor
 local function hash(ix, iy, seed)
   local h = bxor((ix * 73856093) % M32, (iy * 19349663) % M32, (seed * 83492791) % M32)
@@ -71,10 +67,10 @@ local function noise(x, y, scale, seed)
 end
 terrain.noise = noise
 
--- A noise the same at (x, y) and (-x, -y) and continuous across the middle line x = 0 (the author's maps, 2026-12-02:
--- read at the canonical point alone, the field jumped at x = 0, and lakes, mesas and ground were cut there in straight
--- lines the whole map's height, the map tour). Within a band of the line it is the mean of the point's and its image's,
--- stretched back to the noise's spread; past the band the canonical point's own.
+-- A noise the same at (x, y) and (-x, -y) and continuous across the middle line x = 0 (read at the canonical point
+-- alone, the field jumped at x = 0, and lakes, mesas and ground were cut there in straight lines the whole map's
+-- height, the map tour). Within a band of the line it is the mean of the point's and its image's, stretched back to the
+-- noise's spread; past the band the canonical point's own.
 local function snoise(x, y, scale, seed)
   local a, b = noise(x, y, scale, seed), noise(-x, -y, scale, seed)
   local c = (x < 0 or (x == 0 and y <= 0)) and a or b
@@ -109,8 +105,6 @@ end
 -- then pulled straight wherever a straight run is dry. No pass is needed: a lake or a river is gone round, and a road
 -- crosses a ford because the ford is dry.
 local CELL = 4
--- (A binary heap on two arrays, its nodes and their keys, and its size, h.n: the swaps of one of {node, key} pairs, so
--- the same order of pops, ties and all, without a table a push; the corners map's roads took 2 s, 2026-12-04.)
 local function heap_new() return {n = 0, nodes = {}, keys = {}} end
 local function heap_push(h, node, f)
   local i = h.n + 1
@@ -229,8 +223,8 @@ end
 
 local function pt(p) return {x = p.x or p[1], y = p.y or p[2]} end
 
--- Roads on the road kit's grid (spots.grid: scripts/roads.lua lays a piece a cell; the author, 2026-12-02). A* over
--- CELL-tile cells, each cell entered by a side and left by another, in one of these ways (a state machine: its phase):
+-- Roads on the road kit's grid (spots.grid: scripts/roads.lua lays a piece a cell). A* over CELL-tile cells, each cell
+-- entered by a side and left by another, in one of these ways (a state machine: its phase):
 --   on a straight run: straight on; a corner (a quarter turn, dear: GRID_TURN); or the first half of a bend onto a
 --   diagonal (bend-a, straight on but curving: GRID_BEND), whose next cell is its second half (bend-b, left by the side
 --   a quarter turn over: the diagonal's first step);
@@ -556,7 +550,7 @@ end
 -- Made for one dressing: ground(i, j) the tile (i, j)'s (its middle x, y = i + 0.5, j + 0.5), and at(i, j) tile_at at a
 -- tile's middle. (Each kept: a tile's own look-up and its neighbours' straight shore looks read the same middles, up to
 -- 17 times each; and under the symmetry a tile's fields are its image's, snoise the same at (x, y) and (-x, -y) to the
--- bit. Begun from a generated skirmish the ground took 23 s of the window's 30, 2026-12-04.)
+-- bit.)
 local function grounds(tile_at, seed, point)
   local here, wetness = {}, {}
   local function at(i, j)
@@ -608,9 +602,9 @@ local function grounds(tile_at, seed, point)
     m = m + (field(2, i, j, x, y, 220, seed + 97) - 0.5) * 0.5
     if relief.height_at(x, y) == 1 then m = m - 0.22 else m = m + 0.06 end
     -- (Grass on 65% of the land: the field's 35th percentile is 0.46.)
-    -- (Within each kind its shades, by a finer field (the author, 2026-12-02, of more ground: the maps read as two-tone
-    -- patches). They blend: shot tiles, ten pairs, each family and across them. An earlier note had two shades of one
-    -- ground meeting as stepped blocks; not in 2.1.)
+    -- (Within each kind its shades, by a finer field (of more ground: the maps read as two-tone patches). They blend:
+    -- shot tiles, ten pairs, each family and across them. An earlier note had two shades of one ground meeting as
+    -- stepped blocks; not in 2.1.)
     local d = field(4, i, j, x, y, 18, seed + 61)
     -- (Between grass and desert a band of dry grass and dry dirt: green met orange in one hard line.)
     if m > 0.4 and m <= 0.47 then return d > 0.55 and "dry-dirt" or "grass-4" end
@@ -667,7 +661,7 @@ function terrain.dress(tile_at, spots, passes, half, seed, symmetry)
           if at(x + dx, y) == "grass-1" then
             local kx, ky = canon(cx, cy)
             -- (Not under the road kit's roads: its pieces carry their own edges, and the worn band round them blurred
-            -- them, the author.)
+            -- them.)
             local name, rn
             for _, g in ipairs(worn) do
               if cx > g[3] and cx < g[4] and cy > g[5] and cy < g[6] then
@@ -709,9 +703,6 @@ function terrain.dress(tile_at, spots, passes, half, seed, symmetry)
   local sides = {}
   for _, f in ipairs({"player", "foe", "wild"}) do if game.forces[f] then sides[#sides + 1] = f end end
   for _, e in pairs(s.find_entities_filtered{area = area, force = sides}) do hold(e.position, 8) end
-  -- (The roads by squares of 16 tiles, each in every square its box widened by the corridor and a tile meets: a point
-  -- within the corridor of a road is in its box so widened, and the forest map's 500 roads read for each of 15,000
-  -- trees took 0.85 s, 2026-12-04.)
   local corridor = spots.corridor or 7
   local near = {}
   for _, g in ipairs(segs) do
@@ -737,10 +728,10 @@ function terrain.dress(tile_at, spots, passes, half, seed, symmetry)
   -- Forests: where the forest field is high, a tree a cell of 2 by chance rising with it; rocks: a cluster a cell of 8
   -- by a small chance, more on dry ground.
   -- (Each placed with its image under the symmetry: the cells of the canonical half only.)
-  -- (A tree OBSTACLE_GAP from any other: two trees a tile apart leave a gap the pathfinder sends men through and they cannot
-  -- pass, and a man that stalls so stays stalled whatever he is told. Probed: three engineers sent at valley 22's
-  -- derrick stood at -127,-64 between two trees 1.8 apart, an engine unit of no mod's as well; those trees cleared, all
-  -- three went through; the relief off, all three stood. scenario stallprobe, 2026-12-01.)
+  -- (A tree OBSTACLE_GAP from any other: two trees a tile apart leave a gap the pathfinder sends men through and they
+  -- cannot pass, and a man that stalls so stays stalled whatever he is told. Probed: three engineers sent at valley
+  -- 22's derrick stood at -127,-64 between two trees 1.8 apart, an engine unit of no mod's as well; those trees
+  -- cleared, all three went through; the relief off, all three stood.)
   -- (Rocks as well, and a tree from a rock: valley 66's engineer stood all game between a huge rock and a big one; an
   -- engine unit set there moved not a tile in 40 s, scenario stallsite. Edge to edge, the rocks 3 to 4 tiles across.)
   local function spaced(name, q)

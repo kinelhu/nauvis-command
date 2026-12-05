@@ -45,7 +45,7 @@ function cards.model(pi)
   if m.grouped then
     local by = {}
     -- (By the unit's kind, not its entity's name: a man standing is ert-trooper-stand, walking ert-trooper, one kind;
-    -- by name his card's picture fell back to the old icon and the two forms made two groups, the author, 2026-12-04.)
+    -- by name his card's picture fell back to the old icon and the two forms made two groups.)
     for _, u in ipairs(units) do
       local kind = shared.base_of(u.e.name)
       local k = by[kind]
@@ -115,8 +115,7 @@ function cards.model(pi)
     m.single = {id = hid, unit = hov, foe = true}
     cards.describe(m.single, hrec)
   elseif hov and hov.valid and shared.CAPTURE_SITE[hov.name] then
-    -- (A site under the cursor: what it is, who holds it as the player last saw, its pay, a capture's time. The author,
-    -- 2026-11-30.)
+    -- (A site under the cursor: what it is, who holds it as the player last saw, its pay, a capture's time..)
     local d = derricks.of_id(registry.id(hov))
     if d then
       local kind = d.kind or "derrick"
@@ -402,7 +401,6 @@ local function update(frame, m)
   -- (Its kind's name, whatever form it stands in: standing, dug in, a fog twin.)
   local kp = prototypes.entity[shared.base_of(u.name)]
   local lname = kp and kp.localised_name or u.localised_name
-  -- (The enemy named by its faction: the player may be either side's, 2026-12-04.)
   name.caption = s.foe and {"ert.card-foe", lname, words.side(u.force)} or lname
   name.style.font_color = s.foe and {1, 0.4, 0.35} or {1, 0.9, 0.7}
   if s.town or s.site then
@@ -472,9 +470,7 @@ local function update(frame, m)
     if sr and sr.form == "-dug" then order = {"", order, "  ", {"ert.card-dug"}} end
     -- (A vehicle that deploys: how, on its card.)
     if sr and shared.DEPLOYS[sr.base] then order = {"", order, "  ", {"ert.card-deploy"}} end
-    -- (A harvester's load in credits, its fill's share while it fills: the author, watching 8080.)
-    -- (Its load as it is, grown only while it stands on ore: the old counter grew by the time since its fill began, also
-    -- once it was moved away, credits piling up passively in the play test, 2026-12-05.)
+    -- (A harvester's load in credits, its fill's share while it fills.)
     local h = sr and shared.HARVESTERS[sr.base] and sr.harvest
     if h then
       order = {"", order, "  ", {"ert.card-carried", trucks.carried(sr), shared.TRUCK.pays}}

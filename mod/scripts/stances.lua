@@ -1,7 +1,7 @@
 -- Stances and patrol (the mechanics consult's item 8; the units consult's 5 and 8). A unit's stance (rec.stance):
 --   guard (nil, the default): it holds its slot and fires at what enters its range (orders.lua's stop); shot by an
---     enemy it sees beyond its own range, it goes for that one on the same leash, then back (C&C's guard: return fire;
---     the arena, 2026-11-29: three scorchers stood at their goal while 28 troopers shot them from 14, out of their 8);
+--     Enemy it sees beyond its own range, it goes for that one on the same leash, then back (C&C's guard: return fire;
+--     the arena: three scorchers stood at their goal while 28 troopers shot them from 14, out of their 8);
 --   aggressive: it chases what its side sees within LEASH of its slot, then goes back (Landing Party's leash, to the
 --     slot, not to home);
 --   hold_fire: it does not shoot (orders.lua builds its orders as an unarmed unit's; the car gunnery skips it).

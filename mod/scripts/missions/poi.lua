@@ -1,10 +1,10 @@
--- Points of interest (the author, 2026-12-02 to hand-made templates placed by rules, C&C's way: a designed layout with
--- a purpose, its entry on the road, its garrison where it matters; variety by the template, not by a solver). A
--- template is laid out entry south (the road below it), in tiles from its middle; placed beside a road at any of four
--- turns, its entry toward the road, and on a generated map its image too (turned twice, through the middle). Its pieces
--- are the town sets' buildings (each a garrison, known to the AI's belief as a town's are) and props, Communal
--- Comforts' furniture and the hulks; its ground a yard of one tile (a dirt, concrete, or Communal Comforts' paving:
--- slabs at the checkpoint, hex pavers at the radio station).
+-- Points of interest ( to hand-made templates placed by rules, C&C's way: a designed layout with a purpose, its entry
+-- on the road, its garrison where it matters; variety by the template, not by a solver). A template is laid out entry
+-- south (the road below it), in tiles from its middle; placed beside a road at any of four turns, its entry toward the
+-- road, and on a generated map its image too (turned twice, through the middle). Its pieces are the town sets'
+-- buildings (each a garrison, known to the AI's belief as a town's are) and props, Communal Comforts' furniture and the
+-- hulks; its ground a yard of one tile (a dirt, concrete, or Communal Comforts' paving: slabs at the checkpoint, hex
+-- pavers at the radio station).
 --   storage.poi = {placed = {{name, x, y, turn}}, buildings = n}
 local shared = require("shared")
 local blockers = require("scripts.blockers")

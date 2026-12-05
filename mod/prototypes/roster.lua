@@ -1,6 +1,6 @@
--- Both factions' units from shared.STATS (docs/reviews/2026-11-28-prototype-consult.md, section 3): warheads as damage
--- types of our own, armours as resistances (the share of a warhead that lands), no flat decrease. Looks from the base
--- game's character, car and tank and from Landing Party's rendered layers; pictures by copy, never a frame count typed.
+-- Both factions' units from shared.STATS (docs/reviews/-prototype-consult.md, section 3): warheads as damage types of
+-- our own, armours as resistances (the share of a warhead that lands), no flat decrease. Looks from the base game's
+-- character, car and tank and from Landing Party's rendered layers; pictures by copy, never a frame count typed.
 local shared = require("shared")
 local SHEETS = require("__landing-party-graphics__.graphics.sheets")
 local S = shared.STATS
@@ -88,7 +88,7 @@ do
   data:extend({fx})
 end
 -- (Lightning's zap: Space Age's tesla turret's six deflections. Electric had none, and the tesla drone, tank and coil
--- fired silent: the author.)
+-- fired silent.)
 local ZAP = {variations = {}, aggregation = {max_count = 3, remove = true, count_already_playing = true}}
 for i = 1, 6 do ZAP.variations[i] = {filename = "__space-age__/sound/entity/tesla-turret/tesla-turret-beam-deflection-" .. i .. ".ogg", volume = 0.7} end
 local SOUND = {bullet = data.raw.gun["submachine-gun"].attack_parameters.sound, ap = data.raw.gun["rocket-launcher"].attack_parameters.sound, electric = ZAP,
@@ -223,12 +223,12 @@ local function bones(name, icon)
 end
 
 -- Infantry: the engineer's body in an armour's set, tinted where it takes a colour.
--- An infantry unit's own render (tools/blender/inf_<name>.py on inf_parts.py; the author, 2026-12-02, then of the
--- rigged figure: the direction), put on the unit u in place of vanilla's character: its run, its attack and its death
--- in play; its idle, shocked and burning sheets packed beside them (returned, for the script that will swap them in).
--- Each layer of a sheet: its shadow, body, its team mask tinted by its force's colour, its glow. An animation's
--- directions and frames a direction come from the render (graphics/units/infantry/ anims.lua, written by
--- tools/blender/inf_sheets_lua.py): none is typed here. Returns nil where the unit has no render.
+-- An infantry unit's own render (tools/blender/inf_<name>.py on inf_parts.py, then of the rigged figure: the
+-- direction), put on the unit u in place of vanilla's character: its run, its attack and its death in play; its idle,
+-- shocked and burning sheets packed beside them (returned, for the script that will swap them in). Each layer of a
+-- sheet: its shadow, body, its team mask tinted by its force's colour, its glow. An animation's directions and frames a
+-- direction come from the render (graphics/units/infantry/ anims.lua, written by tools/blender/inf_sheets_lua.py): none
+-- is typed here. Returns nil where the unit has no render.
 local function own_infantry(key, u, name)
   local OWNS = require("graphics.units.sheets")
   local ANIMS = require("graphics.units.infantry.anims")[key]
@@ -268,7 +268,7 @@ local function own_infantry(key, u, name)
     if hold and span / frames > STEP then
       -- A slow weapon's attack (a throw, a rocket): its frames STEP ticks each, and its held frame (the render's:
       -- ready, or on aim) repeated for the rest of the cooldown. Spread evenly over two seconds, a throw played in slow
-      -- motion (the author; the firing strip: 15 ticks a frame).
+      -- motion (the firing strip: 15 ticks a frame).
       local n = math.floor(span / STEP)
       local seq = {}
       for f = 1, hold do seq[#seq + 1] = f end
@@ -294,15 +294,14 @@ local function own_infantry(key, u, name)
     -- fifth of a second, and the lying body went dark and dull at once, the shot. Both clocks set for it: 15 minutes.)
     lying.time_before_shading_off, lying.time_before_removed = 72 * 60 * 60 * 15, 72 * 60 * 60 * 15
     -- (Lying, above the shadow pass, as vanilla's few corpses that carry their own shadow: on the default remnants
-    -- layer the body went under the shadows, its own drawn over it, and it darkened the moment it finished falling, the
-    -- author.)
+    -- layer the body went under the shadows, its own drawn over it, and it darkened the moment it finished falling.)
     lying.final_render_layer = "lower-object-above-shadow"
     lying.localised_name = {"entity-name." .. name}
     data:extend({lying})
     u.dying_explosion, u.corpse = nil, lying.name
   end
-  -- Its burning and shocked animations left where prototypes/deaths.lua, which runs after this file, reads them for
-  -- the death doubles (the coordinator, 2026-12-03): plain RotatedAnimations, by the unit's full name.
+  -- Its burning and shocked animations left where prototypes/deaths.lua, which runs after this file, reads them for the
+  -- death doubles (the coordinator): plain RotatedAnimations, by the unit's full name.
   ERT_OWN_DEATHS = ERT_OWN_DEATHS or {}
   ERT_OWN_DEATHS[name] = {burning = anim("burning"), shocked = anim("shocked")}
   return {idle = anim("idle"), shocked = anim("shocked"), burning = anim("burning")}
@@ -346,12 +345,10 @@ local function infantry(name, icon, armor, colour, gunless)
   end
   -- (Its mask its team's colour: the engine tints it by its force's, scripts/teamcolour.lua. Each role had its own
   -- colour here; with the team's on the mask a role reads by its look and weapon, C&C's way.)
-  -- (Its own render where there is one, tools/blender/inf_kit.py's rigged figure dressed: run, attack and death.
-  -- The infantry's look since 2026-12-04, the setting that put it behind a test gone.)
+  -- (Its own render where there is one, tools/blender/inf_kit.py's rigged figure dressed: run, attack and death.)
   local own = own_infantry((name:gsub("^ert%-", "")), u, name)
   -- (A stream from the drawn nozzle: its own render's {orientation, offset} a direction, measured from the sheet
-  -- (tools/blender/inf_nozzles.py), at the loader's size, as vanilla's spitters. Its fixed offset, tuned for vanilla's
-  -- character, started the flame beside the new figure, Fable's report, 2026-12-03.)
+  -- (tools/blender/inf_nozzles.py), at the loader's size, as vanilla's spitters.)
   local nz = own and require("graphics.units.infantry.nozzles")[(name:gsub("^ert%-", ""))]
   local ap = u.attack_parameters
   if nz and ap and ap.type == "stream" and own.idle and own.idle.layers[1] then
@@ -467,11 +464,10 @@ local function vehicle(name, icon, look_, collision, selection, stride, corpse, 
   return v
 end
 
--- The factions' infantry told apart by their kit (the author, 2026-12-02; every one of them vanilla's character, and
--- both sides had worn the same armours): the Engineer's armoured and helmeted (power armour's look), its colours cool
--- (its engineer hazard orange); Grubstake's in work clothes (no armour's look), its colours warm. A role by its hue
--- within its side's family. (Vanilla has four looks: none, light and heavy as one, modular and power as one, Space
--- Age's mech.)
+-- The factions' infantry told apart by their kit (every one of them vanilla's character, and both sides had worn the
+-- same armours): the Engineer's armoured and helmeted (power armour's look), its colours cool (its engineer hazard
+-- orange); Grubstake's in work clothes (no armour's look), its colours warm. A role by its hue within its side's
+-- family. (Vanilla has four looks: none, light and heavy as one, modular and power as one, Space Age's mech.)
 -- The Engineer.
 local ORANGE = {r = 1, g = 0.55, b = 0.1, a = 1}
 infantry("ert-trooper", data.raw.armor["heavy-armor"].icon, "power-armor", {r = 0.32, g = 0.48, b = 0.78, a = 1})
@@ -543,9 +539,9 @@ local function own_wreck(name, root)
   data:extend({c})
   return name
 end
--- The tesla tank: the vanilla tank's hull with Space Age's tesla turret head as its turret, at 0.6 (the author,
--- 2026-11-29: Landing Party's rendered tesla looked too Kessler-Hayashi; Landing Party's own first tesla was this, its
--- units.lua make_tank). Its lightning is scripted (gunnery.lua's chain). A Blender look of its own can come later.
+-- The tesla tank: the vanilla tank's hull with Space Age's tesla turret head as its turret, at 0.6 (Landing Party's
+-- rendered tesla looked too Kessler-Hayashi; Landing Party's own first tesla was this, its units.lua make_tank). Its
+-- lightning is scripted (gunnery.lua's chain). A Blender look of its own can come later.
 do
   local t = vehicle("ert-tesla-tank", tank.icon, nil, {{-1, -1.2}, {1, 1.2}}, {{-1.2, -1.5}, {1.2, 1.5}}, 0.5, "tank-remnants")
   local head = table.deepcopy(data.raw["electric-turret"]["tesla-turret"].prepared_animation)
@@ -661,7 +657,7 @@ do
   df.attack_parameters = attack("ert-defender-drone", S["ert-defender-drone"], table.deepcopy(df.run_animation))
   local ds = robot("ert-destroyer-drone", "destroyer")
   local s = S["ert-destroyer-drone"]
-  -- (Its bolt drawn 30 ticks, not 15, and its zap, the author's ask.)
+  -- (Its bolt drawn 30 ticks, not 15, and its zap.)
   ds.attack_parameters = {type = "projectile", ammo_category = "bullet", range = s.range, cooldown = math.floor(s.cooldown * 60 + 0.5),
     range_mode = "bounding-box-to-bounding-box", animation = table.deepcopy(ds.run_animation), sound = table.deepcopy(ZAP),
     ammo_type = {action = {type = "direct", action_delivery = {type = "instant", target_effects = {
@@ -680,9 +676,8 @@ local function crawler(module)
 end
 vehicle("ert-buggy", car.icon, buggy("mg"), {{-0.7, -0.9}, {0.7, 0.9}}, {{-0.8, -1.25}, {0.8, 1.25}})
 vehicle("ert-slug-buggy", car.icon, buggy("slug"), {{-0.7, -0.9}, {0.7, 0.9}}, {{-0.8, -1.25}, {0.8, 1.25}}, nil, nil, "cannon-shell")
--- The mortar buggy: the buggy with its flak module (a stand-in body); its shell scripted (gunnery.lua), ert-mortar-shell.
--- The mortar truck: Landing Party's hauler with its howitzer module (it had the buggy's flak module, which went to the
--- quad cannon, 2026-11-29); its shell scripted (gunnery.lua), ert-mortar-shell.
+-- The mortar buggy: the buggy with its flak module (a stand-in body); its shell scripted (gunnery.lua),
+-- ert-mortar-shell.
 vehicle("ert-mortar-buggy", "__base__/graphics/icons/artillery-turret.png",
   layered("grubstake/hauler", {{"howitzer", {"shadow"}}, {"base", {"body", "glow"}}, {"anim", {"body"}}, {"howitzer", {"body", "glow"}}}),
   {{-0.8, -1.2}, {0.8, 1.2}}, {{-0.85, -1.45}, {0.85, 1.55}})
@@ -702,7 +697,7 @@ vehicle("ert-ore-truck", "__base__/graphics/icons/iron-ore.png",
   {{-0.8, -1.2}, {0.8, 1.2}}, {{-0.85, -1.45}, {0.85, 1.55}})
 -- The prospector's wagon: its own render (tools/blender/gs_prospector.py: the mortar truck's chassis carrying a prairie
 -- wagon's bed, canvas over hoops, the camp it unpacks into lashed on). It had stood in as the hauler without its bed,
--- the battle bus's own picture (the author, 2026-12-02: its last stand-ins).
+-- the battle bus's own picture (its last stand-ins).
 vehicle("ert-prospector-wagon", "__base__/graphics/icons/car.png",
   own_layered("prospector-wagon", {{"hull", {"shadow", "body", "glow"}}, {"wheels", {"body"}}}),
   {{-0.8, -1.2}, {0.8, 1.2}}, {{-0.85, -1.45}, {0.85, 1.55}})
@@ -710,8 +705,8 @@ vehicle("ert-scorcher", tank.icon, crawler("scorcher"), {{-1, -1}, {1, 1}}, {{-1
 vehicle("ert-dozer", tank.icon, crawler("dozer"), {{-1, -1}, {1, 1}}, {{-1.1, -1.5}, {1.1, 1.8}}, 0.5, "tank-remnants", "melee")
 
 -- Each Grubstake vehicle's own wreck (Landing Party's Blender wrecks, its units.lua `wreck`: a corpse of four facings):
--- they fell back on the vanilla car's and tank's (the author, 2026-11-29). The Engineer's vehicles wear vanilla hulls
--- and keep vanilla's remnants.
+-- they fell back on the vanilla car's and tank's. The Engineer's vehicles wear vanilla hulls and keep vanilla's
+-- remnants.
 do
   local function wreck(name, sheet)
     local W = SHEETS[sheet]
@@ -734,11 +729,11 @@ do
   end
 end
 
--- Grubstake's armed vehicles with turrets that turn (2026-12-01; tools/blender/gs_buggy.py, gs_crawler.py, gs_hauler.py:
--- Landing Party's models re-rendered in its look, the weapon its own sheet at the entity's centre, where a car's turret
--- turns): the hull and its wheels or tracks (and the buggies' whip) as the car's animation, the weapon as its
--- turret_animation, turned by gunnery.lua toward its target as the Engineer's are. Their boxes, wrecks and Landing
--- Party's layered pictures above stay; those pictures are what they wear while mod/graphics/units/<key> is absent.
+-- Grubstake's armed vehicles with turrets that turn (tools/blender/gs_buggy.py, gs_crawler.py, gs_hauler.py: Landing
+-- Party's models re-rendered in its look, the weapon its own sheet at the entity's centre, where a car's turret turns):
+-- the hull and its wheels or tracks (and the buggies' whip) as the car's animation, the weapon as its turret_animation,
+-- turned by gunnery.lua toward its target as the Engineer's are. Their boxes, wrecks and Landing Party's layered
+-- pictures above stay; those pictures are what they wear while mod/graphics/units/<key> is absent.
 for _, n in ipairs({"ert-buggy", "ert-slug-buggy", "ert-quad-cannon", "ert-scorcher", "ert-mortar-buggy"}) do
   local key = n:gsub("^ert%-", "")
   local t = data.raw.car[n]

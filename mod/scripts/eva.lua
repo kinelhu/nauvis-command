@@ -11,9 +11,9 @@ local eva = {}
 local GAP = 1.5
 local VOICED = {}
 for _, k in ipairs(shared.VOICE) do VOICED[k] = true end
--- The announcer by the side's faction (the author, 2026-12-04: Grubstake's is the foreman, its radio voice): a
--- Grubstake side reads the foreman's words for each line he has (shared.FOREMAN) and hears his voice where it is
--- rendered, EVA's sound where it is not yet. Every other side hears EVA.
+-- The announcer by the side's faction (Grubstake's is the foreman, its radio voice): a Grubstake side reads the
+-- foreman's words for each line he has (shared.FOREMAN) and hears his voice where it is rendered, EVA's sound where it
+-- is not yet. Every other side hears EVA.
 local FOREMAN = {}
 for _, k in ipairs(shared.FOREMAN) do FOREMAN[k] = true end
 local function foreman(force, key) return FOREMAN[key] and storage.faction and storage.faction[force] == "grubstake" end
@@ -68,8 +68,8 @@ local COLOUR = {complete = GREEN, ready = GREEN, funds = AMBER, low = REDC, rest
 
 function eva.init() storage.eva = storage.eva or {} end
 
--- The messages kept (the UI pass, 2026-11-29: a line missed while looking away can be read again): the last HISTORY
--- of each side, its own list beside the fading `lines`.
+-- The messages kept (the UI pass: a line missed while looking away can be read again): the last HISTORY of each side,
+-- its own list beside the fading `lines`.
 local HISTORY = 8
 local function keep(e, line)
   e.history = e.history or {}
@@ -108,8 +108,7 @@ end
 function eva.last_at(force) return of(force).last_at end
 
 -- A mission's word on which of EVA's lines fit it (set by control.lua: the mission's eva_keeps): false silences one.
--- (Squatter's Rights has no base until the office is taken: "Low power" and "Favour available" over a squad of seven,
--- the author's play test, 2026-12-05.)
+-- (Squatter's Rights has no base until the office is taken: "Low power" and "Favour available" over a squad of seven.)
 eva.keeps = nil
 local function kept(force, kind) return not eva.keeps or eva.keeps(force, kind) end
 

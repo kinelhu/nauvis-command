@@ -1,10 +1,9 @@
--- Compounds (the author, 2026-12-02): a walled yard round a mission's base buildings, concrete under them and on the
--- way in, with a gateway where its road comes in and, by choice, a breach. The walls are the Engineer's (vanilla's
--- stone wall, ert-wall), neutral and indestructible from their making (the engine's unit pathfinder plans through what
--- can be destroyed, and a wall made so later is still planned through: DESIGN.md, Walls and the pathfinder). Handed
--- over (compound.hand_over), they are their new side's, destructible, and the gateway is shut with its gates: its own
--- units pass, its enemies break in. A segment force-fired before then is made destructible, that one alone
--- (command.force_fire; the author, 2026-12-04).
+-- Compounds: a walled yard round a mission's base buildings, concrete under them and on the way in, with a gateway
+-- where its road comes in and, by choice, a breach. The walls are the Engineer's (vanilla's stone wall, ert-wall),
+-- neutral and indestructible from their making (the engine's unit pathfinder plans through what can be destroyed, and a
+-- wall made so later is still planned through: DESIGN.md, Walls and the pathfinder). Handed over (compound.hand_over),
+-- they are their new side's, destructible, and the gateway is shut with its gates: its own units pass, its enemies
+-- break in. A segment force-fired before then is made destructible, that one alone (command.force_fire).
 --   a compound: {x0, y0, x1, y1 (the ring's tiles, inclusive), walls = {entities}, gateway = {{x, y}}, gates = {}}
 local compound = {}
 
@@ -43,9 +42,9 @@ function compound.lay(s, box, opts)
   for _, e in pairs(s.find_entities_filtered{area = {{c.x0 - 1, c.y0 - 1}, {c.x1 + 2, c.y1 + 2}}, type = {"tree", "simple-entity", "cliff"}}) do
     if e.valid and not e.name:find("^ert%-") then e.destroy() end
   end
-  -- The yard C&C's way (the author, 2026-12-02; a slab from wall to wall, patched in two concretes, and a widening
-  -- apron outside the gate): packed earth inside the walls, a concrete footing under each building (its box and a tile
-  -- round it), and a concrete path 3 wide from the gateway to each footing, along the gateway's line and then across.
+  -- The yard C&C's way (a slab from wall to wall, patched in two concretes, and a widening apron outside the gate):
+  -- packed earth inside the walls, a concrete footing under each building (its box and a tile round it), and a concrete
+  -- path 3 wide from the gateway to each footing, along the gateway's line and then across.
   local tiles, at = {}, {}
   local function put(x, y, name) at[x .. "," .. y] = {name = name, position = {x, y}} end
   for x = c.x0, c.x1 do for y = c.y0, c.y1 do put(x, y, opts.yard or "dry-dirt") end end

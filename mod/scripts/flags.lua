@@ -1,8 +1,8 @@
--- Ownership flags (the author, 2026-11-30): a side's pole and flag on each capturable site it holds (derricks, the oil
--- works, outposts, repair yards) and on each town building its men hold. During a capture the capturer's flag climbs
--- its pole with the capture. Each viewing side sees what it last saw there (the fog keeps a capture behind it), as its
--- hidden units are. The cloth's field wears its holder's team colour (the author, 2026-12-04): a mask drawn over the
--- cloth, tinted by the holder's force's colour; each faction's emblem keeps its own.
+-- Ownership flags: a side's pole and flag on each capturable site it holds (derricks, the oil works, outposts, repair
+-- yards) and on each town building its men hold. During a capture the capturer's flag climbs its pole with the capture.
+-- Each viewing side sees what it last saw there (the fog keeps a capture behind it), as its hidden units are. The
+-- cloth's field wears its holder's team colour: a mask drawn over the cloth, tinted by the holder's force's colour;
+-- each faction's emblem keeps its own.
 --   storage.flags[key] = {seen = {[viewer] = {faction, height, owner}}, drawn = {[viewer] = {key, pole, cloth, team}}}
 local shared = require("shared")
 local sight = require("scripts.sight")
@@ -66,7 +66,7 @@ local function update(key, pos, faction, height, owner, surface, own_known)
   local f = storage.flags[key]
   if not f then f = {seen = {}, drawn = {}}; storage.flags[key] = f end
   for _, v in ipairs(viewers()) do
-    -- (Its men left a building out of its sight and it remembered its own flag there, the author spectating.)
+    -- (Its men left a building out of its sight and it remembered its own flag there.)
     local was = f.seen[v]
     if owner == v or (own_known and was and was.owner == v) or sight.visible(v, pos.x, pos.y) then
       f.seen[v] = faction and {faction = faction, height = math.floor(height * 10 + 0.5) / 10, owner = owner} or false
@@ -91,8 +91,8 @@ function flags.tick(tick)
     update("d" .. d.n, {x = d.pos.x - 1.7, y = d.pos.y - 1.2}, fac, h or 0, owner, s)
   end
   -- (Every town building, held or not: over the garrisons alone, a building emptied left its record and its flag flew
-  -- on, the author saw Grubstake attack an empty building under its flag.) (And any building a garrison has held, kept:
-  -- one set down by a mission or a test, its flag still taken down when it empties.)
+  -- on.) (And any building a garrison has held, kept: one set down by a mission or a test, its flag still taken down
+  -- when it empties.)
   storage.flag_towns = storage.flag_towns or {}
   local towns = storage.flag_towns
   for un, e in pairs(storage.town_buildings or {}) do towns[un] = e end

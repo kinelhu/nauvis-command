@@ -1,13 +1,13 @@
--- Act one, mission 1, "Squatter's Rights" (docs/reviews/2026-12-01-campaign-study.md; DESIGN.md, The campaign, redesigned
--- after C&C's). No base: a squad of four troopers and an engineer at a road's end, no credits. A western mining town
--- ahead held by Grubstake (two shotgun hands in its saloon, a buggy on the road), a derrick by it, and past it the
--- company's old field office (an abandoned barracks and generator) with Grubstake squatting in it. The base is the
--- prize: the engineers capture the barracks and the generator, the infantry tab opens, and a trooper trained wins.
--- Its beats, each once (C&C's, the study's): a staged demonstration (the buggy runs down a company surveyor on the road
--- at 0:12, and the foreman says why); reinforcements as the payout of the derrick; the saloon cleared, the objective
--- changes visibly (announced, a ring, the camera to the office and back); squatters at the office, and Grubstake's hands
--- from the east when the squad comes near; credits paid when the office is yours. Grubstake's side has no AI here: every
--- move of its is the mission's.
+-- Act one, mission 1, "Squatter's Rights" (docs/reviews/-campaign-study.md; DESIGN.md, The campaign, redesigned after
+-- C&C's). No base: a squad of four troopers and an engineer at a road's end, no credits. A western mining town ahead
+-- held by Grubstake (two shotgun hands in its saloon, a buggy on the road), a derrick by it, and past it the company's
+-- old field office (an abandoned barracks and generator) with Grubstake squatting in it. The base is the prize: the
+-- engineers capture the barracks and the generator, the infantry tab opens, and a trooper trained wins. Its beats, each
+-- once (C&C's, the study's): a staged demonstration (the buggy runs down a company surveyor on the road at 0:12, and
+-- the foreman says why); reinforcements as the payout of the derrick; the saloon cleared, the objective changes visibly
+-- (announced, a ring, the camera to the office and back); squatters at the office, and Grubstake's hands from the east
+-- when the squad comes near; credits paid when the office is yours. Grubstake's side has no AI here: every move of its
+-- is the mission's.
 -- The map: its composition by hand (the valley, the start, the derrick, the town, the office), its texture by the
 -- generators (terrain.lua's ground, road and forests over sq.tile_at's grass; town.lua's western town; sq.decorate).
 --   storage.mission = {name = "squatters", started, squad, engineers, surveyor, buggies, saloon, hands_saloon,
@@ -36,8 +36,7 @@ local sq = {}
 sq.title = "Act one, mission 1: Squatter's Rights"
 sq.next = "paydirt"
 sq.par = 14
--- (No favours: no ranks, no favours' button. A squad of seven earning favours read as nothing to do with the mission,
--- the author's play test, 2026-12-05)
+-- (No favours: no ranks, no favours' button. A squad of seven earning favours read as nothing to do with the mission)
 sq.rules = {favours = false}
 sq.briefing = {
   "The company's field office in this valley went quiet a month ago. Grubstake moved in.",
@@ -49,7 +48,7 @@ sq.briefing = {
 local HALF = 160
 local P, G = "player", "foe"
 -- (The company's own side, the surveyor's: friends with the player's, at war with Grubstake. On the player's side he
--- could be selected and his sight showed the road from the first second, the author, 2026-12-02.)
+-- could be selected and his sight showed the road from the first second.)
 local C = "company"
 -- The map, west to east: the road's end where the squad starts; the derrick; the town on the road; the field office.
 -- (The start and the town a tile off the round numbers: on the road kit's grid (its cells' middles at 1 mod 4 on a map
@@ -73,7 +72,7 @@ end
 -- (What the dressing keeps clear and routes its roads by: the squad's start, the office as the far end, the derrick, the
 -- town and the office as sites.)
 -- (Forests from the field's top half, not its top 36%, and trees banded 16 to 26 tiles off the road, framing it: the
--- valley read bare, open grass from the road to the water, the author, 2026-12-02.)
+-- valley read bare, open grass from the road to the water.)
 function sq.spots()
   -- (grid: its roads on the road kit's grid, four ways, for scripts/roads.lua's pieces.)
   return {player = sq.START, ai = sq.OFFICE, derricks = {sq.DERRICK}, sites = {sq.TOWN, sq.OFFICE}, forest = 0.53, grid = true,
@@ -81,10 +80,9 @@ function sq.spots()
     bands = {{sq.START, sq.TOWN}, {sq.TOWN, sq.OFFICE}}}
 end
 
--- Its relief (the author, 2026-12-02): mesas with a ramp each, off the road and the sites. A bluff over the town from
--- the north (its ramp on the town's side: high ground's sight over the saloon), one south of the derrick, a bluff north
--- of the start, and a ridge south-east of the office. Each an ellipse whose rim wobbles (three lobes), so none reads as
--- drawn with a compass.
+-- Its relief: mesas with a ramp each, off the road and the sites. A bluff over the town from the north (its ramp on the
+-- town's side: high ground's sight over the saloon), one south of the derrick, a bluff north of the start, and a ridge
+-- south-east of the office. Each an ellipse whose rim wobbles (three lobes), so none reads as drawn with a compass.
 sq.MESAS = {
   {x = 8, y = -48, rx = 26, ry = 16, k = 0.4, ramp = {x = 4, y = -31}},
   {x = -86, y = 62, rx = 28, ry = 18, k = 1.7, ramp = {x = -78, y = 43}},
@@ -187,10 +185,10 @@ function sq.decorate(s, seed)
   clear_box(s, sq.OFFICE.x, sq.OFFICE.y, 18, 16)
   m.barracks = base.place("neutral", "ert-barracks", {x = sq.OFFICE.x, y = sq.OFFICE.y - 7})
   m.generator = base.place("neutral", "ert-generator", {x = sq.OFFICE.x + 9, y = sq.OFFICE.y + 6})
-  -- (Destructible, as any building: the author's play test, 2026-12-05, of troopers force-fired at the generator
-  -- standing idle under a red order line. Destroyed before it is the player's, the mission is lost, sq.result. Each
-  -- with its blocker, the town buildings' way (blockers.lua): destructible with none, the generator was chewed by men
-  -- walking past it, 3615 in hits in three minutes, the engine's pathfinder planning through it, squatters part=3.)
+  -- (Destructible, as any building, of troopers force-fired at the generator standing idle under a red order line.
+  -- Destroyed before it is the player's, the mission is lost, sq.result. Each with its blocker, the town buildings' way
+  -- (blockers.lua): destructible with none, the generator was chewed by men walking past it, 3615 in hits in three
+  -- minutes, the engine's pathfinder planning through it, squatters part=3.)
   for _, id in ipairs({m.barracks, m.generator}) do local e = registry.get(id); if e then blockers.add(e) end end
   -- (Three squatters: five, with three answering hands, met a squad of four or five, scenario squatters. The assay
   -- office is not garrisoned: garrisoned too, it shot the squad passing on, an objective no one had set.)
@@ -202,9 +200,9 @@ function sq.decorate(s, seed)
   -- rocket trooper sent for it had nothing to answer; now it is the first lesson in power, C&C's: the shack down, the
   -- cannon dark, the briefing says so.)
   m.shack = base.place(G, "ert-power-shack", {x = sq.OFFICE.x + 20, y = sq.OFFICE.y - 12})
-  -- The office a company compound, not a hamlet (the author, 2026-12-02): walled round its barracks, generator and
-  -- cannon, 4 tiles clear of them, on a concrete pad; the gateway west where the road comes in; a breach in the north
-  -- wall, the flank's way in once the shack is down. The shack stands outside, rigged by Grubstake.
+  -- The office a company compound, not a hamlet: walled round its barracks, generator and cannon, 4 tiles clear of
+  -- them, on a concrete pad; the gateway west where the road comes in; a breach in the north wall, the flank's way in
+  -- once the shack is down. The shack stands outside, rigged by Grubstake.
   local x0, y0, x1, y1 = math.huge, math.huge, -math.huge, -math.huge
   for _, id in ipairs({m.barracks, m.generator}) do
     local e = registry.get(id)
@@ -231,9 +229,9 @@ function sq.decorate(s, seed)
     breach = {side = "north", at = math.floor(box[3] - 8), width = 3}, lamps = true, seed = seed,
     footings = {registry.get(m.barracks), registry.get(m.generator)}, poles = true,
     clutter = {{"storage-tank", 1}, {"ert-town-barrels", 5}, {"ert-hulk-buggy", 1}, {"crash-site-spaceship-wreck-small-1", 2}}})
-  -- The valley lived in (the author, 2026-12-02): wrecks round the derrick, two fields of hulks where an old fight went
-  -- (between the derrick and the town, on the way to the office, and two off the road), and three homesteads off the
-  -- road (north-west of the derrick, south-east and north-east of the town), each off the roads and the squad's start.
+  -- The valley lived in: wrecks round the derrick, two fields of hulks where an old fight went (between the derrick and
+  -- the town, on the way to the office, and two off the road), and three homesteads off the road (north-west of the
+  -- derrick, south-east and north-east of the town), each off the roads and the squad's start.
   local keep = {{x = sq.START.x, y = sq.START.y, r = 22}, {x = sq.OFFICE.x, y = sq.OFFICE.y, r = 24}, {x = sq.TOWN.x, y = sq.TOWN.y, r = 28}}
   sites.derrick_yard(s, sq.DERRICK, seed, false, keep)
   for k, h in ipairs(sq.HULKS) do sites.hulk_field(s, h.x, h.y, 14, 6, seed + k, false, keep) end
@@ -287,11 +285,10 @@ local function trained_troopers()
   return c and c.stats[P] and c.stats[P].built["ert-trooper"] or 0
 end
 
--- EVA's lines while the squad has no base (the author's play test, 2026-12-05: "Favour available" heard at 3:07, "Low
--- power" at 3:44, the barracks taken before the generator). EVA stays, the company's voice in the field as C&C's in its
--- missions without a base: the field's lines (a unit lost or under fire, the derrick's, reinforcements, the end) and
--- the mission's own are kept; the base's (power, construction, units ready, funds, the base under attack, favours,
--- approaches) wait for the office.
+-- EVA's lines while the squad has no base ("Favour available" heard at 3:07, "Low power" at 3:44, the barracks taken
+-- before the generator). EVA stays, the company's voice in the field as C&C's in its missions without a base: the
+-- field's lines (a unit lost or under fire, the derrick's, reinforcements, the end) and the mission's own are kept; the
+-- base's (power, construction, units ready, funds, the base under attack, favours, approaches) wait for the office.
 local FIELD = {lost = true, ["units-attack"] = true, ["engineer-attack"] = true, ["derrick-capture"] = true, ["derrick-captured"] = true,
   ["derrick-lost"] = true, ["derrick-attack"] = true, reinforcements = true, ["mission-accomplished"] = true, ["mission-failed"] = true}
 function sq.eva_keeps(force, kind)
@@ -300,11 +297,11 @@ function sq.eva_keeps(force, kind)
   return m.yours_at ~= nil
 end
 
--- The squatters roused (the author's play test, 2026-12-05). They stood guard by the barracks and shot what came within
--- their 10 of range: an engineer at the barracks' north side stood 14 from them and took it (squatters part=5). Now,
--- once Grubstake sees a man of the player's inside the compound's walls, or the player hurts a squatter, the cannon or
--- the shack, every hand at the office goes for the player's men it sees within ROUSE_R of the office, an engineer
--- first; with none in its sight, back to guard. What Grubstake sees is its sight's (sight.visible), never more.
+-- The squatters roused. They stood guard by the barracks and shot what came within their 10 of range: an engineer at
+-- the barracks' north side stood 14 from them and took it (squatters part=5). Now, once Grubstake sees a man of the
+-- player's inside the compound's walls, or the player hurts a squatter, the cannon or the shack, every hand at the
+-- office goes for the player's men it sees within ROUSE_R of the office, an engineer first; with none in its sight,
+-- back to guard. What Grubstake sees is its sight's (sight.visible), never more.
 local ROUSE_R = 40
 local function defenders(m)
   local out = {}

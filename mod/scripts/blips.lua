@@ -1,11 +1,12 @@
--- The radar's blips (DESIGN.md, The radar in team colour, 2026-12-03): every unit and building of a side drawn on the chart
--- in its side's colour (its force's custom_color, scripts/teamcolour.lua), the engine's own drawing of them taken off
+-- The radar's blips (DESIGN.md, The radar in team colour): every unit and building of a side drawn on the chart in its
+-- side's colour (its force's custom_color, scripts/teamcolour.lua), the engine's own drawing of them taken off
 -- (data-final-fixes.lua: "not-on-map"). The engine colours the chart by prototype and by friend or foe, never by force:
 -- its blue and red dots for units, a red and white icon for every car, a building's fixed map_color. A blip is a
 -- chart-mode render object fixed to its entity (they show on the sidebar's minimap: probe radarprobe), so it moves with
--- it and goes with it: an enemy out of the player's sight is its twin (fog.lua), and a twin gets none, so the radar shows
--- of the enemy what the player's side sees now (the sight module's, through the fog) and nothing else. With the fog off,
--- an enemy's blip waits on sight.visible itself. A building remembered in fog (fog.lua's memory) keeps a dim blip.
+-- it and goes with it: an enemy out of the player's sight is its twin (fog.lua), and a twin gets none, so the radar
+-- shows of the enemy what the player's side sees now (the sight module's, through the fog) and nothing else. With the
+-- fog off, an enemy's blip waits on sight.visible itself. A building remembered in fog (fog.lua's memory) keeps a dim
+-- blip.
 --   storage.blips = {mark = {[registry id] = {obj, un (its entity's unit_number), col}}, memory = {[registry id] = obj}}
 local shared = require("shared")
 local registry = require("scripts.registry")

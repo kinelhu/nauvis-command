@@ -110,12 +110,11 @@ local function turned(rows)
 end
 
 -- Lay the town on the surface round (cx, cy), and its image when point. keep: points (with r) left bare. Returns the
--- count of props placed and their boxes (for the clearance grid), and, with kit, its streets as road cells. kit =
--- {half}: the road kit's grid (scripts/roads.lua; the author, 2026-12-02, the town's streets as the kit's pieces):
--- where the lots' streets (2 tiles down each lot's middle) fall on the grid's cell middles (a lot is 3 cells), the
--- streets are no paving but road cells, a lot of the street tree a junction, corner, end or straight in its middle and
--- a straight to each side it opens by; their style the town set's (shared.TOWN_STREET). Off the grid, or point
--- symmetric, the paving as before.
+-- count of props placed and their boxes (for the clearance grid), and, with kit, its streets as road cells. Kit =
+-- {half}: the road kit's grid (scripts/roads.lua, the town's streets as the kit's pieces): where the lots' streets (2
+-- tiles down each lot's middle) fall on the grid's cell middles (a lot is 3 cells), the streets are no paving but road
+-- cells, a lot of the street tree a junction, corner, end or straight in its middle and a straight to each side it
+-- opens by; their style the town set's (shared.TOWN_STREET). Off the grid, or point symmetric, the paving as before.
 function town.lay(s, cx, cy, cols, rows, seed, point, keep, only_set, kit)
   local plan = town.plan(cols, rows, seed)
   -- (The town's set by its seed, among the sets rendered; the others for a mix.)
@@ -195,7 +194,7 @@ function town.lay(s, cx, cy, cols, rows, seed, point, keep, only_set, kit)
       local lx, ly = x0 + (pc - 1) * LOT, y0 + (pr - 1) * LOT
       -- The lot's building first: one (two crowded the streets, roofs over roofs), from the town's set (a lot in four
       -- from another set, a mix), on ground of the lot that is no street, in the facing whose door is on a street, or
-      -- the lot's edge where none is (the author).
+      -- the lot's edge where none is.
       local street = {}
       for j, row in ipairs(lrows) do for i = 1, #row do if row:sub(i, i) == ":" then street[i .. "," .. j] = true end end end
       local set = town_set
@@ -297,13 +296,13 @@ function town.lay(s, cx, cy, cols, rows, seed, point, keep, only_set, kit)
   return placed, boxes, road_cells
 end
 
--- A crossroads town (the author, 2026-12-02: the lane towns read as roadside hamlets; a town designed, not grown): on a
--- generated map's road kit grid, at a town's middle cell, its main street along the road arriving there (axis "x" or
--- "y"), a cross street through the middle, and its buildings lining both, each with its door on the street, two a side
--- each way along the main street and one a side along the cross street; props of its set along the kerbs. Its set by
--- the seed (shared.TOWN_STREET its streets' style), a building wrecked one time in three where it has a wrecked
--- variant. Point: its image laid too, every piece turned half round. kit = {half, avoid}: as town.lay's. Returns its
--- pieces' count, their boxes and its street cells.
+-- A crossroads town (the lane towns read as roadside hamlets; a town designed, not grown): on a generated map's road
+-- kit grid, at a town's middle cell, its main street along the road arriving there (axis "x" or "y"), a cross street
+-- through the middle, and its buildings lining both, each with its door on the street, two a side each way along the
+-- main street and one a side along the cross street; props of its set along the kerbs. Its set by the seed
+-- (shared.TOWN_STREET its streets' style), a building wrecked one time in three where it has a wrecked variant. Point:
+-- its image laid too, every piece turned half round. kit = {half, avoid}: as town.lay's. Returns its pieces' count,
+-- their boxes and its street cells.
 local SET_PROPS = {western = {"lamp", "barrels"}, oil = {"drums"}, mining = {"orecart", "timber"}, city = {"busstop", "burntcar"},
   colony = {"crates"}}
 local TURN2 = {south = "north", north = "south", east = "west", west = "east"}

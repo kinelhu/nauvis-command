@@ -1,7 +1,7 @@
--- Full-screen screens (the menu pass, 2026-12-04; the UI consult's 3.5 and 3.6): the mission screen's successors, each a
--- frame over the whole window, laid out from one function on its making and on the two display events. While one is up
--- the HUD (sidebar, radar, objectives, cards, alerts, clocks) is hidden: it showed through the old dialogs, and its
--- buttons invited clicks on a game that had not begun or was over.
+-- Full-screen screens (the menu pass; the UI consult's 3.5 and 3.6): the mission screen's successors, each a frame over
+-- the whole window, laid out from one function on its making and on the two display events. While one is up the HUD
+-- (sidebar, radar, objectives, cards, alerts, clocks) is hidden: it showed through the old dialogs, and its buttons
+-- invited clicks on a game that had not begun or was over.
 local screens = {}
 
 -- The full-screen frames, each a module's: the mission screen (campaign.lua), the skirmish's setup and its loading card

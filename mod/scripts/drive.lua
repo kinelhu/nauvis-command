@@ -3,10 +3,10 @@
 --   A car's way: the engine's pathfinder over the map's layers only (trees, buildings, water: traffic is the driver's),
 --   its box padded PAD off shores (none from a start by water; once more with the box halved if that finds none);
 --   followed by pure pursuit, turned at most its mover's `turn` a tick, slowed for a sharp turn and on the last tiles.
---   Traffic, the author's way: head-on, both drive on at a crawl, each slid to its own right ; catching a slower one
---   away from water, slid left past it; a parked car in its way asked to pull aside; two at a standoff past NUDGE_AFTER
---   ticks slid apart, slowly; braking for the rest in a cone ahead, the lower id first; stuck (no progress for STUCK
---   ticks): it backs off, turning, and asks again.
+--   Traffic: head-on, both drive on at a crawl, each slid to its own right; catching a slower one away from water, slid
+--   left past it; a parked car in its way asked to pull aside; two at a standoff past NUDGE_AFTER ticks slid apart,
+--   slowly; braking for the rest in a cone ahead, the lower id first; stuck (no progress for STUCK ticks): it backs
+--   off, turning, and asks again.
 --   rec.dv = {state ("idle" | "wait-path" | "drive" | "back"), goal, radius, path, wp, mark, best, best_wp, waited, ...}
 --   storage.drive = {req = {[request id] = rec id}, queue = {rec ids}, out}
 local shared = require("shared")
@@ -52,9 +52,9 @@ local function water_near(s, p, r)
   return s.count_tiles_filtered{position = p, radius = r, collision_mask = "water_tile", limit = 1} > 0
 end
 
--- The clearance grid (docs/reviews/2026-11-28-rts-traffic-research.md, C): each tile's distance to the nearest water,
--- capped at CLEAR_CAP, made once per map on first use by a two-pass chamfer over the water tiles (derived from the
--- tiles alone, so every machine makes the same; kept out of storage, made again after a load).
+-- The clearance grid (docs/reviews/-rts-traffic-research.md, C): each tile's distance to the nearest water, capped at
+-- CLEAR_CAP, made once per map on first use by a two-pass chamfer over the water tiles (derived from the tiles alone,
+-- so every machine makes the same; kept out of storage, made again after a load).
 local CLEAR_CAP = 12
 local clear = nil
 local function build_clear(s)
@@ -222,9 +222,9 @@ local function send(rec, tick)
   v.asked = tick
 end
 
--- The driver's diary (storage.drive.log, the newest LOG_MAX; the author, spectating forest 4242: harvesters jittering
--- by a building, vehicles stuck in crammed bases): each back-off, no-way and make-way, with its car, goal, place and
--- what stands nearest it that is no car; and each kind's ticks under way at a standstill (storage.drive.lost).
+-- The driver's diary (storage.drive.log, the newest LOG_MAX: harvesters jittering by a building, vehicles stuck in
+-- crammed bases): each back-off, no-way and make-way, with its car, goal, place and what stands nearest it that is no
+-- car; and each kind's ticks under way at a standstill (storage.drive.lost).
 local LOG_MAX = 20000
 local function note(rec, kind)
   local d = D()
@@ -346,7 +346,7 @@ function drive.on_path(ev)
   -- if it is shorter by a fifth. (Any long way so asked, the bench's base drives arrived 79% for 90%: through the slits
   -- between buildings the padding keeps them out of.) The padded square found no way through a gap a hull passes, a
   -- column's tanks on a wooded road turned back into their own infantry for a way 150 tiles round, backed and turned
-  -- there, and asked again: the trailer's napalm shot, the author; scenario roadspin.)
+  -- there, and asked again: the trailer's napalm shot; scenario roadspin.)
   if v.nopad then
     v.nopad = nil
     local keep = v.detour
@@ -377,7 +377,7 @@ function drive.on_path(ev)
   if not way then
     -- (No way there: it backs off and asks again, NOPATH_TRIES times, each back longer; then it stands, and the order
     -- is done, as a unit's walk that gives up. Standing at the first no-path, a harvester whose leg never changed stood
-    -- for good, the author watching 8080.)
+    -- for good.)
     v.nopath = (v.nopath or 0) + 1
     note(rec, v.nopath <= NOPATH_TRIES and "no-way" or "no-way, given up")
     if v.nopath <= NOPATH_TRIES then

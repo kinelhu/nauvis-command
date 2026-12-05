@@ -2,7 +2,6 @@ local shared = require("shared")
 -- Scenery (Phase B, B2; the maps consult's item 2): Landing Party's vehicle wrecks as props, a battlefield's hulks. A
 -- simple-entity each, four facings as its variations (the sheet's four frames), a collision box near its hull's, health
 -- so a tank can shoot one away (a choke the attacker widens at a price). Neutral: placed by missions/sites.lua.
--- (Each sheet's size from its sheet.json, read 2026-11-28: the data stage cannot read a file.)
 local G = "__landing-party-graphics__/graphics/"
 local HULKS = {
   {"buggy", "grubstake/buggy/wreck", 207, 224, {0.046875, -0.0078125}, 0.8, 250},
@@ -80,7 +79,7 @@ data:extend({{
 }})
 
 -- The towns' lamp: the base game's small lamp, unlit, as a prop. (The lamp itself, neutral and unpowered, flashed the
--- engine's "no power" sign: the author, 2026-11-29.)
+-- engine's "no power" sign.)
 do
   local lamp = data.raw.lamp["small-lamp"]
   data:extend({{

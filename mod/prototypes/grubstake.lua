@@ -1,7 +1,7 @@
 -- Grubstake's slice (DESIGN.md, Milestone 1): the claim office, power shacks, the bunkhouse, the motor pool, the
 -- refinery and the scrap cannon; the shotgun hand, the buggy, the slug buggy and the ore truck. Its art is Landing
--- Party's (landing-party-graphics), the refinery's the base game's oil refinery (Grubstake has none). Stats set by
--- Claude, 2026-11-27, after Landing Party's where it had them; balance is for later.
+-- Party's (landing-party-graphics), the refinery's the base game's oil refinery (Grubstake has none). Stats, after
+-- Landing Party's where it had them; balance is for later.
 local shared = require("shared")
 local u = require("prototypes.util")
 local SHEETS_LP = require("__landing-party-graphics__.graphics.sheets")
@@ -28,8 +28,8 @@ gs_building("ert-power-shack", "grubstake/generator", 300, 1.5, "__base__/graphi
 gs_building("ert-bunkhouse", "grubstake/fabricator", 800, 1.5, "__base__/graphics/icons/assembling-machine-2.png")
 -- The motor pool: Grubstake's workshop, whose body and shadow hold frame 0 alone (its 16 frames are its glow's: Landing
 -- Party's corps.lua says so), so they repeat under the glow. (Loaded as 16 frames each, the game refused to start:
--- "sprite rectangle outside the actual sprite size", the author's window; headless runs load no sprites. Now
--- scripts/lint_sheets.py checks every sheet against its files.)
+-- "sprite rectangle outside the actual sprite size"; headless runs load no sprites. Now scripts/lint_sheets.py checks
+-- every sheet against its files.)
 do
   local function one(file, extra)
     local l = u.sheet("grubstake/workshop", file, extra)
@@ -70,8 +70,7 @@ sc.attack_parameters.range = shared.STATS["ert-scrap-cannon"].range
 sc.attack_parameters.cooldown = math.floor(shared.STATS["ert-scrap-cannon"].cooldown * 60 + 0.5)
 -- Its picture Landing Party's Grubstake mortar (a sandbag ring, a mortar in 64 directions: its housing and barrel each
 -- rendered with the other a holdout, their shadow together; LP's kh_guns.py), the head of an ammo turret: the sandbag
--- gun nest it had worn went to the shotgun nest (the author, 2026-12-02: the defences looked least like the faction;
--- two of
+-- gun nest it had worn went to the shotgun nest (the defences looked least like the faction; two of
 -- Grubstake's in one picture).
 do
   local G = SHEETS_LP["grubstake/mortar"]
@@ -174,7 +173,7 @@ do
   n.attack_parameters.range = st.range
   n.attack_parameters.cooldown = math.floor(st.cooldown * 60 + 0.5)
   -- (Landing Party's Grubstake gun nest, sandbags round a gun on a pivot, its head in 64 directions: vanilla's gun
-  -- turret recoloured had stood in, the least faction-looking thing in a base, the author, 2026-12-02.)
+  -- turret recoloured had stood in, the least faction-looking thing in a base.)
   local function head(file, extra)
     local l = u.sheet("grubstake/turret/head", file, extra)
     l.direction_count, l.frame_count = l.frame_count, nil
@@ -192,10 +191,9 @@ do
     place_result = "ert-shotgun-nest", flags = {"only-in-cursor"}, subgroup = "other"}})
 end
 
--- Fences: Grubstake's own (tools/blender/gs_fence.py: timber posts, corrugated sheets of scrap, a strand of wire; the
--- author, 2026-12-02, its defences looked least like the faction: the fence had been the stone wall recoloured), a
--- wall's joining pieces each its own render (mod/graphics/buildings/grubstake/fence/<piece>-<var>/), weaker
--- (shared.STATS).
+-- Fences: Grubstake's own (tools/blender/gs_fence.py: timber posts, corrugated sheets of scrap, a strand of wire, its
+-- defences looked least like the faction: the fence had been the stone wall recoloured), a wall's joining pieces each
+-- its own render (mod/graphics/buildings/grubstake/fence/<piece>-<var>/), weaker (shared.STATS).
 do
   local w = table.deepcopy(data.raw.wall["stone-wall"])
   w.name = "ert-fence"

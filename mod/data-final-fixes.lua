@@ -120,7 +120,7 @@ for ty in pairs(defines.prototypes.entity) do
 end
 
 -- What the commander never clicks: ore, trees, rocks and cliffs are not selectable, so a right-click there is an order
--- to the ground and nothing else (in remote view it ran the engine's deconstruction over ore, the author heard it).
+-- to the ground and nothing else (in remote view it ran the engine's deconstruction over ore).
 for _, kind in ipairs({"resource", "tree", "simple-entity", "cliff"}) do
   for _, e in pairs(data.raw[kind] or {}) do e.selectable_in_game = false end
 end

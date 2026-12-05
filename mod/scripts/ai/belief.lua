@@ -113,9 +113,6 @@ function belief.of(force) return storage.belief[force] end
 -- The believed enemy value (credits, weighted) within r tiles of (x, y).
 -- Its believed strength round a point split in two: its units' worth and its structures' (the defences a wave must
 -- break, which some warheads break better).
--- (Only a structure that shoots is defence: every building's price counted, a base of a command post, generators and
--- a barracks read as 14,000 "defended", and pushes of 12,000 held against a few turrets, the dissected games of
--- 2026-11-30.)
 local function shoots(kind) local st = shared.STATS[kind]; return st and st.warhead ~= nil end
 -- A town building it saw held by another side: its seats full of riflemen, GARRISON_MAN a seat (it cannot see who sits
 -- inside). (Counted as nothing, its waves went at derricks "defended by 0" by a garrisoned medbay and depot and lost

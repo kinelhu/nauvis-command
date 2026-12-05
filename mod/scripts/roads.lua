@@ -1,10 +1,10 @@
--- Roads drawn, Red Alert 2's way (the author, 2026-12-02; then, of strips laid at any angle with a round patch at each
--- bend). Roads run on a grid of shared.ROADS.cell tiles, four ways (terrain.lua's grid router), and each cell is one
--- piece of the kit (prototypes/roads.lua, tools/road_kit.py) chosen by which of its four sides the road leaves by: an
--- end (one), a straight (two across), a corner (two beside), a tee (three), a crossing (four); turned to fit in quarter
--- turns. A junction is one piece drawn whole, so its lines and edges join as a junction's do. The kit's ground repeats
--- a cell and is the same under a quarter turn, so any piece meets any other without a seam. Clipped by boxes (a
--- compound's yard): a cell inside one is no road, and its neighbour runs on into the wall.
+-- Roads drawn, Red Alert 2's way (then, of strips laid at any angle with a round patch at each bend). Roads run on a
+-- grid of shared.ROADS.cell tiles, four ways (terrain.lua's grid router), and each cell is one piece of the kit
+-- (prototypes/roads.lua, tools/road_kit.py) chosen by which of its four sides the road leaves by: an end (one), a
+-- straight (two across), a corner (two beside), a tee (three), a crossing (four); turned to fit in quarter turns. A
+-- junction is one piece drawn whole, so its lines and edges join as a junction's do. The kit's ground repeats a cell
+-- and is the same under a quarter turn, so any piece meets any other without a seam. Clipped by boxes (a compound's
+-- yard): a cell inside one is no road, and its neighbour runs on into the wall.
 --   storage.roads = {objs = {render objects}, cells = {[key] = {i, j, mask, piece}}, count = {[piece] = n}}
 local shared = require("shared")
 local terrain = require("scripts.missions.terrain")
@@ -214,7 +214,7 @@ function roads.lay(s, cells_in, opts)
       s.destroy_decoratives{area = {{x - C / 2, y - C / 2}, {x + C / 2, y + C / 2}}}
     end
   end
-  -- Kerbs (the author's, Communal Comforts' joining kerb): an asphalt street's straights, ends, corners and junctions,
+  -- Kerbs (Communal Comforts' joining kerb): an asphalt street's straights, ends, corners and junctions,
   -- on its cells' outer rows of tiles: a whole row along each side the road does not leave by, the corner tiles alone
   -- on those it does (a crossing four corner kerbs, a corner its inner curb). Inside the cell, over the asphalt's edge
   -- line (a street's kerb is its edge). Placed with raise_built: the mod joins its kerbs on their build events.

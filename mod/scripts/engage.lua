@@ -1,9 +1,8 @@
--- An attack-move engages what it passes (the author, 2026-11-27, as in Landing Party). The engine's distraction while
--- walking only reaches a unit's vision, which is cut to its range and a tile (prototypes/units.lua, so that holding
--- units never lunge): three enemies holding 20 tiles off a squad's line were walked past, scenario engage side=20.
--- Every EVERY ticks, a unit on an attack-move with no fight in hand takes on the nearest enemy within its range and
--- REACH, never past its own sight (the AI's units too: it sees what it engages), as a distraction, so its attack-move
--- goes on once the fight is done.
+-- An attack-move engages what it passes (as in Landing Party). The engine's distraction while walking only reaches a
+-- unit's vision, which is cut to its range and a tile (prototypes/units.lua, so that holding units never lunge): three
+-- enemies holding 20 tiles off a squad's line were walked past, scenario engage side=20. Every EVERY ticks, a unit on
+-- an attack-move with no fight in hand takes on the nearest enemy within its range and REACH, never past its own sight
+-- (the AI's units too: it sees what it engages), as a distraction, so its attack-move goes on once the fight is done.
 local shared = require("shared")
 local registry = require("scripts.registry")
 
@@ -36,7 +35,6 @@ local function share(by, e)
 end
 local function enemies_of(force)
   local out = {}
-  -- (Never the neutral force: its derricks and sites read as enemies and were shot down, 2026-11-30.)
   for _, f in pairs(game.forces) do if f ~= force and f.name ~= "neutral" and force.is_enemy(f) then out[#out + 1] = f end end
   return out
 end
@@ -126,8 +124,7 @@ function engage.tick(tick, recs)
     -- to fire at the tank and was run down, scenario scatter.)
     elseif rec.kind == "unit" and rec.mover ~= "car" and rec.e.valid and not shared.UNARMED[rec.base] and rec.stance ~= "hold_fire"
         and not rec.scatter and standing(rec) then
-      -- (Standing: the engine takes its first enemy in range and none after; a trooper holding before twelve shotgun
-      -- hands in its range killed one and stood, scenario dps, 2026-11-29. The nearest in its own range, no further.)
+      -- (The nearest in its own range, no further.)
       local c = rec.e.commandable
       if c and not c.distraction_command then
         local r = math.min(range(rec.e.name), rec.sight or math.huge)

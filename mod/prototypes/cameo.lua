@@ -6,8 +6,7 @@ local C = shared.CAMEO
 local ok, LIST = pcall(require, "graphics.cameo.own")
 if not ok or type(LIST) ~= "table" then LIST = {} end
 local OWN = {}
--- (Each one a team colour too, ert-cameo-<name>-<colour>: the sidebar and the cards take their side's, shared.cameo;
--- the author, 2026-12-04.)
+-- (Each one a team colour too, ert-cameo-<name>-<colour>: the sidebar and the cards take their side's, shared.cameo.)
 local function own(name, cols)
   OWN[name] = true
   data:extend({{type = "sprite", name = "ert-cameo-" .. name, filename = "__nauvis-command__/graphics/cameo/own/" .. name .. ".png",

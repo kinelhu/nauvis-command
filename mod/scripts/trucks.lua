@@ -1,9 +1,9 @@
 -- The harvester's round, C&C's (both sides': Grubstake's ore truck, the Engineer's harvester; DESIGN.md, "Harvesting as
--- C&C's", 2026-12-05): to ore, where its load grows while it stands on ore tiles (shared.HARVEST.fill seconds for a full
--- load, the field losing shared.HARVEST.load for it), to its refinery's dock, a fixed spot beside the refinery, where it
--- unloads shared.HARVEST.unload seconds and its load is paid into the ledger (shared.TRUCK.pays for a full load of ore),
--- and back to the field it last filled at. One harvester docks at a refinery at a time; the others wait at a queue spot
--- off the dock's lane or go to a free refinery. No ore on a dock (within shared.HARVEST.clear) or its approach lane is
+-- C&C's"): to ore, where its load grows while it stands on ore tiles (shared.HARVEST.fill seconds for a full load, the
+-- field losing shared.HARVEST.load for it), to its refinery's dock, a fixed spot beside the refinery, where it unloads
+-- shared.HARVEST.unload seconds and its load is paid into the ledger (shared.TRUCK.pays for a full load of ore), and
+-- back to the field it last filled at. One harvester docks at a refinery at a time; the others wait at a queue spot off
+-- the dock's lane or go to a free refinery. No ore on a dock (within shared.HARVEST.clear) or its approach lane is
 -- harvested, so no harvester fills and unloads where it stands.
 -- Its spec stays "harvest" (spec.at: a field the player sent it to; spec.dock: a refinery's id it was sent to unload at);
 -- each leg is an order to a point (rec.spec.pos), which a swap gives again. Taken off its round (a move, a stop), it
@@ -41,10 +41,8 @@ local function clear_at(s, q)
 end
 
 -- A refinery's dock, fixed at its first use: 3 tiles out from the middle of one of its four sides (a hull's half and a
--- tile: at 2 the driver's goal was moved off it, the hull not fitting there). The side toward its
--- nearest ore, unless ore lies within shared.HARVEST.clear of that spot or the spot is blocked; then the next side by
--- the same measure. (Before 2026-12-05 the dock was the side toward wherever the harvester came from, and a refinery by
--- its field had its dock within reach of ore: a harvester filled and unloaded there without moving, the play test.)
+-- tile: at 2 the driver's goal was moved off it, the hull not fitting there). The side toward its nearest ore, unless
+-- ore lies within shared.HARVEST.clear of that spot or the spot is blocked; then the next side by the same measure.
 local function dock_of(id, ref)
   local D = docks()
   local d = D[id]
@@ -152,8 +150,7 @@ local function taken(recs, me, force)
 end
 
 -- The ore to go to. With a field to work (h.at), the tile nearest it within shared.HARVEST.field; else the round's
--- shortest: the drive to it and from it to the nearest dock. (By the drive to it alone, a harvester whose home field ran
--- out took the enemy's home field when it was nearer than its own far one: the ore fields, 2026-11-30.)
+-- shortest: the drive to it and from it to the nearest dock.
 local function pick(e, h, refs, others)
   local s, from = e.surface, e.position
   local function penalty(p)
@@ -290,7 +287,6 @@ function trucks.tick(tick, recs)
       local e, force = rec.e, rec.e.force.name
       local h = rec.harvest
       if not h then h = {state = "to_ore", load = 0, worth = 0}; rec.harvest = h end
-      -- (A save from before 2026-12-05: a harvester bound for its refinery carried a full load, its worth h.value.)
       if h.load == nil then
         h.load = (h.state == "to_refinery" or h.state == "unloading") and 1 or 0
         h.worth, h.value = h.load * (h.value or 1), nil

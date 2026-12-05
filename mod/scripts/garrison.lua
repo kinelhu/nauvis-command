@@ -1,11 +1,11 @@
--- Garrisons (Red Alert 2's and Generals'; the author, 2026-11-29): a town's building of shared.GARRISON.seats takes
--- infantry of one side. A right-click on it with infantry selected sends them ("garrison"); within reach they go in
--- (their records kept, their entities gone) and the building is their side's. Each man inside fires his own weapon from
--- it, his range plus shared.GARRISON.bonus, on his own cooldown. The building takes the hits: when it falls they come
--- out at shared.GARRISON.survive of their health. A clearer's hit on it (a flame trooper's, a sapper's:
--- shared.GARRISON.clear) kills everyone inside, and it is neutral again. ALT + D with the cursor on one's own garrison,
--- or with it selected, sets them down round it; its card lets them out one by one or all (cards.lua). They count
--- against the cap (production.headcount).
+-- Garrisons (Red Alert 2's and Generals'): a town's building of shared.GARRISON.seats takes infantry of one side. A
+-- right-click on it with infantry selected sends them ("garrison"); within reach they go in (their records kept, their
+-- entities gone) and the building is their side's. Each man inside fires his own weapon from it, his range plus
+-- shared.GARRISON.bonus, on his own cooldown. The building takes the hits: when it falls they come out at
+-- shared.GARRISON.survive of their health. A clearer's hit on it (a flame trooper's, a sapper's: shared.GARRISON.clear)
+-- kills everyone inside, and it is neutral again. ALT + D with the cursor on one's own garrison, or with it selected,
+-- sets them down round it; its card lets them out one by one or all (cards.lua). They count against the cap
+-- (production.headcount).
 --   storage.garrisons[unit_number] = {e, force, men = {{base, health (a share), rank, next}}}
 local shared = require("shared")
 local registry = require("scripts.registry")
@@ -44,10 +44,10 @@ end
 -- The men set down round it, holding; at `share` of their health (a fall) or whole.
 -- Its count on its front, "3/6", for its own side alone (enemies see a held building, not how many hold it). (Over its
 -- north edge it stood 3 tiles above the building's foot, off the screen where the player looked.) Occupied, shown more
--- plainly (the author, 2026-12-01; Red Alert 2 drew a pip a man over a held building): its own side a row of pips under
--- the count, a seat each, green for each man in it; its enemies, while it stands in their sight, its footprint outlined
--- in red and "Garrisoned" under it (still not how many). g.marks: the drawings; g.seen: the enemy forces it is drawn
--- for (garrison.refresh, each second).
+-- plainly (Red Alert 2 drew a pip a man over a held building): its own side a row of pips under the count, a seat each,
+-- green for each man in it; its enemies, while it stands in their sight, its footprint outlined in red and "Garrisoned"
+-- under it (still not how many). g.marks: the drawings; g.seen: the enemy forces it is drawn for (garrison.refresh,
+-- each second).
 local PIP, PIP_GAP = 0.42, 0.14
 local function clear_marks(g)
   if g.mark and g.mark.valid then g.mark.destroy() end
@@ -148,8 +148,8 @@ function garrison.unload(e)
   return n
 end
 
--- One man of a kind set down (the building's card, his icon clicked: the author's play test, 2026-12-05); the last out
--- leaves it empty and neutral. How many came out (0 or 1).
+-- One man of a kind set down (the building's card, his icon clicked); the last out leaves it empty and neutral. How
+-- many came out (0 or 1).
 function garrison.let_out(e, base)
   local g = garrison.of(e)
   if not g then return 0 end
@@ -187,8 +187,7 @@ function garrison.on_damaged(ev)
   local cid = c and c.valid and registry.id(c)
   local crec = cid and registry.rec(cid)
   -- A clearer's hit reaches every man inside, its damage against infantry each (the flame through the windows, the
-  -- charge through the walls); the dead are taken off, the rest fight on. (It killed them all at once until 2026-11-30,
-  -- the author)
+  -- charge through the walls); the dead are taken off, the rest fight on.
   if crec and G.clear[crec.base] and c.force ~= e.force then
     local st = shared.STATS[crec.base]
     local wh = st and st.warhead and shared.WARHEAD[st.warhead]
@@ -221,7 +220,7 @@ local function target_for(g, st)
       local trec = registry.rec(registry.id(t) or -1)
       local air = trec and shared.AIR[trec.base]
       -- (A town building an enemy's men hold is a target too, as a building: it has no record, and two garrisons sat
-      -- side by side without a shot, the author's play test, 2026-12-05)
+      -- side by side without a shot)
       local held = not trec and t.unit_number and storage.garrisons and storage.garrisons[t.unit_number] ~= nil
       if (trec and not (air and shared.GROUND_ONLY[st.base])) or held then
         local d = (t.position.x - e.position.x) ^ 2 + (t.position.y - e.position.y) ^ 2 + ((trec and trec.kind == "unit") and 0 or 400)

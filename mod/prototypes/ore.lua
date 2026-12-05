@@ -1,8 +1,8 @@
--- The ore (the author, 2026-12-02): Red Alert's way, gold ore and gems. Our own resources on vanilla iron ore's
--- pictures (light, so a tint reads true), tinted: ert-ore gold; ert-gem-ruby, -sapphire and -emerald, a rich field's,
--- mixed tile by tile (shared.ORE_VALUE: a gem's load pays double). No autoplace (the maps lay them: ore.lua). Their
--- pictures' stage thresholds a quarter of vanilla's (our fields hold about 1,000 to 4,000 a tile; vanilla's dense
--- stages want several thousand to fifteen thousand).
+-- The ore: Red Alert's way, gold ore and gems. Our own resources on vanilla iron ore's pictures (light, so a tint reads
+-- true), tinted: ert-ore gold; ert-gem-ruby, -sapphire and -emerald, a rich field's, mixed tile by tile
+-- (shared.ORE_VALUE: a gem's load pays double). No autoplace (the maps lay them: ore.lua). Their pictures' stage
+-- thresholds a quarter of vanilla's (our fields hold about 1,000 to 4,000 a tile; vanilla's dense stages want several
+-- thousand to fifteen thousand).
 local shared = require("shared")
 local base = data.raw.resource["iron-ore"]
 local function tinted(t, tint)

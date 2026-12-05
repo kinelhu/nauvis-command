@@ -1,7 +1,7 @@
 -- The derrick: a neutral structure on the map that an engineer captures (scripts/derricks.lua). The pumpjack's base on
 -- a simple entity whose force the script sets; its horsehead an animation the script draws over it, still while
--- neutral, pumping once held (the author, 2026-11-27). (The pumpjack's graphics_set.animation is its horsehead; its
--- base is a working visualisation, north_animation.)
+-- neutral, pumping once held. (The pumpjack's graphics_set.animation is its horsehead; its base is a working
+-- visualisation, north_animation.)
 local function frame0(a, out)
   if type(a) ~= "table" then return out end
   if a.layers then for _, l in ipairs(a.layers) do frame0(l, out) end return out end
@@ -29,7 +29,7 @@ data:extend({{
   picture = {layers = layers},
   map_color = {r = 0.9, g = 0.8, b = 0.3},
   -- (Not a military target: a simple entity with a force is one by default, and units on their way past took a derrick
-  -- for a priority target, the author saw, 2026-11-27. It is shot when ordered: a right-click.)
+  -- for a priority target. It is shot when ordered: a right-click.)
   is_military_target = false,
 }})
 

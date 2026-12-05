@@ -1,12 +1,12 @@
 -- The slice's mission (DESIGN.md, Milestone 1): mission 2, "Trucks", without its story. A map of 450 tiles a side laid
 -- by script on Nauvis (a first version, for the editor to refine): water splits the middle into two lanes, each with a
--- choke; five derricks (one safe by each base, one in each lane, one on the north-west nearer the player); one ore patch
--- in the south lane, so Grubstake's trucks work in the open. The player starts west with a command post, a generator,
--- three troopers, an engineer and 4,000 credits; Grubstake east with a working base on its template (its shacks,
--- refinery, motor pool and bunkhouse), two trucks, a guard and 3,000. Win: the claim office destroyed. Lose: the command
--- post. (Set by Claude, 2026-11-27.)
+-- choke; five derricks (one safe by each base, one in each lane, one on the north-west nearer the player); one ore
+-- patch in the south lane, so Grubstake's trucks work in the open. The player starts west with a command post, a
+-- generator, three troopers, an engineer and 4,000 credits; Grubstake east with a working base on its template (its
+-- shacks, refinery, motor pool and bunkhouse), two trucks, a guard and 3,000. Win: the claim office destroyed. Lose:
+-- the command post.
 --
--- The skirmish's start (the menu's interface, agreed with the menu pass, 2026-12-04):
+-- The skirmish's start (the menu's interface, agreed with the menu pass):
 --   slice.start(seed, difficulty, {skirmish = true, generate = true, kind = <mapgen kind>,
 --     factions = {player = "engineer" | "grubstake", foe = ...},   (default the Engineer against Grubstake)
 --     plan = <the foe AI's opening, a key of shared.AI_PLANS[foe]>, (nil: drawn from the seed)
@@ -133,14 +133,12 @@ local function lay_engineer(P, h, sg, men)
   local s = game.surfaces.nauvis
   -- (Mirrored east to west, not turned: north stays north on both sides, so each roof, rising north, clears the
   -- building behind it; spaced by base.roof_clear's rule: the generator 11 south (at 8 its roof stood on the command
-  -- post's ground), the vehicle bay 17 north (at 14 under the command post's roof). The author's play test,
-  -- 2026-12-05.)
+  -- post's ground), the vehicle bay 17 north (at 14 under the command post's roof)..)
   local function at(dx, dy) return {x = h.x + sg * dx, y = h.y + dy} end
   local function fits(name, q) return base.can_place(P, name, q) and base.roof_clear(P, name, q) end
   base.place(P, "ert-command-post", h)
   base.place(P, "ert-generator", at(0, 11))
-  -- (Two: its barracks, vehicle bay and smelter draw 16 against one generator's 10, and it began every game in low
-  -- power, its radar off; found by uitest, 2026-11-30. Grubstake begins at 12 against 11.)
+  -- (Grubstake begins at 12 against 11.)
   for _, o in ipairs({{-7, 11}, {7, 11}, {-7, 18}}) do
     local q = at(o[1], o[2])
     if fits("ert-generator", q) then base.place(P, "ert-generator", q); break end
@@ -151,16 +149,13 @@ local function lay_engineer(P, h, sg, men)
   -- (And its vehicle bay, as Grubstake starts with its motor pool: without it the Engineer had nothing fast for its first
   -- minutes, and Grubstake's buggies ran down its engineers at 2:28 and 2:45, valley 99 watched with both on Boom.)
   if fits("ert-vehicle-bay", at(0, -17)) then base.place(P, "ert-vehicle-bay", at(0, -17)) end
-  -- (And its ore smelter with its harvester, the balance night, 2026-11-30: Grubstake starts with its refinery and two
-  -- trucks; the Engineer paid 1,500 for its smelter first, and its first load came at minute 3.)
-  -- (By its home field since the fields, 2026-11-30: the nearest field's side toward its command post.)
   local fields = ore.unserved(P, h, {}, 0)
   local sm = fields[1] and ore.spot_by(fields[1], "ert-ore-smelter", h, function(q) return fits("ert-ore-smelter", q) end)
     or at(-12, 2)
   base.place(P, "ert-ore-smelter", sm)
   -- (Two harvesters, as Grubstake has two trucks.)
   for _ = 1, 2 do production.with_harvester(P, "ert-ore-smelter", sm) end
-  -- (A gun turret before its command post toward the enemy, as Grubstake starts with its scrap cannon: the author)
+  -- (A gun turret before its command post toward the enemy, as Grubstake starts with its scrap cannon)
   for _, off in ipairs({{17, -3}, {17, 4}, {15, 0}}) do
     local q = at(off[1], off[2])
     if fits("ert-gun-turret", q) then base.place(P, "ert-gun-turret", q); break end
@@ -190,10 +185,9 @@ local function grubstake_units(G, men)
   if men then for _ = 1, 4 do production.spawn_now(G, "infantry", "ert-shotgun-hand") end end
 end
 
--- A skirmish's start (the author, 2026-12-05): its headquarters vehicle at its start point, undeployed, facing the
--- enemy (shared.HQ_VEHICLE; it deploys into its headquarters, deploy.into), and its starting force
--- (shared.START_FORCE's first n) in two files before it, clear of the headquarters' footprint so the vehicle deploys
--- where it stands, each holding.
+-- A skirmish's start: its headquarters vehicle at its start point, undeployed, facing the enemy (shared.HQ_VEHICLE; it
+-- deploys into its headquarters, deploy.into), and its starting force (shared.START_FORCE's first n) in two files
+-- before it, clear of the headquarters' footprint so the vehicle deploys where it stands, each holding.
 local function lay_mcv(F, faction, h, sg)
   local s = game.surfaces.nauvis
   local name = shared.HQ_VEHICLE[faction]
@@ -233,10 +227,6 @@ function slice.start(seed, difficulty, opts)
   end
   for _, p in ipairs(L.derricks) do derricks.add({x = p[1], y = p[2]}) end
   for _, p in ipairs(L.sites) do derricks.add({x = p[1], y = p[2]}, p[3]) end
-  -- (Grubstake's ore, and the Engineer's at its point mirror, as far from the player's home: harvesters for both, the
-  -- roster consult; until the balance night, 2026-11-30, the maps laid the AI's alone, 260 tiles from the Engineer's
-  -- smelter, and its harvester earned nothing in any match.)
-  -- (Its fields, 2026-11-30: a home field by each base, the far pair, the rich pair; ore.lua.)
   ore.lay(s, ore.symmetric(L.ores))
   local short = 0
   for _, f in ipairs(ore.fields()) do if f.placed < f.size * f.size then short = short + 1 end end
@@ -373,8 +363,8 @@ function slice.towns()
 end
 
 -- (The sites are spots the dressing keeps clear, as derricks are; roads go to the derricks alone.) A generated map's
--- roads on the road kit's grid, mirrored through its middle, by its towns (the author, 2026-12-02: the new look on the
--- generated maps); Trucks's own layout keeps its tracks.
+-- roads on the road kit's grid, mirrored through its middle, by its towns (the new look on the generated maps);
+-- Trucks's own layout keeps its tracks.
 slice.ROAD_STYLE = "gravel"
 -- (Its roads stop short of each base, fading out onto its ground: drawn through it, they ran under its buildings, the
 -- first generated map's shot. A base grows about 26 tiles round its start.)
@@ -429,10 +419,9 @@ function slice.result()
   local m = storage.mission
   -- (Its own mission only: under Claim it saw no claim office and called Claim won at once.)
   if not m or m.name ~= "slice" then return nil end
-  -- C&C's rule (the author, 2026-11-30): a side is out when its buildings are gone, its defences and walls apart. Its
-  -- headquarters lost, its structures tab is closed (production.open: it opens it), as a lost construction yard.
-  -- (Losing the headquarters alone lost the game: a side with a third of the army won by one carpet bombing and a
-  -- strike at it, valley 8080.)
+  -- C&C's rule: a side is out when its buildings are gone, its defences and walls apart. Its headquarters lost, its
+  -- structures tab is closed (production.open: it opens it), as a lost construction yard. (Losing the headquarters
+  -- alone lost the game: a side with a third of the army won by one carpet bombing and a strike at it, valley 8080.)
   -- (Its headquarters vehicle undeployed counts as a building, RA2's MCV: a skirmish starts with nothing else.)
   local function standing(force)
     for _, b in ipairs(base.list(force)) do

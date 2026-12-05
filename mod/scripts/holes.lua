@@ -34,9 +34,9 @@ function holes.on_died(ev)
 end
 holes.on_hole = nil
 
--- Its countdown, seen by every side (Generals' holes show theirs: the author read one as a building that spawned a
--- second when it died, 2026-12-01): a bar across its foot filling in Grubstake's ochre as the rebuild comes, and the
--- seconds left under it, each second (holes.tick).
+-- Its countdown, seen by every side (Generals' holes show theirs: without it, one read as a building that spawned a
+-- second when it died): a bar across its foot filling in Grubstake's ochre as the rebuild comes, and the seconds left
+-- under it, each second (holes.tick).
 local BAR_H = 0.22
 function holes.draw(k)
   local h = k.e

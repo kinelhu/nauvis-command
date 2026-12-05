@@ -1,10 +1,10 @@
--- Trees set alight (shared.TREEFIRE; the author, 2026-12-04, of the trailer's napalm shot). A napalm drum's burst
--- lights every tree within the napalm's `reach` of it, each after a seeded `delay` (the stream "treefire"), so the wood
--- catches over a few seconds; a burning man (deaths.lua) lights the trees within `touch` of him. A tree alight carries
--- an ert-tree-fire (prototypes/favours.lua: vanilla's fire on a tree, no spread) and takes `dps` of the napalm's damage
--- till it falls (the engine's fire on a tree hurt it not at all: scenario treefire, 12 trees standing under their fires
--- after 15 s), its fire put out with it or after `last` seconds. Nothing spreads of itself: the fire stays where it was
--- set, never a forest fire.
+-- Trees set alight (shared.TREEFIRE, of the trailer's napalm shot). A napalm drum's burst lights every tree within the
+-- napalm's `reach` of it, each after a seeded `delay` (the stream "treefire"), so the wood catches over a few seconds;
+-- a burning man (deaths.lua) lights the trees within `touch` of him. A tree alight carries an ert-tree-fire
+-- (prototypes/favours.lua: vanilla's fire on a tree, no spread) and takes `dps` of the napalm's damage till it falls
+-- (the engine's fire on a tree hurt it not at all: scenario treefire, 12 trees standing under their fires after 15 s),
+-- its fire put out with it or after `last` seconds. Nothing spreads of itself: the fire stays where it was set, never a
+-- forest fire.
 --   storage.treefire = {due = {{tree, at}}, burning = {{tree, fire, ends}}, lit = {[x .. "," .. y] = tick its fire is
 --   out}, n}
 local shared = require("shared")

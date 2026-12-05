@@ -1,7 +1,6 @@
--- Upgrades shown (the author, 2026-11-28): over each unit's lower left, in alt mode as Landing Party's round mark is, a
--- small icon for each upgrade of its side that changes it, a line's with its level. Drawn for every side (scouting an
--- enemy's upgrades is the point), never on a hidden twin (a swap destroys the mark with the entity; the unit seen again
--- draws it anew).
+-- Upgrades shown: over each unit's lower left, in alt mode as Landing Party's round mark is, a small icon for each
+-- upgrade of its side that changes it, a line's with its level. Drawn for every side (scouting an enemy's upgrades is
+-- the point), never on a hidden twin (a swap destroys the mark with the entity; the unit seen again draws it anew).
 --   rec.ins = {sig = string, objs = {render objects}}
 local shared = require("shared")
 local upgrades = require("scripts.upgrades")

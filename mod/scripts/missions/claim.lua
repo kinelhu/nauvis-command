@@ -1,7 +1,7 @@
--- Mission 1, "Claim" (docs/reviews/2026-11-28-prototype-consult.md, section 4): capture, the derrick's trickle, the
--- infantry tab. A valley west to east, a river with two fords, a pond before Grubstake's survey camp. Capture the
--- three derricks; then the survey mast shows, and its fall wins. The camp's AI guards, and its two buggies hunt the
--- first derrick taken; each capture sets the camp on, as the consult's events have it.
+-- Mission 1, "Claim" (docs/reviews/-prototype-consult.md, section 4): capture, the derrick's trickle, the infantry tab.
+-- A valley west to east, a river with two fords, a pond before Grubstake's survey camp. Capture the three derricks;
+-- then the survey mast shows, and its fall wins. The camp's AI guards, and its two buggies hunt the first derrick
+-- taken; each capture sets the camp on, as the consult's events have it.
 local registry = require("scripts.registry")
 local base = require("scripts.base")
 local ledger = require("scripts.ledger")
@@ -14,7 +14,7 @@ local common = require("scripts.missions.common")
 
 local claim = {}
 
-claim.title = "Prototype: Claim"   -- (the slice's first mission, kept: no longer act one's numbering, 2026-12-04)
+claim.title = "Prototype: Claim"   -- (the slice's first mission, kept outside act one's numbering)
 claim.next = "trucks"
 claim.par = 12
 claim.briefing = {

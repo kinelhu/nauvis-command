@@ -32,16 +32,15 @@ local function stats(force)
   return c.stats[force]
 end
 
--- The missions in the screen's order; a row the build has not got shows as such. (Claim, Trucks and Pact, the
--- prototypes, off the list since 2026-12-04, the author's decision: superseded by act one's redesign. They stay
--- missions, for the tests and match.sh. The skirmish has its own screen, scripts/setup.lua.)
+-- The missions in the screen's order; a row the build has not got shows as such. (They stay missions, for the tests and
+-- match.sh. The skirmish has its own screen, scripts/setup.lua.)
 campaign.ORDER = {{name = "squatters"}, {name = "paydirt"}}
 campaign.setup = nil    -- set by control.lua: scripts/setup.lua
 campaign.ending = nil   -- set by control.lua: scripts/ending.lua
 
--- Whether the campaign is shown (shared.RELEASE.campaign: the first release ships the skirmish alone, the author,
--- 2026-12-05). Hidden, the mission screen is the skirmish's setup screen, and no screen offers the missions; they stay
--- missions for the tests and match.sh. A test's remote show_campaign shows it (storage.show_campaign).
+-- Whether the campaign is shown (shared.RELEASE.campaign: the first release ships the skirmish alone). Hidden, the
+-- mission screen is the skirmish's setup screen, and no screen offers the missions; they stay missions for the tests
+-- and match.sh. A test's remote show_campaign shows it (storage.show_campaign).
 function campaign.shown()
   if storage.show_campaign ~= nil then return storage.show_campaign end
   return shared.RELEASE.campaign
@@ -96,7 +95,7 @@ function campaign.begin(name, seed, difficulty, opts)
   end
   drive.prepare(game.surfaces.nauvis)
   -- The camera on the player's base: it stayed at the map's middle, and Pact's base is in a corner, so the player saw
-  -- nothing but fog (the author, 2026-11-28).
+  -- nothing but fog.
   local home = m.spots and m.spots().player
   for _, p in pairs(game.connected_players) do
     if home then view.look(p, home) end

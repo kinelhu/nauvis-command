@@ -78,10 +78,9 @@ progress = function(d, share, by)
     time_to_live = 20}
 end
 
--- (A derrick's pump, 600 for 10 a second, went 2026-12-05: the author.)
 
--- Its pay over the last PAY_TEXT.every seconds, "+N" in gold over it, for its holder's side alone (the author,
--- 2026-12-04). It rises and fades (derricks.pay_tick).
+-- Its pay over the last PAY_TEXT.every seconds, "+N" in gold over it, for its holder's side alone. It rises and fades
+-- (derricks.pay_tick).
 local PT = shared.PAY_TEXT
 local function show_pay(d, amount)
   if storage.off and storage.off.paytext then return end
@@ -122,9 +121,8 @@ function derricks.pay_tick(tick)
 end
 
 -- Who holds it is the script's alone: the entity stays on the neutral force, so no unit of any side takes it for an
--- enemy. (Held, it was on its holder's force, and units with nothing left to fight turned on it: the author,
--- 2026-11-27, twice.) It is shot only when ordered (command.lua: a right-click on an enemy's derrick with no engineer
--- selected).
+-- enemy. (Held, it was on its holder's force, and units with nothing left to fight turned on it, twice.) It is shot
+-- only when ordered (command.lua: a right-click on an enemy's derrick with no engineer selected).
 local function set_owner(d, force)
   local e = registry.get(d.id)
   if not e then return end
@@ -182,8 +180,7 @@ function derricks.tick(tick, recs)
               set_owner(d, name)
               rec.capture = nil
               progress(d, nil)
-              -- (Used up, C&C's rule: the author, 2026-11-30. A capture is a unit spent; one walked the map taking
-              -- every derrick.)
+              -- (Used up, C&C's rule. A capture is a unit spent; one walked the map taking every derrick.)
               if shared.CAPTURE.consumed then
                 local e = rec.e
                 registry.forget_id(rec.id)

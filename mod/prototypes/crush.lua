@@ -17,8 +17,7 @@ burst.name = "ert-crush-blood"
 burst.created_effect.action_delivery.target_effects = {
   -- (A spray that arcs out 2 to 3 tiles and lands, over a tight cloud at the body: at 0.09 out and 0.02 up it stayed
   -- one red ball under the tank's nose, the screenshots showed.)
-  -- (Low and along the ground, a splash under a track: thrown up at 0.07 it read as an explosion, the author saw on
-  -- film.)
+  -- (Low and along the ground, a splash under a track: thrown up at 0.07 it read as an explosion.)
   {type = "create-particle", repeat_count = 70, particle_name = "ert-blood-particle", initial_height = 0.15,
     speed_from_center = 0.12, speed_from_center_deviation = 0.07, initial_vertical_speed = 0.015,
     initial_vertical_speed_deviation = 0.01, offset_deviation = {{-0.4, -0.4}, {0.4, 0.4}}},

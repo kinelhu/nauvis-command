@@ -1,10 +1,10 @@
--- Death effects (the author, 2026-11-30): each infantry unit's double, <name>-burning, which scripts/deaths.lua sets
--- down where the man died, neutral, out of every fight, to stagger burning or stand shocked and then fall (its own
--- corpse and dying explosion). A fire sticker of its own for the flames, doing no damage and spreading none.
+-- Death effects: each infantry unit's double, <name>-burning, which scripts/deaths.lua sets down where the man died,
+-- neutral, out of every fight, to stagger burning or stand shocked and then fall (its own corpse and dying explosion).
+-- A fire sticker of its own for the flames, doing no damage and spreading none.
 local shared = require("shared")
 
--- A body burnt or electrocuted (the author, 2026-12-04): the unit's own corpse copied, every picture layer but its
--- shadow tinted CHAR; the doubles leave it.
+-- A body burnt or electrocuted: the unit's own corpse copied, every picture layer but its shadow tinted CHAR; the
+-- doubles leave it.
 local CHAR = {0.3, 0.27, 0.25}
 local function char(t)
   if type(t) ~= "table" then return end
@@ -80,7 +80,7 @@ data:extend({fx})
 do
   local g = table.deepcopy(data.raw.explosion["blood-explosion-big"])
   g.name = "ert-gib"
-  -- (Its debris red, deeper than the crush's: the author. A small explosion under it threw grey bits; gone.)
+  -- (Its debris red, deeper than the crush's. A small explosion under it threw grey bits; gone.)
   local RED = {r = 1, g = 0.12, b = 0.08, a = 1}
   g.created_effect.action_delivery.target_effects = {
     {type = "create-particle", repeat_count = 160, particle_name = "ert-blood-particle", initial_height = 0.4, tint = RED,
@@ -98,9 +98,9 @@ do
   data:extend({g})
 end
 
--- Kills that are not infantry (the author, 2026-12-01; scripts/deaths.lua): a wreck burning (a fire of its own: no
--- damage, no spread), a turret thrown off and spinning (the tank's turret sheet's first row, eight facings in turn,
--- flown as a stream's one particle), a drone falling in smoke to a crash.
+-- Kills that are not infantry (scripts/deaths.lua): a wreck burning (a fire of its own: no damage, no spread), a turret
+-- thrown off and spinning (the tank's turret sheet's first row, eight facings in turn, flown as a stream's one
+-- particle), a drone falling in smoke to a crash.
 do
   local f = table.deepcopy(data.raw.fire["fire-flame"])
   f.name = "ert-wreck-fire"
@@ -138,9 +138,9 @@ do
     starting_frame_deviation = 5}}
   flyer("ert-turret-toss", {filename = "__base__/graphics/entity/tank/tank-turret.png", width = 179, height = 132,
     frame_count = 8, line_length = 8, scale = 0.45, animation_speed = 0.5, priority = "low"}, smoke, land)
-  -- (Slower and lower than the turret's, on a longer way, a medium explosion where it lands: the author)
-  -- (Its arc nearly flat: a stream bulges up, and from the drone's height a bulge read as climbing away, the film showed;
-  -- flat, from its height to the ground, a dive. Its wreck laid where it lands.)
+  -- (Slower and lower than the turret's, on a longer way, a medium explosion where it lands) (Its arc nearly flat: a
+  -- stream bulges up, and from the drone's height a bulge read as climbing away, the film showed; flat, from its height
+  -- to the ground, a dive. Its wreck laid where it lands.)
   local crash = {type = "direct", action_delivery = {type = "instant", target_effects = {
     {type = "create-entity", entity_name = "medium-explosion"},
     {type = "create-entity", entity_name = "small-scorchmark-tintable", check_buildability = true},

@@ -1,6 +1,6 @@
--- The menus' pictures, type and styles (the menu pass, 2026-12-04; scripts/setup.lua, scripts/ending.lua,
--- scripts/screens.lua). The pictures are tools/menu_art.py's (the plate, the swatch, the banners) and the map stills cut
--- from the map tour (tools/menu_art.py --stills).
+-- The menus' pictures, type and styles (the menu pass; scripts/setup.lua, scripts/ending.lua, scripts/screens.lua). The
+-- pictures are tools/menu_art.py's (the plate, the swatch, the banners) and the map stills cut from the map tour
+-- (tools/menu_art.py --stills).
 local shared = require("shared")
 local G = "__nauvis-command__/graphics/menu/"
 local styles = data.raw["gui-style"].default
