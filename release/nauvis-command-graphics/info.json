@@ -4,6 +4,8 @@
   "title": "Nauvis Command: Graphics",
   "author": "kinelhu",
   "factorio_version": "2.1",
-  "description": "The art of Nauvis Command (its renders, roads, icons and effects), kept apart so the mod's updates stay small. Installed with Nauvis Command; nothing on its own.",
-  "dependencies": ["base >= 2.1"]
+  "description": "The art of Nauvis Command (its buildings, roads, icons and effects), kept apart so the mod's updates stay small. Installed with Nauvis Command; nothing on its own.",
+  "dependencies": [
+    "base >= 2.1"
+  ]
 }

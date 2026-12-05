@@ -1,0 +1,11 @@
+{
+  "name": "nauvis-command-graphics-infantry",
+  "version": "0.1.0",
+  "title": "Nauvis Command: Graphics (infantry)",
+  "author": "kinelhu",
+  "factorio_version": "2.1",
+  "description": "The art of Nauvis Command, its infantry's figures, kept apart so the mod's updates stay small and each upload fits the portal. Installed with Nauvis Command; nothing on its own.",
+  "dependencies": [
+    "base >= 2.1"
+  ]
+}

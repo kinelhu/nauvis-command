@@ -12,7 +12,8 @@ The first release is skirmish only, on generated maps, against an AI that sees o
 what it earns. Each side starts with its headquarters vehicle and a few men.
 
 On the mod portal: <https://mods.factorio.com/mod/nauvis-command>. It needs Landing Party: Graphics and Communal
-Comforts, which the game installs with it, and the art comes in a separate mod, `nauvis-command-graphics`.
+Comforts, which the game installs with it, and the art comes in three separate mods, `nauvis-command-graphics`,
+`nauvis-command-graphics-infantry` and `nauvis-command-graphics-vehicles`.
 
 ## Use of AI
 
@@ -24,8 +25,8 @@ games before each release.
 
 ## Layout
 
-- `mod/`: the mod, its pictures included. For the portal it is split into two mods: `nauvis-command` (code, sounds,
-  locale) and `nauvis-command-graphics` (the pictures; its `info.json` in `release/nauvis-command-graphics/`).
+- `mod/`: the mod, its pictures included. For the portal it is split into four mods: `nauvis-command` (code, sounds,
+  locale) and three for the pictures (each mod's `info.json` in `release/`), each under the portal's upload limit.
 
 ## License
 
