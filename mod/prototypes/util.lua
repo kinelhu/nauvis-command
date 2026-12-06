@@ -213,7 +213,7 @@ function util_.building(name, t)
     corpse = t.corpse or (t.selection and util_.rubble(t.selection[2][1] - t.selection[1][1], t.selection[2][2] - t.selection[1][2]) or "big-remnants"), dying_explosion = t.explosion or "big-explosion",
     damaged_trigger_effect = table.deepcopy(data.raw.car.car.damaged_trigger_effect),
     render_layer = "object", alert_when_damaged = false,
-    animations = t.animations, picture = t.picture, map_color = t.map_color or {r = 0.3, g = 0.8, b = 0.35}}
+    animations = t.animations, picture = t.picture, map_color = t.map_color or shared.MAP_COLOUR.engineer}
   data:extend({e, {type = "item", name = name, icon = t.icon, hidden = true, stack_size = 1, place_result = name,
     flags = {"only-in-cursor"}, subgroup = "other"}})
   return e

@@ -94,6 +94,8 @@ function campaign.begin(name, seed, difficulty, opts)
     decals.lay(game.surfaces.nauvis, (sm and sm.half) or (storage.terrain and storage.terrain.half) or 225)
   end
   drive.prepare(game.surfaces.nauvis)
+  -- Always day: the night hid the battlefield from the player alone, the AI seeing by its sight.
+  game.surfaces.nauvis.always_day = true
   -- The camera on the player's base: it stayed at the map's middle, and Pact's base is in a corner, so the player saw
   -- nothing but fog.
   local home = m.spots and m.spots().player

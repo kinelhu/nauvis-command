@@ -81,6 +81,7 @@ data:extend({
   {type = "custom-input", name = "ert-select-kind", key_sequence = "T", consuming = "game-only"},
   {type = "custom-input", name = "ert-view-home", key_sequence = "H", consuming = "game-only"},
   {type = "custom-input", name = "ert-next-idle", key_sequence = "I", consuming = "game-only"},
+  {type = "custom-input", name = "ert-prev-idle", key_sequence = "SHIFT + I", consuming = "game-only"},
   {type = "custom-input", name = "ert-view-alert", key_sequence = "SPACE", consuming = "game-only"},
   -- The AI's debug panel (scripts/ai/panel.lua).
   {type = "custom-input", name = "ert-debug-panel", key_sequence = "CONTROL + SHIFT + B", consuming = "game-only"},

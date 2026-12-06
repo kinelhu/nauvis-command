@@ -76,6 +76,9 @@ shared.ACKS = {
 }
 shared.ACK_GAP = 0.6
 shared.MINIMAP = {radars = {["ert-radar"] = true, ["ert-radar-mast"] = true}, half = 225}
+-- Each faction's buildings on the map (their prototypes' map_color), and a held capturable site marked on the radar in
+-- its holder's as the player last saw it (sidebar.lua).
+shared.MAP_COLOUR = {engineer = {r = 0.3, g = 0.8, b = 0.35}, grubstake = {r = 0.85, g = 0.55, b = 0.2}}
 -- Its blips (scripts/blips.lua): ticks between refreshes, a man's and a car's dot radius in tiles (at the radar's 0.63
 -- px a tile, 2 reads as the engine's own dot), a building's least half side, how far a unit's colour is lifted toward
 -- white, a remembered building's dimming.
@@ -263,6 +266,9 @@ shared.QUEUE_MAX = 5
 -- A structure stands within this many tiles of one of its force's buildings (not a turret or a wall: C&C's rule, so a
 -- base cannot creep across the map by its defences).
 shared.BUILD_REACH = 6
+-- A defence (a turret, a wall, a gate) stands within this many tiles of an anchor building: further than a structure,
+-- so a base can ring itself, and still no defence by a derrick out in the field.
+shared.DEFENCE_REACH = 10
 shared.NOT_ANCHORS = {["ert-gun-turret"] = true, ["ert-wall"] = true, ["ert-scrap-cannon"] = true}
 -- Turrets that go dark under their side's low power (base.lua).
 shared.POWERED_TURRETS = {["ert-scrap-cannon"] = true}

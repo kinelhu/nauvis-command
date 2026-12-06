@@ -403,11 +403,14 @@ end
 script.on_event(defines.events.on_player_selected_area, function(e) if not wall_laid(e) then command.on_selected_area(e, false) end end)
 script.on_event(defines.events.on_player_alt_selected_area, function(e) if not wall_laid(e) then command.on_selected_area(e, true) end end)
 -- (A right-click while a favour is armed disarms it, no order given.)
-script.on_event("ert-order", function(e)
+local function right_click(e)
   if favours_ui.armed(e.player_index) then favours_ui.cancel(e.player_index); return end
+  -- (A right-click while placing puts the structure back on the sidebar, ready: Factorio keeps Esc for its menu.)
+  if not e.in_gui and sidebar.cancel_placing(e.player_index) then return end
   counted(e.player_index)
   command.on_order(e, false)
-end)
+end
+script.on_event("ert-order", right_click)
 script.on_event("ert-order-attack-move", function(e) counted(e.player_index); command.on_order(e, true) end)
 script.on_event("ert-force-fire", function(e)
   counted(e.player_index)
@@ -443,6 +446,7 @@ script.on_event("ert-retreat", function(e) on_retreat_key(e.player_index) end)
 script.on_event("ert-waypoint", function(e) counted(e.player_index); command.waypoint(e.player_index, e.cursor_position, false) end)
 script.on_event("ert-select-kind", function(e) command.select_kinds(e.player_index) end)
 script.on_event("ert-next-idle", function(e) idle.next(e.player_index, command.set, view.look) end)
+script.on_event("ert-prev-idle", function(e) idle.next(e.player_index, command.set, view.look, true) end)
 script.on_event("ert-view-home", function(e)
   local p = game.get_player(e.player_index)
   for _, b in ipairs(base.list(p.force.name)) do
@@ -953,7 +957,7 @@ remote.add_interface("nauvis-command", {
   log_lines = function(pi) local f = game.get_player(pi).gui.screen.ert_eva_log; return f and #f.children or 0 end,
   order_lines = function(pi) return lines.count(pi) end,
   trucks_idle_said = function() return storage.trucks_idle_said or 0 end,
-  next_idle = function(pi) return idle.next(pi, command.set, view.look) end,
+  next_idle = function(pi, back) return idle.next(pi, command.set, view.look, back) end,
   idle_ids = function(force) return idle.list(force) end,
   clock_lines = function(pi) local f = game.get_player(pi).gui.screen.ert_clocks; local o = {}
     if f then for _, c in ipairs(f.children) do o[#o + 1] = serpent.line(c.caption, {comment = false}) end end; return o end,
@@ -1145,6 +1149,16 @@ remote.add_interface("nauvis-command", {
   end,
   ack_last = function(pi) return storage.cmd.ack_kind and storage.cmd.ack_kind[pi] end,
   mode_of = function(pi) return storage.cmd.mode and storage.cmd.mode[pi] end,
+  right_click = function(pi, pos) right_click({player_index = pi, cursor_position = pos, tick = game.tick}) end,
+  placing_tab = function(pi) return storage.side.placing[pi] end,
+  -- The radar's held marks for the player's side: {[cell] = sprite}, counted by sprite.
+  radar_held = function(pi)
+    local p = game.get_player(pi)
+    local _, half = sidebar.radar_geometry()
+    local out = {}
+    for _, s in pairs(sidebar.held_cells(p.force.name, half, 2 * half / sidebar.radar_cells)) do out[s] = (out[s] or 0) + 1 end
+    return out
+  end,
   mode_click = function(pi, pos)
     -- A mode's click, as the tool's zero-area selection gives it.
     -- (What stands at the point is the selection's entity, as a click on it gives it.)

@@ -61,6 +61,11 @@ data:extend({
   {type = "sprite", name = "ert-radar-clear", filename = "__nauvis-command__/graphics/radar/clear.png", size = 8, flags = {"gui"}},
   {type = "sprite", name = "ert-radar-view", filename = "__nauvis-command__/graphics/radar/view.png", size = 64, flags = {"gui"}},
 })
+-- A held capturable site on the radar: its cell in its holder's map colour.
+for faction, c in pairs(require("shared").MAP_COLOUR) do
+  data:extend({{type = "sprite", name = "ert-radar-held-" .. faction, filename = "__core__/graphics/white-square.png", size = 10,
+    tint = {c.r, c.g, c.b, 1}, flags = {"gui"}}})
+end
 
 -- The console (scripts/sidebar.lua, the UI consult's 2.3): the credits' figure, the power strip's fills.
 data:extend({

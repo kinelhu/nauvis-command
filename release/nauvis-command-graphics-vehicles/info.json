@@ -4,7 +4,7 @@
   "title": "Nauvis Command: Graphics (vehicles)",
   "author": "kinelhu",
   "factorio_version": "2.1",
-  "description": "The art of Nauvis Command, its vehicles, kept apart so the mod's updates stay small and each upload fits the portal. Installed with Nauvis Command; nothing on its own.",
+  "description": "The vehicle art of Nauvis Command. Separate so updates of Nauvis Command download only its code.",
   "dependencies": [
     "base >= 2.1"
   ]

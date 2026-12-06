@@ -13,6 +13,7 @@ local derricks = require("scripts.derricks")
 local view = require("scripts.view")
 local walls = require("scripts.walls")
 local fog = require("scripts.fog")
+local sight = require("scripts.sight")
 local words = require("scripts.words")
 
 local sidebar = {}
@@ -330,7 +331,7 @@ end
 -- The minimap at the sidebar's head while the radar is on; EVA says when it comes and goes.
 -- The radar (the UI consult's item 7): a frame of its own over the sidebar while the radar is on. The engine's minimap
 -- (it draws the chart, and the fog's eye charts the whole map), under a grid of RADAR_CELLS cells blacked where the
--- player has never seen (fog.darkness at its shroud), and a box where the camera looks; a click on it takes the view
+-- player has never seen (fog.darkness at its shroud), a held site's cell in its holder's colour (held_cells), and a box where the camera looks; a click on it takes the view
 -- there. Overlays ignore clicks. (Cells of 8 px, as many as fill the slot: 32 cells of whole pixels left the map's
 -- right and foot uncovered.)
 local RADAR_CELL = 8
@@ -341,6 +342,7 @@ local function radar_geometry()
   return size, half, size / (2 * half)
 end
 sidebar.radar_geometry = radar_geometry
+sidebar.radar_cells = RADAR_CELLS
 
 -- The slot, always there (the UI consult's 2.3: a section never moves once drawn): the radar's frame, the map in it
 -- with a radar standing and powered, a NO SIGNAL plate without.
@@ -396,6 +398,26 @@ local function build_radar(p, force)
   return r
 end
 
+-- The capturable sites held, by radar cell: the holder's mark, as the player's side last saw it (its own always known,
+-- and a loss of its own: it is told). storage.side.held_seen[force][n] = the holder, or false.
+local function held_cells(force, half, step)
+  local out, ds = {}, storage.derricks and storage.derricks.list
+  if not ds then return out end
+  storage.side.held_seen = storage.side.held_seen or {}
+  local seen = storage.side.held_seen[force] or {}
+  storage.side.held_seen[force] = seen
+  for n, d in ipairs(ds) do
+    if d.owner == force or seen[n] == force or sight.visible(force, d.pos.x, d.pos.y) then seen[n] = d.owner or false end
+    local faction = seen[n] and production.faction(seen[n])
+    if faction then
+      local cx, cy = math.floor((d.pos.x + half) / step), math.floor((d.pos.y + half) / step)
+      if cx >= 0 and cy >= 0 and cx < RADAR_CELLS and cy < RADAR_CELLS then out[cy * RADAR_CELLS + cx + 1] = "ert-radar-held-" .. faction end
+    end
+  end
+  return out
+end
+sidebar.held_cells = held_cells
+
 local function update_radar(p, r)
   local size, half, ppt = radar_geometry()
   local box = r.ert_radar_box
@@ -403,6 +425,7 @@ local function update_radar(p, r)
   if game.tick % 120 < REFRESH then
     local grid = box.ert_radar_shroud
     local step = 2 * half / RADAR_CELLS
+    local held = held_cells(p.force.name, half, step)
     local i = 0
     for cy = 0, RADAR_CELLS - 1 do
       for cx = 0, RADAR_CELLS - 1 do
@@ -411,7 +434,7 @@ local function update_radar(p, r)
         local dark = d == nil or d >= 0.99
         -- (A clear picture, not hidden: a hidden cell takes no room in its table, and the rest slid up over the map.)
         local c = grid["ert_radar_c" .. i]
-        local want = dark and "ert-radar-shroud" or "ert-radar-clear"
+        local want = dark and "ert-radar-shroud" or held[i] or "ert-radar-clear"
         if c.sprite ~= want then c.sprite = want end
       end
     end
@@ -514,18 +537,20 @@ function sidebar.tick(tick)
   for _, p in pairs(game.connected_players) do sidebar.refresh(p) end
 end
 
--- While a ghost is held, where it may go: each anchor building's box grown by shared.BUILD_REACH, drawn for the player.
+-- While a ghost is held, where it may go: each anchor building's box grown by its reach (a defence's further), drawn
+-- for the player.
 local function hide_reach(p)
   storage.side.reach = storage.side.reach or {}
   for _, obj in ipairs(storage.side.reach[p.index] or {}) do if obj.valid then obj.destroy() end end
   storage.side.reach[p.index] = nil
 end
-local function show_reach(p)
+local function show_reach(p, name)
   hide_reach(p)
-  local out, r = {}, shared.BUILD_REACH
+  local out, more = {}, base.reach_bonus(name)
   for _, b in ipairs(base.list(p.force.name)) do
     if b.e.valid and not shared.NOT_ANCHORS[b.name] then
       local box = b.e.bounding_box
+      local r = (shared.ANCHOR_REACH[b.name] or shared.BUILD_REACH) + more
       out[#out + 1] = rendering.draw_rectangle{color = {0.3, 0.9, 0.4, 0.35}, width = 2, filled = false,
         left_top = {box.left_top.x - r, box.left_top.y - r}, right_bottom = {box.right_bottom.x + r, box.right_bottom.y + r},
         surface = b.e.surface, players = {p}, draw_on_ground = true}
@@ -546,7 +571,7 @@ local function start_placing(p, tab, name)
     p.cursor_ghost = name
   end
   storage.side.placing[p.index] = tab
-  show_reach(p)
+  show_reach(p, name)
 end
 
 sidebar.start_placing = start_placing
@@ -566,6 +591,17 @@ local function stop_placing(p)
 end
 
 sidebar.stop_placing = stop_placing
+
+-- Placing called off (a right-click): the structure stays ready on its tab; a wall line's bought wall is spent if any
+-- segment went down. Whether there was any placing.
+function sidebar.cancel_placing(pi)
+  local p = game.get_player(pi)
+  local tab = p and storage.side.placing[pi]
+  if not tab then return false end
+  production.end_line(p.force.name, tab)
+  stop_placing(p)
+  return true
+end
 
 -- Set by control.lua: the sell and repair of the player's selected building.
 sidebar.tools = nil

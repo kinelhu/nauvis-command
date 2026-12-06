@@ -931,8 +931,10 @@ end
 function command.on_order(e, attackmove)
   -- (A right-click over the GUI is not one on the ground behind it: the radar takes its own, sidebar.radar_click.)
   if e.in_gui then return end
-  -- (In attack-move mode a right-click is the attack-move too.)
-  if mode_of(e.player_index) == "attack" then attackmove = true; command.set_mode(e.player_index, nil) end
+  -- (In attack-move mode a right-click is the attack-move too; in any other mode it calls the mode off.)
+  local mode = mode_of(e.player_index)
+  if mode == "attack" then attackmove = true; command.set_mode(e.player_index, nil)
+  elseif mode then command.set_mode(e.player_index, nil); return end
   local n, kind = command.order(e.player_index, e.cursor_position, attackmove)
   if n and n > 0 then command.ack(e.player_index, (attackmove or kind == "attack") and "attack" or "move") end
   if command.devlog then command.devlog.order(e, attackmove and "attack-move" or "order", n, kind) end

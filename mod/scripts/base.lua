@@ -55,7 +55,7 @@ function base.power(force)
 end
 
 -- Whether the force may put `name` at pos: free ground, and within shared.BUILD_REACH of one of its buildings (a turret
--- or a wall is no anchor). Returns ok, and why not.
+-- or a wall is no anchor; a defence within shared.DEFENCE_REACH). Returns ok, and why not.
 local function box_of(name, pos)
   local cb = prototypes.entity[name].collision_box
   return pos.x + cb.left_top.x, pos.y + cb.left_top.y, pos.x + cb.right_bottom.x, pos.y + cb.right_bottom.y
@@ -98,6 +98,12 @@ function base.cells(name, pos)
   return out
 end
 
+-- How much further than a structure `name` may stand from an anchor: a defence's shared.DEFENCE_REACH.
+function base.reach_bonus(name)
+  local spec = shared.BUILD[name]
+  return spec and spec.tab == "defenses" and shared.DEFENCE_REACH - shared.BUILD_REACH or 0
+end
+
 -- Whether pos lies within a base's reach of the force, widened by extra (an anchor building's box grown by its reach).
 function base.near_anchor(force, pos, extra)
   for _, b in ipairs(base.list(force)) do
@@ -120,11 +126,12 @@ function base.can_place(force, name, pos)
     local a, b, c2, d = box_of(name, c)
     x0, y0, x1, y1 = math.min(x0, a), math.min(y0, b), math.max(x1, c2), math.max(y1, d)
   end
+  local more = base.reach_bonus(name)
   for _, b in ipairs(base.list(force)) do
     if not shared.NOT_ANCHORS[b.name] then
       local p = b.e.position
       local bx0, by0, bx1, by1 = box_of(b.name, p)
-      if gap(x0, y0, x1, y1, bx0, by0, bx1, by1) <= (shared.ANCHOR_REACH[b.name] or shared.BUILD_REACH) then return true end
+      if gap(x0, y0, x1, y1, bx0, by0, bx1, by1) <= (shared.ANCHOR_REACH[b.name] or shared.BUILD_REACH) + more then return true end
     end
   end
   -- (A far field is mined from a deployed post or camp beside it, or by harvesters driving from home.) (A defence went

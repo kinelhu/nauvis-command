@@ -1,4 +1,15 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.1.1
+Date: 2026-12-05
+  Features:
+    - The radar shows who holds each derrick and site, as last seen.
+    - Shift+I selects the previous idle unit.
+  Changes:
+    - Always day.
+    - Defences build up to 10 tiles from a base. Other structures: 6.
+  Bugfixes:
+    - Right-click cancels placement, sell, repair, guard, patrol and superweapon targeting. Hints said Esc.
+---------------------------------------------------------------------------------------------------
 Version: 0.1.0
 Date: 2026-12-05
   Major Features:

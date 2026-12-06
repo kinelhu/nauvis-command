@@ -1,5 +1,5 @@
 -- The idle units (the UI pass; Generals' "." key): I selects the player's next idle unit and centres the view on it, in
--- turn round them all. Idle: a unit (not a building) with no order, or at its order's goal, not fighting; a harvester
+-- turn round them all; SHIFT + I goes back. Idle: a unit (not a building) with no order, or at its order's goal, not fighting; a harvester
 -- when its round has nothing to do (trucks.lua's idle_since). (A garrisoned or carried unit has no entity: it is not in
 -- the registry's list.)
 --   storage.idle_at = {[player] = the last id selected}
@@ -32,14 +32,17 @@ function idle.list(force)
   return out
 end
 
--- The next after the last selected (round again past the end); nil when none is idle.
-function idle.next(pi, select, look)
+-- The next after the last selected (round again past the end), or with back the one before it (SHIFT + I); nil when
+-- none is idle.
+function idle.next(pi, select, look, back)
   local p = game.get_player(pi)
   local ids = idle.list(p.force.name)
   if #ids == 0 then return nil end
   storage.idle_at = storage.idle_at or {}
-  local last, pick = storage.idle_at[pi], ids[1]
-  if last then
+  local last, pick = storage.idle_at[pi], back and ids[#ids] or ids[1]
+  if last and back then
+    for i = #ids, 1, -1 do if ids[i] < last then pick = ids[i]; break end end
+  elseif last then
     for _, id in ipairs(ids) do if id > last then pick = id; break end end
   end
   storage.idle_at[pi] = pick

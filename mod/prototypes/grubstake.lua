@@ -8,7 +8,7 @@ local SHEETS_LP = require("__landing-party-graphics__.graphics.sheets")
 local SHEETS = require("__landing-party-graphics__.graphics.sheets")
 
 local BROWN = {r = 0.8, g = 0.62, b = 0.38}
-local MAP = {r = 0.85, g = 0.55, b = 0.2}
+local MAP = shared.MAP_COLOUR.grubstake
 
 -- A still or animated building from a Grubstake sheet: body, glow, shadow.
 local function sheet_layers(key, scale)
